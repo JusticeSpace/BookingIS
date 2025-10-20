@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="52792b3a53d740078f201981949c117f" Name="Diagram1">
+        <EntityTypeShape EntityType="CoworkingDBModel.Booking" Width="1.5" PointX="5.25" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.BookingStatus" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.Client" Width="1.5" PointX="3" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.Employee" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.MembershipType" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.Space" Width="1.5" PointX="3" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.SpaceType" Width="1.5" PointX="0.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.sysdiagram" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.UserRole" Width="1.5" PointX="0.75" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.User" Width="1.5" PointX="3" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.vw_BookingsFullInfo" Width="1.5" PointX="7.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.vw_SpaceStatistics" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoworkingDBModel.vw_UsersInfo" Width="1.5" PointX="9.75" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Bookings__Client__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Bookings__Create__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Bookings__Modifi__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Bookings__SpaceI__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Bookings__Status__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Clients__Members__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Users__EmployeeI__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Spaces__TypeID__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="CoworkingDBModel.FK__Users__RoleID__4E88ABD4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
