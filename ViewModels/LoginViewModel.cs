@@ -14,8 +14,11 @@ namespace CoworkingIS.ViewModels
     public class LoginViewModel : INotifyPropertyChanged
     {
         private string _username;
+        private string _password;
         private string _errorMessage;
         private bool _rememberMe;
+        private bool _isLoading;
+        private bool _isPasswordVisible;
         private Visibility _errorMessageVisibility = Visibility.Collapsed;
 
         #region Properties
@@ -27,11 +30,22 @@ namespace CoworkingIS.ViewModels
             {
                 _username = value;
                 OnPropertyChanged();
+                ClearError();
                 CommandManager.InvalidateRequerySuggested();
             }
         }
 
-        public string Password { get; set; }
+        public string Password
+        {
+            get => _password;
+            set
+            {
+                _password = value;
+                OnPropertyChanged();
+                ClearError();
+                CommandManager.InvalidateRequerySuggested();
+            }
+        }
 
         public string ErrorMessage
         {
@@ -58,73 +72,169 @@ namespace CoworkingIS.ViewModels
             set { _rememberMe = value; OnPropertyChanged(); }
         }
 
+        public bool IsLoading
+        {
+            get => _isLoading;
+            set
+            {
+                _isLoading = value;
+                OnPropertyChanged();
+                CommandManager.InvalidateRequerySuggested();
+            }
+        }
+
+        public bool IsPasswordVisible
+        {
+            get => _isPasswordVisible;
+            set
+            {
+                _isPasswordVisible = value;
+                OnPropertyChanged();
+            }
+        }
+
         public ICommand LoginCommand { get; }
+        public ICommand TogglePasswordVisibilityCommand { get; }
 
         #endregion
 
         public LoginViewModel()
         {
+            // ✅ ИСПРАВЛЕНО: убраны лямбды с "_"
             LoginCommand = new RelayCommand(
-                async _ => await Login(),
-                _ => CanLogin()
+                async () => await Login(),
+                () => CanLogin()
+            );
+
+            TogglePasswordVisibilityCommand = new RelayCommand(
+                () => IsPasswordVisible = !IsPasswordVisible
             );
         }
 
         private bool CanLogin()
         {
             return !string.IsNullOrWhiteSpace(Username) &&
-                   !string.IsNullOrWhiteSpace(Password);
+                   !string.IsNullOrWhiteSpace(Password) &&
+                   !IsLoading;
+        }
+
+        private void ClearError()
+        {
+            if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                ErrorMessage = string.Empty;
+            }
         }
 
         private async System.Threading.Tasks.Task Login()
         {
             try
             {
-                ErrorMessage = string.Empty;
+                IsLoading = true;
+
+                // ✅ ОТЛАДКА
+                System.Diagnostics.Debug.WriteLine($"=== ПОПЫТКА ВХОДА ===");
+                System.Diagnostics.Debug.WriteLine($"Логин: {Username}");
+                System.Diagnostics.Debug.WriteLine($"Пароль: {Password}");
+                System.Diagnostics.Debug.WriteLine($"Длина пароля: {Password?.Length ?? 0}");
 
                 using (var context = new CoworkingDBEntities())
                 {
-                    var user = await context.Users
-                        .Include("Employee")
-                        .Include("UserRole")
-                        .FirstOrDefaultAsync(u => u.Username == Username);
-
-                    if (user == null)
+                    // Проверка подключения
+                    if (!context.Database.Exists())
                     {
-                        ErrorMessage = "❌ Неверный логин или пароль";
+                        ErrorMessage = "💥 База данных не найдена!";
+                        MessageBox.Show("База данных не найдена. Проверьте строку подключения в App.config",
+                            "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
 
+                    // Загружаем пользователя
+                    var user = await context.Users
+                        .Include(u => u.Employee)
+                        .Include(u => u.UserRole)
+                        .FirstOrDefaultAsync(u => u.Username == Username);
+
+                    System.Diagnostics.Debug.WriteLine($"Пользователь найден: {user != null}");
+
+                    // ❌ ПОЛЬЗОВАТЕЛЬ НЕ НАЙДЕН
+                    if (user == null)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"❌ Пользователь '{Username}' НЕ НАЙДЕН");
+                        ErrorMessage = "❌ Пользователь с таким логином не найден";
+                        return;
+                    }
+
+                    System.Diagnostics.Debug.WriteLine($"✅ Найден: {user.Username}");
+                    System.Diagnostics.Debug.WriteLine($"Хеш из БД: {user.PasswordHash}");
+                    System.Diagnostics.Debug.WriteLine($"Длина хеша: {user.PasswordHash?.Length ?? 0}");
+
+                    // ❌ УЧЁТНАЯ ЗАПИСЬ ЗАБЛОКИРОВАНА
                     if (user.IsActive.HasValue && !user.IsActive.Value)
                     {
+                        System.Diagnostics.Debug.WriteLine($"🚫 Учётная запись заблокирована");
                         ErrorMessage = "🚫 Учётная запись заблокирована";
                         return;
                     }
 
-                    if (!PasswordService.VerifyPassword(Password, user.PasswordHash))
+                    // ❌ ПРОВЕРКА ПАРОЛЯ
+                    bool isPasswordValid = PasswordService.VerifyPassword(Password, user.PasswordHash);
+
+                    System.Diagnostics.Debug.WriteLine($"Результат проверки: {isPasswordValid}");
+
+                    if (!isPasswordValid)
                     {
-                        ErrorMessage = "❌ Неверный логин или пароль";
+                        ErrorMessage = "❌ Неверный пароль";
                         return;
                     }
 
                     // ✅ УСПЕШНЫЙ ВХОД
+                    System.Diagnostics.Debug.WriteLine($"✅ УСПЕШНЫЙ ВХОД!");
+                    ErrorMessage = string.Empty;
+
                     user.LastLoginDate = DateTime.Now;
                     await context.SaveChangesAsync();
 
                     CurrentUser.Instance.SetUser(user);
 
-                    var mainWindow = new MainWindow();
-                    mainWindow.Show();
+                    Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        var mainWindow = new MainWindow();
+                        mainWindow.Show();
 
-                    Application.Current.Windows
-                        .OfType<LoginWindow>()
-                        .FirstOrDefault()
-                        ?.Close();
+                        Application.Current.Windows
+                            .OfType<LoginWindow>()
+                            .FirstOrDefault()
+                            ?.Close();
+                    });
                 }
+            }
+            catch (System.Data.Entity.Core.EntityException dbEx)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 ОШИБКА БД: {dbEx.Message}");
+                ErrorMessage = "💥 Ошибка подключения к БД";
+                MessageBox.Show(
+                    $"Ошибка подключения к базе данных:\n\n{dbEx.Message}",
+                    "Ошибка БД",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"💥 Ошибка подключения: {ex.Message}";
+                System.Diagnostics.Debug.WriteLine($"💥 ОШИБКА: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"StackTrace: {ex.StackTrace}");
+                ErrorMessage = "💥 Неизвестная ошибка";
+                MessageBox.Show(
+                    $"Ошибка:\n\n{ex.Message}\n\nInner: {ex.InnerException?.Message}",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
 

@@ -5,21 +5,18 @@ using System.Data.Entity;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Input;
+using CoworkingIS.Commands;
 
 namespace CoworkingIS.ViewModels
 {
     public class DashboardViewModel : INotifyPropertyChanged
     {
-        private vw_DashboardStats _stats;
-        private ObservableCollection<vw_BookingsFullInfo> _recentBookings;
+        private DashboardStatsDto _stats;
+        private ObservableCollection<BookingDto> _recentBookings;
         private bool _isLoading;
 
-        #region Properties
-
-        /// <summary>
-        /// Статистика дашборда
-        /// </summary>
-        public vw_DashboardStats Stats
+        public DashboardStatsDto Stats
         {
             get => _stats;
             set
@@ -31,10 +28,7 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        /// <summary>
-        /// Последние бронирования
-        /// </summary>
-        public ObservableCollection<vw_BookingsFullInfo> RecentBookings
+        public ObservableCollection<BookingDto> RecentBookings
         {
             get => _recentBookings;
             set
@@ -44,9 +38,6 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        /// <summary>
-        /// Индикатор загрузки
-        /// </summary>
         public bool IsLoading
         {
             get => _isLoading;
@@ -57,37 +48,27 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        /// <summary>
-        /// Текст о занятых помещениях
-        /// </summary>
         public string OccupiedText => Stats != null
             ? $"Занято сейчас: {Stats.CurrentlyOccupiedSpaces}"
             : "Загрузка...";
 
-        /// <summary>
-        /// Текст об активных бронированиях
-        /// </summary>
         public string ActiveNowText => Stats != null
             ? $"Активных сейчас: {Stats.ActiveBookingsNow}"
             : "Загрузка...";
 
-        #endregion
+        public ICommand RefreshCommand { get; }
 
         public DashboardViewModel()
         {
-            // Инициализация пустыми данными
-            Stats = new vw_DashboardStats();
-            RecentBookings = new ObservableCollection<vw_BookingsFullInfo>();
+            Stats = new DashboardStatsDto();
+            RecentBookings = new ObservableCollection<BookingDto>();
 
-            // Загрузка данных из БД
+            // ✅ ИСПРАВЛЕНО: убрана лямбда "_"
+            RefreshCommand = new RelayCommand(LoadData);
+
             LoadData();
         }
 
-        #region Methods
-
-        /// <summary>
-        /// Загрузка данных из БД
-        /// </summary>
         private async void LoadData()
         {
             IsLoading = true;
@@ -96,50 +77,76 @@ namespace CoworkingIS.ViewModels
             {
                 using (var context = new CoworkingDBEntities())
                 {
-                    // Загружаем статистику
-                    var stats = await context.vw_DashboardStats
-                        .FirstOrDefaultAsync();
+                    var now = DateTime.Now;
+                    var today = now.Date;
+                    var startOfMonth = new DateTime(now.Year, now.Month, 1);
 
-                    if (stats != null)
-                    {
-                        Stats = stats;
-                    }
-                    else
-                    {
-                        // Если View не вернул данные, создаём пустую статистику
-                        Stats = new vw_DashboardStats
-                        {
-                            TotalSpaces = 0,
-                            CurrentlyOccupiedSpaces = 0,
-                            TotalClients = 0,
-                            ActiveBookingsNow = 0,
-                            BookingsToday = 0,
-                            RevenueThisMonth = 0,
-                            PaidRevenueThisMonth = 0
-                        };
-                    }
+                    var totalSpaces = await context.Spaces.CountAsync();
+                    var totalClients = await context.Clients.CountAsync();
 
-                    // Загружаем последние 10 бронирований
-                    var bookings = await context.vw_BookingsFullInfo
+                    var occupiedSpaces = await context.Bookings
+                        .Where(b => now >= b.StartDateTime && now <= b.EndDateTime)
+                        .Select(b => b.SpaceID)
+                        .Distinct()
+                        .CountAsync();
+
+                    var activeBookings = await context.Bookings
+                        .CountAsync(b => now >= b.StartDateTime && now <= b.EndDateTime);
+
+                    var bookingsToday = await context.Bookings
+                        .CountAsync(b => DbFunctions.TruncateTime(b.StartDateTime) == today);
+
+                    var revenueThisMonth = await context.Bookings
+                        .Where(b => b.StartDateTime >= startOfMonth)
+                        .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
+
+                    var paidRevenue = await context.Bookings
+                        .Where(b => b.StartDateTime >= startOfMonth && b.IsPaid == true)
+                        .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
+
+                    Stats = new DashboardStatsDto
+                    {
+                        TotalSpaces = totalSpaces,
+                        CurrentlyOccupiedSpaces = occupiedSpaces,
+                        TotalClients = totalClients,
+                        ActiveBookingsNow = activeBookings,
+                        BookingsToday = bookingsToday,
+                        RevenueThisMonth = revenueThisMonth,
+                        PaidRevenueThisMonth = paidRevenue
+                    };
+
+                    var bookingsQuery = await context.Bookings
+                        .Include(b => b.Client)
+                        .Include(b => b.Space)
+                        .Include(b => b.BookingStatus)
                         .OrderByDescending(b => b.CreatedDate)
                         .Take(10)
                         .ToListAsync();
 
-                    RecentBookings = new ObservableCollection<vw_BookingsFullInfo>(bookings);
+                    var bookingsList = bookingsQuery.Select(b => new BookingDto
+                    {
+                        BookingID = b.BookingID,
+                        BookingCode = b.BookingCode,
+                        ClientName = b.Client.FirstName + " " + b.Client.LastName,
+                        SpaceName = b.Space.SpaceName,
+                        StartDateTime = b.StartDateTime,
+                        EndDateTime = b.EndDateTime, // ✅ ДОБАВЛЕНО
+                        TotalPrice = b.TotalPrice,
+                        StatusName = b.BookingStatus.StatusName,
+                        CreatedDate = b.CreatedDate ?? DateTime.Now
+                    }).ToList();
+
+                    RecentBookings = new ObservableCollection<BookingDto>(bookingsList);
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Ошибка загрузки данных дашборда:\n\n{ex.Message}",
+                    $"Ошибка загрузки данных:\n\n{ex.Message}\n\nInner: {ex.InnerException?.Message}",
                     "ПУЛЬС - Ошибка",
                     MessageBoxButton.OK,
-                    MessageBoxImage.Error
-                );
-
-                // Устанавливаем пустые данные
-                Stats = new vw_DashboardStats();
-                RecentBookings = new ObservableCollection<vw_BookingsFullInfo>();
+                    MessageBoxImage.Error);
+                SetEmptyData();
             }
             finally
             {
@@ -147,25 +154,54 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        /// <summary>
-        /// Обновление данных
-        /// </summary>
-        public void RefreshData()
+        private void SetEmptyData()
         {
-            LoadData();
+            Stats = new DashboardStatsDto();
+            RecentBookings = new ObservableCollection<BookingDto>();
         }
 
-        #endregion
-
-        #region INotifyPropertyChanged
-
         public event PropertyChangedEventHandler PropertyChanged;
-
         protected void OnPropertyChanged([CallerMemberName] string name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
+    }
 
-        #endregion
+    // DTO классы
+    public class DashboardStatsDto
+    {
+        public int TotalSpaces { get; set; }
+        public int CurrentlyOccupiedSpaces { get; set; }
+        public int TotalClients { get; set; }
+        public int ActiveBookingsNow { get; set; }
+        public int BookingsToday { get; set; }
+        public decimal RevenueThisMonth { get; set; }
+        public decimal PaidRevenueThisMonth { get; set; }
+    }
+
+    public class BookingDto
+    {
+        public int BookingID { get; set; }
+        public string BookingCode { get; set; }
+        public string ClientName { get; set; }
+        public string SpaceName { get; set; }
+        public DateTime StartDateTime { get; set; }
+        public DateTime EndDateTime { get; set; } // ✅ ДОБАВЛЕНО
+        public decimal? TotalPrice { get; set; }
+        public string StatusName { get; set; }
+        public DateTime CreatedDate { get; set; }
+
+        public string StatusColor
+        {
+            get
+            {
+                if (StatusName == "Подтверждено") return "#22C55E";
+                if (StatusName == "Ожидание") return "#F59E0B";
+                if (StatusName == "Отменено") return "#EF4444";
+                if (StatusName == "Завершено") return "#6366F1";
+                if (StatusName == "Оплачено") return "#10B981";
+                return "#94A3B8";
+            }
+        }
     }
 }

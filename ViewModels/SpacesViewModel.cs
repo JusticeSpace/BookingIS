@@ -46,11 +46,16 @@ namespace CoworkingIS.ViewModels
 
         public SpacesViewModel()
         {
-            AddSpaceCommand = new RelayCommand(_ => MessageBox.Show("Функция добавления в разработке."));
-            ClearFiltersCommand = new RelayCommand(_ => {
+            // ✅ ИСПРАВЛЕНО: убраны лямбды с "_"
+            AddSpaceCommand = new RelayCommand(() =>
+                MessageBox.Show("Функция добавления в разработке."));
+
+            ClearFiltersCommand = new RelayCommand(() =>
+            {
                 SelectedSpaceType = null;
                 SearchText = string.Empty;
             });
+
             LoadData();
         }
 

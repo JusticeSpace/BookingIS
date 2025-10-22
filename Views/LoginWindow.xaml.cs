@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using CoworkingIS.ViewModels;
 
@@ -16,6 +17,18 @@ namespace CoworkingIS.Views
             if (DataContext is LoginViewModel viewModel)
             {
                 viewModel.Password = PasswordBox.Password;
+            }
+        }
+
+        private void PasswordTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (DataContext is LoginViewModel)
+            {
+                // Синхронизируем PasswordBox с TextBox при переключении видимости
+                if (PasswordBox.Password != PasswordTextBox.Text)
+                {
+                    PasswordBox.Password = PasswordTextBox.Text;
+                }
             }
         }
 

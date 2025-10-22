@@ -17,22 +17,15 @@ namespace CoworkingIS
         public CoworkingDBEntities()
             : base("name=CoworkingDBEntities")
         {
+            Database.SetInitializer<CoworkingDBEntities>(null);
         }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            // Настройка ключа только для vw_DashboardStats
-            modelBuilder.Entity<vw_DashboardStats>()
-            .HasKey(x => new {
-                x.TotalSpaces,
-                x.CurrentlyOccupiedSpaces,
-                x.TotalClients,
-                x.ActiveBookingsNow,
-                x.BookingsToday
-            });
+            // Пусто - представления не используем
         }
 
-        // DbSet для таблиц (автоматически созданные)
+        // DbSet для таблиц
         public virtual DbSet<Booking> Bookings { get; set; }
         public virtual DbSet<BookingStatus> BookingStatuses { get; set; }
         public virtual DbSet<Client> Clients { get; set; }
@@ -44,13 +37,7 @@ namespace CoworkingIS
         public virtual DbSet<UserRole> UserRoles { get; set; }
         public virtual DbSet<User> Users { get; set; }
 
-        // DbSet для Views (добавляем вручную)
-        public virtual DbSet<vw_BookingsFullInfo> vw_BookingsFullInfo { get; set; }
-        public virtual DbSet<vw_DashboardStats> vw_DashboardStats { get; set; }
-        public virtual DbSet<vw_SpaceStatistics> vw_SpaceStatistics { get; set; }
-        public virtual DbSet<vw_UsersInfo> vw_UsersInfo { get; set; }
-
-        // Хранимые процедуры (оставляем как есть)
+        // Хранимые процедуры
         public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
         {
             var diagramnameParameter = diagramname != null ?

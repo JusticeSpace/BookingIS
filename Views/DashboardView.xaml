@@ -3,143 +3,609 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:viewmodels="clr-namespace:CoworkingIS.ViewModels"
+             xmlns:converters="clr-namespace:CoworkingIS.Converters"
              Background="{StaticResource BackgroundBrush}">
+
     <UserControl.DataContext>
         <viewmodels:DashboardViewModel/>
     </UserControl.DataContext>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="32">
+    <UserControl.Resources>
+        <!-- Конвертер для инициалов -->
+        <converters:SingleInitialsConverter x:Key="SingleInitialsConverter"/>
 
-            <!-- ЗАГОЛОВОК С ЭФФЕКТОМ -->
-            <Grid Margin="0,0,0,24">
+        <!-- Стиль премиум карточки статистики -->
+        <Style x:Key="StatCard" TargetType="materialDesign:Card">
+            <Setter Property="UniformCornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="24"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                               To="1.03" Duration="0:0:0.2">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut"/>
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                               To="1.03" Duration="0:0:0.2">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut"/>
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                               To="1" Duration="0:0:0.2"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                               To="1" Duration="0:0:0.2"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="MainContent"
+                                   Storyboard.TargetProperty="Opacity"
+                                   From="0" To="1" Duration="0:0:0.5"/>
+                    <DoubleAnimation Storyboard.TargetName="MainContent"
+                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                   From="30" To="0" Duration="0:0:0.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="MainContent" Margin="28,20" RenderTransformOrigin="0.5,0.5">
+            <StackPanel.RenderTransform>
+                <TranslateTransform Y="0"/>
+            </StackPanel.RenderTransform>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- 🎯 ЗАГОЛОВОК С ЭФФЕКТОМ -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,28">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" Background="{StaticResource NeonGradient}" CornerRadius="3"/>
-                <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                    <TextBlock Text="Главная панель" Style="{StaticResource PageTitleStyle}" Margin="0"/>
-                    <TextBlock Text="Обзор активности коворкинг-центра" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+
+                <!-- Градиентная полоса -->
+                <Border Grid.Column="0" Width="4" Height="52" 
+                       CornerRadius="2"
+                       Margin="0,0,16,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#22D3EE" Offset="0"/>
+                            <GradientStop Color="#A78BFA" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Effect>
+                        <DropShadowEffect Color="#22D3EE" Opacity="0.5" BlurRadius="16"/>
+                    </Border.Effect>
+                </Border>
+
+                <!-- Текст заголовка -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="Главная панель" 
+                              FontSize="32" 
+                              FontWeight="Bold"
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              Margin="0,0,0,4">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#22D3EE" Opacity="0.08" BlurRadius="10" ShadowDepth="2"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="ChartLine" 
+                                                Width="16" Height="16"
+                                                Foreground="{StaticResource TextSecondaryBrush}"
+                                                Margin="0,0,8,0"
+                                                VerticalAlignment="Center"
+                                                Opacity="0.7"/>
+                        <TextBlock Text="Обзор активности коворкинг-центра" 
+                                  FontSize="14" 
+                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                  Opacity="0.8"/>
+                    </StackPanel>
                 </StackPanel>
+
+                <!-- Дата и время -->
+                <Border Grid.Column="2" 
+                       Background="#F8FAFC"
+                       CornerRadius="12"
+                       Padding="16,10"
+                       VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="CalendarToday" 
+                                                Width="18" Height="18"
+                                                Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                Margin="0,0,10,0"
+                                                VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Source={x:Static sys:DateTime.Now}, StringFormat='dd MMMM yyyy'}"
+                                  FontSize="13"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  VerticalAlignment="Center"
+                                  xmlns:sys="clr-namespace:System;assembly=mscorlib"/>
+                    </StackPanel>
+                </Border>
             </Grid>
 
-            <!-- СТАТИСТИКА -->
-            <UniformGrid Columns="4" Margin="0,0,0,24">
-                <!-- 1. Помещения -->
-                <materialDesign:Card Style="{StaticResource GlowCard}" Margin="0,0,8,0">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="DoorOpen" Width="36" Height="36" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,12"/>
-                        <TextBlock Text="{Binding Stats.TotalSpaces}" FontSize="36" FontWeight="Bold"/>
-                        <TextBlock Text="Помещений" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,12"/>
-                        <Border Background="#F1F5F9" CornerRadius="8" Padding="10,6" HorizontalAlignment="Left">
-                            <TextBlock Text="{Binding OccupiedText}" FontSize="12" FontWeight="Medium"/>
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- 📊 СТАТИСТИКА С ПРЕМИУМ ДИЗАЙНОМ -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <UniformGrid Columns="4" Margin="0,0,0,28">
+
+                <!-- 1. ПОМЕЩЕНИЯ -->
+                <materialDesign:Card Style="{StaticResource StatCard}" 
+                                    Margin="0,0,12,0"
+                                    RenderTransformOrigin="0.5,0.5">
+                    <materialDesign:Card.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </materialDesign:Card.RenderTransform>
+                    <materialDesign:Card.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0"/>
+                            <GradientStop Color="#F0F9FF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </materialDesign:Card.Background>
+                    <materialDesign:Card.Effect>
+                        <DropShadowEffect Color="#0284C7" Opacity="0.15" BlurRadius="20"/>
+                    </materialDesign:Card.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Иконка в цветном круге -->
+                        <Border Grid.Row="0"
+                               Width="64" Height="64"
+                               CornerRadius="32"
+                               HorizontalAlignment="Left"
+                               Margin="0,0,0,16">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#0EA5E9" Offset="0"/>
+                                    <GradientStop Color="#0284C7" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#0284C7" Opacity="0.4" BlurRadius="16"/>
+                            </Border.Effect>
+                            <materialDesign:PackIcon Kind="DoorOpen" 
+                                                    Width="32" Height="32" 
+                                                    Foreground="White"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"/>
                         </Border>
-                    </StackPanel>
+
+                        <!-- Данные -->
+                        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                            <TextBlock Text="{Binding Stats.TotalSpaces}" 
+                                      FontSize="40" 
+                                      FontWeight="Bold"
+                                      Foreground="#0284C7"
+                                      Margin="0,0,0,4"/>
+                            <TextBlock Text="Помещений" 
+                                      FontSize="14"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      FontWeight="Medium"/>
+                        </StackPanel>
+
+                        <!-- Инфо -->
+                        <Border Grid.Row="2"
+                               Background="#E0F2FE"
+                               CornerRadius="10"
+                               Padding="12,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="CheckCircle" 
+                                                        Width="16" Height="16"
+                                                        Foreground="#0284C7"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding OccupiedText}" 
+                                          FontSize="12" 
+                                          FontWeight="SemiBold"
+                                          Foreground="#0284C7"
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
                 </materialDesign:Card>
 
-                <!-- 2. Клиенты -->
-                <materialDesign:Card Style="{StaticResource GlowCard}" Margin="8,0">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="AccountMultiple" Width="36" Height="36" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,12"/>
-                        <TextBlock Text="{Binding Stats.TotalClients}" FontSize="36" FontWeight="Bold"/>
-                        <TextBlock Text="Клиентов" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,12"/>
-                        <Border Background="#F1F5F9" CornerRadius="8" Padding="10,6" HorizontalAlignment="Left">
-                            <TextBlock Text="Активные пользователи" FontSize="12" FontWeight="Medium"/>
+                <!-- 2. КЛИЕНТЫ -->
+                <materialDesign:Card Style="{StaticResource StatCard}" 
+                                    Margin="0,0,12,0"
+                                    RenderTransformOrigin="0.5,0.5">
+                    <materialDesign:Card.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </materialDesign:Card.RenderTransform>
+                    <materialDesign:Card.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0"/>
+                            <GradientStop Color="#FAF5FF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </materialDesign:Card.Background>
+                    <materialDesign:Card.Effect>
+                        <DropShadowEffect Color="#9333EA" Opacity="0.15" BlurRadius="20"/>
+                    </materialDesign:Card.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                               Width="64" Height="64"
+                               CornerRadius="32"
+                               HorizontalAlignment="Left"
+                               Margin="0,0,0,16">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#A78BFA" Offset="0"/>
+                                    <GradientStop Color="#9333EA" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#9333EA" Opacity="0.4" BlurRadius="16"/>
+                            </Border.Effect>
+                            <materialDesign:PackIcon Kind="AccountMultiple" 
+                                                    Width="32" Height="32" 
+                                                    Foreground="White"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"/>
                         </Border>
-                    </StackPanel>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                            <TextBlock Text="{Binding Stats.TotalClients}" 
+                                      FontSize="40" 
+                                      FontWeight="Bold"
+                                      Foreground="#9333EA"
+                                      Margin="0,0,0,4"/>
+                            <TextBlock Text="Клиентов" 
+                                      FontSize="14"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      FontWeight="Medium"/>
+                        </StackPanel>
+
+                        <Border Grid.Row="2"
+                               Background="#F3E8FF"
+                               CornerRadius="10"
+                               Padding="12,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="TrendingUp" 
+                                                        Width="16" Height="16"
+                                                        Foreground="#9333EA"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Активные пользователи" 
+                                          FontSize="12" 
+                                          FontWeight="SemiBold"
+                                          Foreground="#9333EA"
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
                 </materialDesign:Card>
 
-                <!-- 3. Бронирования -->
-                <materialDesign:Card Style="{StaticResource GlowCard}" Margin="8,0">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="CalendarCheck" Width="36" Height="36" Foreground="{StaticResource NeonCyanBrush}" Margin="0,0,0,12"/>
-                        <TextBlock Text="{Binding Stats.BookingsToday}" FontSize="36" FontWeight="Bold"/>
-                        <TextBlock Text="Сегодня" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,12"/>
-                        <Border Background="#F1F5F9" CornerRadius="8" Padding="10,6" HorizontalAlignment="Left">
-                            <TextBlock Text="{Binding ActiveNowText}" FontSize="12" FontWeight="Medium"/>
+                <!-- 3. БРОНИРОВАНИЯ -->
+                <materialDesign:Card Style="{StaticResource StatCard}" 
+                                    Margin="0,0,12,0"
+                                    RenderTransformOrigin="0.5,0.5">
+                    <materialDesign:Card.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </materialDesign:Card.RenderTransform>
+                    <materialDesign:Card.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0"/>
+                            <GradientStop Color="#ECFEFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </materialDesign:Card.Background>
+                    <materialDesign:Card.Effect>
+                        <DropShadowEffect Color="#06B6D4" Opacity="0.15" BlurRadius="20"/>
+                    </materialDesign:Card.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                               Width="64" Height="64"
+                               CornerRadius="32"
+                               HorizontalAlignment="Left"
+                               Margin="0,0,0,16">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#22D3EE" Offset="0"/>
+                                    <GradientStop Color="#06B6D4" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#06B6D4" Opacity="0.4" BlurRadius="16"/>
+                            </Border.Effect>
+                            <materialDesign:PackIcon Kind="CalendarCheck" 
+                                                    Width="32" Height="32" 
+                                                    Foreground="White"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"/>
                         </Border>
-                    </StackPanel>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                            <TextBlock Text="{Binding Stats.BookingsToday}" 
+                                      FontSize="40" 
+                                      FontWeight="Bold"
+                                      Foreground="#06B6D4"
+                                      Margin="0,0,0,4"/>
+                            <TextBlock Text="Сегодня" 
+                                      FontSize="14"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      FontWeight="Medium"/>
+                        </StackPanel>
+
+                        <Border Grid.Row="2"
+                               Background="#CFFAFE"
+                               CornerRadius="10"
+                               Padding="12,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ClockFast" 
+                                                        Width="16" Height="16"
+                                                        Foreground="#06B6D4"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding ActiveNowText}" 
+                                          FontSize="12" 
+                                          FontWeight="SemiBold"
+                                          Foreground="#06B6D4"
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
                 </materialDesign:Card>
 
-                <!-- 4. Выручка -->
-                <materialDesign:Card Style="{StaticResource GlowCard}" Margin="8,0,0,0">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="CurrencyRub" Width="36" Height="36" Foreground="{StaticResource SuccessBrush}" Margin="0,0,0,12"/>
-                        <TextBlock>
-                            <Run Text="{Binding Stats.RevenueThisMonth, StringFormat=N0}" FontSize="36" FontWeight="Bold"/>
-                            <Run Text=" ₽" FontSize="24"/>
-                        </TextBlock>
-                        <TextBlock Text="Выручка за месяц" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,12"/>
-                        <Border Background="#F1F5F9" CornerRadius="8" Padding="10,6" HorizontalAlignment="Left">
-                            <TextBlock FontSize="12" FontWeight="Medium">
-                                <Run Text="Оплачено: "/>
-                                <Run Text="{Binding Stats.PaidRevenueThisMonth, StringFormat=N0}"/>
-                                <Run Text=" ₽"/>
+                <!-- 4. ВЫРУЧКА -->
+                <materialDesign:Card Style="{StaticResource StatCard}" 
+                                    Margin="0"
+                                    RenderTransformOrigin="0.5,0.5">
+                    <materialDesign:Card.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </materialDesign:Card.RenderTransform>
+                    <materialDesign:Card.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0"/>
+                            <GradientStop Color="#F0FDF4" Offset="1"/>
+                        </LinearGradientBrush>
+                    </materialDesign:Card.Background>
+                    <materialDesign:Card.Effect>
+                        <DropShadowEffect Color="#10B981" Opacity="0.15" BlurRadius="20"/>
+                    </materialDesign:Card.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                               Width="64" Height="64"
+                               CornerRadius="32"
+                               HorizontalAlignment="Left"
+                               Margin="0,0,0,16">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#34D399" Offset="0"/>
+                                    <GradientStop Color="#10B981" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#10B981" Opacity="0.4" BlurRadius="16"/>
+                            </Border.Effect>
+                            <materialDesign:PackIcon Kind="CurrencyRub" 
+                                                    Width="32" Height="32" 
+                                                    Foreground="White"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                            <TextBlock Foreground="#10B981" Margin="0,0,0,4">
+                                <Run Text="{Binding Stats.RevenueThisMonth, StringFormat=N0, Mode=OneWay}" 
+                                     FontSize="40" 
+                                     FontWeight="Bold"/>
+                                <Run Text=" ₽" FontSize="28" FontWeight="SemiBold"/>
                             </TextBlock>
+                            <TextBlock Text="Выручка за месяц" 
+                                      FontSize="14"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      FontWeight="Medium"/>
+                        </StackPanel>
+
+                        <Border Grid.Row="2"
+                               Background="#D1FAE5"
+                               CornerRadius="10"
+                               Padding="12,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="CashCheck" 
+                                                        Width="16" Height="16"
+                                                        Foreground="#10B981"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock FontSize="12" 
+                                          FontWeight="SemiBold"
+                                          Foreground="#10B981"
+                                          VerticalAlignment="Center">
+                                    <Run Text="Оплачено:"/>
+                                    <Run Text="{Binding Stats.PaidRevenueThisMonth, StringFormat=N0, Mode=OneWay}"/>
+                                    <Run Text="₽"/>
+                                </TextBlock>
+                            </StackPanel>
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </materialDesign:Card>
             </UniformGrid>
 
-            <!-- ПОСЛЕДНИЕ БРОНИРОВАНИЯ -->
-            <materialDesign:Card Padding="24" Margin="0,16,0,0" UniformCornerRadius="16">
-                <StackPanel>
-                    <DockPanel Margin="0,0,0,16">
-                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                            <materialDesign:PackIcon Kind="ClockOutline" Width="24" Height="24" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Последние бронирования" Style="{StaticResource SectionTitleStyle}" Margin="0"/>
-                        </StackPanel>
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- 📋 ПОСЛЕДНИЕ БРОНИРОВАНИЯ -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <materialDesign:Card Padding="0" UniformCornerRadius="20">
+                <materialDesign:Card.Effect>
+                    <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="24"/>
+                </materialDesign:Card.Effect>
 
-                        <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" 
-                                Style="{StaticResource MaterialDesignOutlinedButton}" Height="36" Padding="16,0">
-                            <StackPanel Orientation="Horizontal">
-                                <materialDesign:PackIcon Kind="Refresh" Width="18" Height="18" Margin="0,0,8,0"/>
-                                <TextBlock Text="Обновить"/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Заголовок таблицы -->
+                    <Border Grid.Row="0"
+                           Padding="28,20"
+                           BorderBrush="#F1F5F9"
+                           BorderThickness="0,0,0,1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FAFBFC" Offset="0"/>
+                                <GradientStop Color="#F8FAFC" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="48" Height="48" 
+                                       CornerRadius="12"
+                                       Margin="0,0,16,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#E0F2FE" Offset="0"/>
+                                            <GradientStop Color="#DBEAFE" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <materialDesign:PackIcon Kind="ClockOutline" 
+                                                            Width="24" Height="24"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{StaticResource NeonCyanDarkBrush}"/>
+                                </Border>
+
+                                <TextBlock Text="Последние бронирования" 
+                                          FontSize="18"
+                                          FontWeight="Bold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"
+                                          VerticalAlignment="Center"/>
                             </StackPanel>
-                        </Button>
-                    </DockPanel>
 
-                    <DataGrid ItemsSource="{Binding RecentBookings}"
-                              AutoGenerateColumns="False"
-                              CanUserAddRows="False"
-                              IsReadOnly="True"
-                              HeadersVisibility="Column"
-                              GridLinesVisibility="None"
-                              BorderThickness="0"
-                              Background="Transparent"
-                              RowHeight="52"
-                              FontSize="14">
+                            <Button HorizontalAlignment="Right"
+                                   Command="{Binding RefreshCommand}"
+                                   ToolTip="Обновить данные" 
+                                   Width="44" Height="44">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#E0F2FE"/>
+                                                <Setter Property="Foreground" Value="{StaticResource NeonCyanDarkBrush}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <Border Width="44" Height="44" CornerRadius="10">
+                                    <materialDesign:PackIcon Kind="Refresh" 
+                                                            Width="22" Height="22"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"/>
+                                </Border>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid с премиум стилем -->
+                    <DataGrid Grid.Row="1"
+                             ItemsSource="{Binding RecentBookings}"
+                             AutoGenerateColumns="False"
+                             CanUserAddRows="False"
+                             IsReadOnly="True"
+                             HeadersVisibility="Column"
+                             GridLinesVisibility="None"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             RowHeight="64"
+                             FontSize="14"
+                             Margin="28,12,28,20">
+
                         <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
                                 <Setter Property="Background" Value="Transparent"/>
                                 <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
-                                <Setter Property="FontWeight" Value="SemiBold"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Padding" Value="16,12"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontSize" Value="11"/>
+                                <Setter Property="Padding" Value="12,12"/>
                                 <Setter Property="BorderThickness" Value="0,0,0,2"/>
                                 <Setter Property="BorderBrush" Value="#E5E7EB"/>
                             </Style>
                         </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.RowStyle>
                             <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
                                 <Setter Property="BorderThickness" Value="0,0,0,1"/>
                                 <Setter Property="BorderBrush" Value="#F1F5F9"/>
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#F8FAFC"/>
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#FAFBFC" Offset="0"/>
+                                                    <GradientStop Color="#F8FAFC" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
                                     </Trigger>
                                 </Style.Triggers>
                             </Style>
                         </DataGrid.RowStyle>
+
                         <DataGrid.CellStyle>
                             <Style TargetType="DataGridCell">
                                 <Setter Property="BorderThickness" Value="0"/>
-                                <Setter Property="Padding" Value="16,0"/>
+                                <Setter Property="Padding" Value="12,0"/>
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="DataGridCell">
-                                            <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                            <Border Padding="{TemplateBinding Padding}" 
+                                                   Background="{TemplateBinding Background}">
                                                 <ContentPresenter VerticalAlignment="Center"/>
                                             </Border>
                                         </ControlTemplate>
@@ -149,23 +615,164 @@
                         </DataGrid.CellStyle>
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Код" Binding="{Binding BookingCode}" Width="130"/>
-                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
-                            <DataGridTextColumn Header="Помещение" Binding="{Binding SpaceName}" Width="*"/>
-                            <DataGridTextColumn Header="Начало" Binding="{Binding StartDateTime, StringFormat='dd.MM.yyyy HH:mm'}" Width="150"/>
-                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalPrice, StringFormat=N2 ₽}" Width="120"/>
-                            <DataGridTemplateColumn Header="Статус" Width="140">
+                            <!-- Код -->
+                            <DataGridTemplateColumn Header="КОД" Width="140">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border CornerRadius="16" Padding="12,6" Background="{Binding StatusColor}">
-                                            <TextBlock Text="{Binding StatusName}" Foreground="White" HorizontalAlignment="Center" FontSize="12" FontWeight="Medium"/>
+                                        <Border Background="#F0F9FF"
+                                               CornerRadius="8"
+                                               Padding="12,8">
+                                            <TextBlock Text="{Binding BookingCode}" 
+                                                      FontFamily="Consolas"
+                                                      FontWeight="Bold"
+                                                      FontSize="13"
+                                                      Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                      HorizontalAlignment="Center"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Клиент с аватаром -->
+                            <DataGridTemplateColumn Header="КЛИЕНТ" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="40" Height="40"
+                                                   CornerRadius="20"
+                                                   Margin="0,0,12,0">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#DBEAFE" Offset="0"/>
+                                                        <GradientStop Color="#E0F2FE" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                                <TextBlock Text="{Binding ClientName, Converter={StaticResource SingleInitialsConverter}}"
+                                                          FontWeight="Bold"
+                                                          FontSize="13"
+                                                          Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding ClientName}" 
+                                                      FontWeight="Medium"
+                                                      FontSize="14"
+                                                      VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Помещение -->
+                            <DataGridTextColumn Header="ПОМЕЩЕНИЕ" Binding="{Binding SpaceName}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Medium"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <!-- Дата и время -->
+                            <DataGridTemplateColumn Header="НАЧАЛО" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#FAFAFA"
+                                               CornerRadius="8"
+                                               Padding="12,8">
+                                            <StackPanel>
+                                                <TextBlock FontSize="13" FontWeight="SemiBold">
+                                                    <Run Text="{Binding StartDateTime, StringFormat='dd.MM.yyyy', Mode=OneWay}"/>
+                                                </TextBlock>
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                    <materialDesign:PackIcon Kind="ClockOutline" 
+                                                                            Width="12" Height="12"
+                                                                            Foreground="{StaticResource TextSecondaryBrush}"
+                                                                            Margin="0,0,6,0"
+                                                                            VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding StartDateTime, StringFormat='HH:mm', Mode=OneWay}"
+                                                              FontSize="11"
+                                                              Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Сумма -->
+                            <DataGridTemplateColumn Header="СУММА" Width="130">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#F0FDF4"
+                                               CornerRadius="8"
+                                               Padding="12,8">
+                                            <TextBlock HorizontalAlignment="Center">
+                                                <Run Text="{Binding TotalPrice, StringFormat=N0, Mode=OneWay}" 
+                                                     FontWeight="Bold"
+                                                     FontSize="15"
+                                                     Foreground="{StaticResource SuccessBrush}"/>
+                                                <Run Text=" ₽" 
+                                                     FontSize="11"
+                                                     Foreground="{StaticResource SuccessBrush}"/>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Статус -->
+                            <DataGridTemplateColumn Header="СТАТУС" Width="160">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="10" 
+                                               Padding="12,8" 
+                                               Background="{Binding StatusColor}">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="{Binding StatusColor}" 
+                                                                 Opacity="0.3" 
+                                                                 BlurRadius="12"/>
+                                            </Border.Effect>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <materialDesign:PackIcon Width="16" Height="16"
+                                                                        Foreground="White"
+                                                                        Margin="0,0,8,0"
+                                                                        VerticalAlignment="Center">
+                                                    <materialDesign:PackIcon.Style>
+                                                        <Style TargetType="materialDesign:PackIcon">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Подтверждено">
+                                                                    <Setter Property="Kind" Value="CheckCircle"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Ожидание">
+                                                                    <Setter Property="Kind" Value="ClockOutline"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Оплачено">
+                                                                    <Setter Property="Kind" Value="CashCheck"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Завершено">
+                                                                    <Setter Property="Kind" Value="CheckAll"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Отменено">
+                                                                    <Setter Property="Kind" Value="CloseCircle"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </materialDesign:PackIcon.Style>
+                                                </materialDesign:PackIcon>
+                                                <TextBlock Text="{Binding StatusName}" 
+                                                          Foreground="White" 
+                                                          FontSize="12" 
+                                                          FontWeight="Bold"
+                                                          VerticalAlignment="Center"/>
+                                            </StackPanel>
                                         </Border>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                </StackPanel>
+                </Grid>
             </materialDesign:Card>
         </StackPanel>
     </ScrollViewer>

@@ -43,3 +43,7 @@ E:\CoworkingIS\obj\Debug\Views\DashboardView.baml
 E:\CoworkingIS\obj\Debug\Views\LoginWindow.baml
 E:\CoworkingIS\obj\Debug\Views\SpacesView.g.cs
 E:\CoworkingIS\obj\Debug\Views\SpacesView.baml
+E:\CoworkingIS\obj\Debug\Views\BookingsView.g.cs
+E:\CoworkingIS\obj\Debug\Views\BookingsView.baml
+E:\CoworkingIS\obj\Debug\Views\ClientsView.g.cs
+E:\CoworkingIS\obj\Debug\Views\ClientsView.baml

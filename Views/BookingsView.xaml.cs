@@ -1,0 +1,12 @@
+﻿using System.Windows.Controls;
+
+namespace CoworkingIS.Views
+{
+    public partial class BookingsView : UserControl
+    {
+        public BookingsView()
+        {
+            InitializeComponent();
+        }
+    }
+}

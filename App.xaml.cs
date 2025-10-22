@@ -1,17 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 
 namespace CoworkingIS
 {
-    /// <summary>
-    /// Логика взаимодействия для App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        protected override void OnExit(ExitEventArgs e)
+        {
+            // ✅ Принудительно закрываем все подключения к БД
+            try
+            {
+                var context = new CoworkingDBEntities();
+                context.Database.Connection.Close();
+                context.Dispose();
+            }
+            catch { }
+
+            base.OnExit(e);
+        }
     }
 }

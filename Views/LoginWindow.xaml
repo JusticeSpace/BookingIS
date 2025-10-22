@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:viewmodels="clr-namespace:CoworkingIS.ViewModels"
+        xmlns:converters="clr-namespace:CoworkingIS.Converters"
         Title="Вход в систему - ПУЛЬС" 
-        Height="680" Width="1200"
+        Height="760" Width="1280"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -17,66 +18,115 @@
     </Window.DataContext>
 
     <Window.Resources>
-        <!-- EASING FUNCTIONS -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- 🎯 EASING FUNCTIONS -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
         <QuadraticEase x:Key="EaseInOutQuad" EasingMode="EaseInOut"/>
         <QuadraticEase x:Key="EaseOutQuad" EasingMode="EaseOut"/>
         <CubicEase x:Key="EaseOutCubic" EasingMode="EaseOut"/>
+        <CubicEase x:Key="EaseInOutCubic" EasingMode="EaseInOut"/>
+        <CircleEase x:Key="EaseOutCircle" EasingMode="EaseOut"/>
+        <BackEase x:Key="EaseOutBack" EasingMode="EaseOut" Amplitude="0.3"/>
+
+        <!-- ✅ КОНВЕРТЕРЫ -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- 🎨 УЛУЧШЕННЫЕ ГРАДИЕНТЫ -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <LinearGradientBrush x:Key="EnhancedMidnightGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F172A" Offset="0"/>
+            <GradientStop Color="#1E293B" Offset="0.5"/>
+            <GradientStop Color="#0F172A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassGradient" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#30FFFFFF" Offset="0"/>
+            <GradientStop Color="#10FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
     </Window.Resources>
 
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 🎭 ВХОДНАЯ АНИМАЦИЯ -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
     <Window.Triggers>
         <EventTrigger RoutedEvent="Loaded">
             <BeginStoryboard>
                 <Storyboard>
+                    <!-- Главная карточка -->
                     <DoubleAnimation Storyboard.TargetName="MainCard"
                                    Storyboard.TargetProperty="Opacity"
-                                   From="0" To="1" Duration="0:0:0.6"/>
-                    <DoubleAnimation Storyboard.TargetName="MainCard"
-                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                   From="0.95" To="1" Duration="0:0:0.6"
+                                   From="0" To="1" Duration="0:0:0.8"
                                    EasingFunction="{StaticResource EaseOutCubic}"/>
                     <DoubleAnimation Storyboard.TargetName="MainCard"
-                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                   From="0.95" To="1" Duration="0:0:0.6"
+                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                   From="30" To="0" Duration="0:0:0.8"
                                    EasingFunction="{StaticResource EaseOutCubic}"/>
+
+                    <!-- Левая панель -->
+                    <DoubleAnimation Storyboard.TargetName="LeftPanel"
+                                   Storyboard.TargetProperty="Opacity"
+                                   From="0" To="1" Duration="0:0:0.6"
+                                   BeginTime="0:0:0.2"/>
+
+                    <!-- Правая панель -->
+                    <DoubleAnimation Storyboard.TargetName="RightPanel"
+                                   Storyboard.TargetProperty="Opacity"
+                                   From="0" To="1" Duration="0:0:0.6"
+                                   BeginTime="0:0:0.3"/>
                 </Storyboard>
             </BeginStoryboard>
         </EventTrigger>
     </Window.Triggers>
 
-    <materialDesign:Card x:Name="MainCard" UniformCornerRadius="24" RenderTransformOrigin="0.5,0.5">
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 🎴 MAIN CARD -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <materialDesign:Card x:Name="MainCard" 
+                        UniformCornerRadius="28" 
+                        RenderTransformOrigin="0.5,0.5"
+                        Opacity="0">
         <materialDesign:Card.RenderTransform>
-            <ScaleTransform ScaleX="1" ScaleY="1"/>
+            <TranslateTransform Y="0"/>
         </materialDesign:Card.RenderTransform>
         <materialDesign:Card.Effect>
-            <DropShadowEffect Color="#0F172A" Opacity="0.4" BlurRadius="40" ShadowDepth="0"/>
+            <DropShadowEffect Color="#0F172A" Opacity="0.5" BlurRadius="60" ShadowDepth="0"/>
         </materialDesign:Card.Effect>
 
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="5*"/>
-                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="1.4*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <!-- ═══════════════════════════════════════════════════════════ -->
-            <!-- 🌃 ЛЕВАЯ ЧАСТЬ - MIDNIGHT BACKGROUND -->
+            <!-- 🌌 ЛЕВАЯ ЧАСТЬ - PREMIUM MIDNIGHT BACKGROUND -->
             <!-- ═══════════════════════════════════════════════════════════ -->
-            <Border Grid.Column="0" 
-                   Background="{StaticResource MidnightGradient}"
-                   CornerRadius="24,0,0,24">
+            <Border x:Name="LeftPanel" 
+                   Grid.Column="0" 
+                   Background="{StaticResource EnhancedMidnightGradient}"
+                   CornerRadius="28,0,0,28"
+                   Opacity="0">
 
                 <Grid>
-                    <!-- 🌊 АНИМИРОВАННЫЙ ФОН -->
+                    <!-- 🌊 MESH GRADIENT BACKGROUND -->
                     <Canvas ClipToBounds="True">
-                        <!-- Круг 1 - вращается -->
-                        <Ellipse x:Name="Circle1" Width="400" Height="400" 
-                                Canvas.Left="-150" Canvas.Top="-150"
+                        <!-- Большой градиентный круг 1 -->
+                        <Ellipse x:Name="MeshCircle1" 
+                                Width="500" Height="500" 
+                                Canvas.Left="-200" Canvas.Top="-150"
                                 RenderTransformOrigin="0.5,0.5">
                             <Ellipse.RenderTransform>
-                                <RotateTransform Angle="0"/>
+                                <TransformGroup>
+                                    <RotateTransform Angle="0"/>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </TransformGroup>
                             </Ellipse.RenderTransform>
                             <Ellipse.Fill>
                                 <RadialGradientBrush>
-                                    <GradientStop Color="#4422D3EE" Offset="0"/>
+                                    <GradientStop Color="#5022D3EE" Offset="0"/>
+                                    <GradientStop Color="#2022D3EE" Offset="0.5"/>
                                     <GradientStop Color="#0022D3EE" Offset="1"/>
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
@@ -84,25 +134,68 @@
                                 <EventTrigger RoutedEvent="Loaded">
                                     <BeginStoryboard>
                                         <Storyboard RepeatBehavior="Forever">
-                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
-                                                           From="0" To="360" Duration="0:0:30"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(RotateTransform.Angle)"
+                                                           From="0" To="360" Duration="0:0:40"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(ScaleTransform.ScaleX)"
+                                                           From="1" To="1.2" Duration="0:0:8"
+                                                           AutoReverse="True" RepeatBehavior="Forever"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(ScaleTransform.ScaleY)"
+                                                           From="1" To="1.2" Duration="0:0:8"
+                                                           AutoReverse="True" RepeatBehavior="Forever"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </EventTrigger>
                             </Ellipse.Triggers>
                         </Ellipse>
 
-                        <!-- Круг 2 - пульсирует -->
-                        <Ellipse x:Name="Circle2" Width="250" Height="250" 
-                                Canvas.Right="-80" Canvas.Bottom="-80"
+                        <!-- Градиентный круг 2 -->
+                        <Ellipse x:Name="MeshCircle2" 
+                                Width="380" Height="380" 
+                                Canvas.Right="-120" Canvas.Bottom="-100"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <TransformGroup>
+                                    <RotateTransform Angle="0"/>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </TransformGroup>
+                            </Ellipse.RenderTransform>
+                            <Ellipse.Fill>
+                                <RadialGradientBrush>
+                                    <GradientStop Color="#40A78BFA" Offset="0"/>
+                                    <GradientStop Color="#20A78BFA" Offset="0.5"/>
+                                    <GradientStop Color="#00A78BFA" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                            <Ellipse.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(RotateTransform.Angle)"
+                                                           From="360" To="0" Duration="0:0:35"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(ScaleTransform.ScaleX)"
+                                                           From="1" To="1.15" Duration="0:0:6"
+                                                           AutoReverse="True" RepeatBehavior="Forever"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(ScaleTransform.ScaleY)"
+                                                           From="1" To="1.15" Duration="0:0:6"
+                                                           AutoReverse="True" RepeatBehavior="Forever"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Ellipse.Triggers>
+                        </Ellipse>
+
+                        <!-- Градиентный круг 3 -->
+                        <Ellipse Width="280" Height="280" 
+                                Canvas.Left="150" Canvas.Bottom="40"
                                 RenderTransformOrigin="0.5,0.5">
                             <Ellipse.RenderTransform>
                                 <ScaleTransform ScaleX="1" ScaleY="1"/>
                             </Ellipse.RenderTransform>
                             <Ellipse.Fill>
                                 <RadialGradientBrush>
-                                    <GradientStop Color="#30A78BFA" Offset="0"/>
-                                    <GradientStop Color="#00A78BFA" Offset="1"/>
+                                    <GradientStop Color="#3022D3EE" Offset="0"/>
+                                    <GradientStop Color="#1522D3EE" Offset="0.6"/>
+                                    <GradientStop Color="#0022D3EE" Offset="1"/>
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                             <Ellipse.Triggers>
@@ -110,218 +203,512 @@
                                     <BeginStoryboard>
                                         <Storyboard RepeatBehavior="Forever" AutoReverse="True">
                                             <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                                           From="1" To="1.15" Duration="0:0:3"/>
+                                                           From="1" To="1.25" Duration="0:0:7"/>
                                             <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                                           From="1" To="1.15" Duration="0:0:3"/>
+                                                           From="1" To="1.25" Duration="0:0:7"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </EventTrigger>
                             </Ellipse.Triggers>
                         </Ellipse>
 
-                        <!-- Круг 3 -->
-                        <Ellipse Width="180" Height="180" 
-                                Canvas.Left="120" Canvas.Bottom="60">
-                            <Ellipse.Fill>
-                                <RadialGradientBrush>
-                                    <GradientStop Color="#2822D3EE" Offset="0"/>
-                                    <GradientStop Color="#0022D3EE" Offset="1"/>
-                                </RadialGradientBrush>
-                            </Ellipse.Fill>
-                        </Ellipse>
+                        <!-- ✨ РАСШИРЕННАЯ СИСТЕМА ЧАСТИЦ -->
+                        <ItemsControl>
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.Items>
+                                <!-- Частица 1 -->
+                                <Ellipse Width="5" Height="5" Fill="#4022D3EE" Opacity="0">
+                                    <Canvas.Left>120</Canvas.Left>
+                                    <Canvas.Top>180</Canvas.Top>
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform Y="0"/>
+                                    </Ellipse.RenderTransform>
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="0.7" Duration="0:0:2"
+                                                                   AutoReverse="True" BeginTime="0:0:0"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                   From="0" To="-40" Duration="0:0:4"
+                                                                   AutoReverse="True"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
 
-                        <!-- ✨ ПЛАВАЮЩИЕ ЧАСТИЦЫ -->
-                        <Ellipse Width="4" Height="4" Canvas.Left="100" Canvas.Top="150" Fill="#3322D3EE" Opacity="0.6"/>
-                        <Ellipse Width="3" Height="3" Canvas.Left="250" Canvas.Top="80" Fill="#33A78BFA" Opacity="0.5"/>
-                        <Ellipse Width="5" Height="5" Canvas.Left="400" Canvas.Top="300" Fill="#3322D3EE" Opacity="0.7"/>
-                        <Ellipse Width="3" Height="3" Canvas.Left="180" Canvas.Top="400" Fill="#33A78BFA" Opacity="0.4"/>
-                        <Ellipse Width="4" Height="4" Canvas.Left="350" Canvas.Top="180" Fill="#3322D3EE" Opacity="0.6"/>
+                                <!-- Частица 2 -->
+                                <Ellipse Width="4" Height="4" Fill="#40A78BFA" Opacity="0">
+                                    <Canvas.Left>300</Canvas.Left>
+                                    <Canvas.Top>120</Canvas.Top>
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform Y="0"/>
+                                    </Ellipse.RenderTransform>
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="0.6" Duration="0:0:2.5"
+                                                                   AutoReverse="True" BeginTime="0:0:0.5"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                   From="0" To="-50" Duration="0:0:5"
+                                                                   AutoReverse="True"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
+
+                                <!-- Частица 3 -->
+                                <Ellipse Width="6" Height="6" Fill="#4022D3EE" Opacity="0">
+                                    <Canvas.Left>480</Canvas.Left>
+                                    <Canvas.Top>350</Canvas.Top>
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform Y="0"/>
+                                    </Ellipse.RenderTransform>
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="0.8" Duration="0:0:3"
+                                                                   AutoReverse="True" BeginTime="0:0:1"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                   From="0" To="-35" Duration="0:0:6"
+                                                                   AutoReverse="True"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
+
+                                <!-- Частица 4 -->
+                                <Ellipse Width="3" Height="3" Fill="#40A78BFA" Opacity="0">
+                                    <Canvas.Left>220</Canvas.Left>
+                                    <Canvas.Top>450</Canvas.Top>
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform Y="0"/>
+                                    </Ellipse.RenderTransform>
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="0.5" Duration="0:0:2"
+                                                                   AutoReverse="True" BeginTime="0:0:1.5"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                   From="0" To="-45" Duration="0:0:4"
+                                                                   AutoReverse="True"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
+
+                                <!-- Частица 5 -->
+                                <Ellipse Width="5" Height="5" Fill="#4022D3EE" Opacity="0">
+                                    <Canvas.Left>420</Canvas.Left>
+                                    <Canvas.Top>220</Canvas.Top>
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform Y="0"/>
+                                    </Ellipse.RenderTransform>
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="0.65" Duration="0:0:2.8"
+                                                                   AutoReverse="True" BeginTime="0:0:0.8"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                   From="0" To="-42" Duration="0:0:5.5"
+                                                                   AutoReverse="True"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
+                            </ItemsControl.Items>
+                        </ItemsControl>
                     </Canvas>
 
-                    <!-- ✅ ДОБАВЛЕН ScrollViewer для адаптивности -->
+                    <!-- ✅ КОНТЕНТ С ОПТИМИЗИРОВАННЫМИ ГРАНИЦАМИ -->
                     <ScrollViewer VerticalScrollBarVisibility="Disabled" 
                                  HorizontalScrollBarVisibility="Disabled"
-                                 Padding="20">
+                                 Padding="30,20,30,20">
                         <StackPanel VerticalAlignment="Center" 
                                    HorizontalAlignment="Center"
-                                   Margin="50,40,50,40">
+                                   Margin="40,30,40,30"
+                                   MaxWidth="500">
 
-                            <!-- 💎 ГЛАВНАЯ ИКОНКА С ПУЛЬСАЦИЕЙ -->
-                            <Grid Width="100" Height="100" Margin="0,0,0,30">
-                                <Border x:Name="MainIconBorder"
+                            <!-- 💎 ОПТИМИЗИРОВАННАЯ ИКОНКА (уменьшена) -->
+                            <Grid Width="100" Height="100" Margin="0,0,0,25">
+                                <!-- Внешнее свечение -->
+                                <Border x:Name="IconGlow"
                                        Background="{StaticResource NeonGradient}"
                                        Width="100" Height="100"
                                        CornerRadius="50"
-                                       RenderTransformOrigin="0.5,0.5" Margin="0,36,0,-36">
+                                       Opacity="0.3"
+                                       RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                    </Border.RenderTransform>
+                                    <Border.Effect>
+                                        <BlurEffect Radius="30"/>
+                                    </Border.Effect>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0.3" To="0.6" Duration="0:0:2"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Border.Triggers>
+                                </Border>
+
+                                <!-- Главная иконка -->
+                                <Border x:Name="MainIconBorder"
+                                       Background="{StaticResource NeonGradient}"
+                                       Width="90" Height="90"
+                                       CornerRadius="45"
+                                       RenderTransformOrigin="0.5,0.5">
                                     <Border.RenderTransform>
                                         <ScaleTransform ScaleX="1" ScaleY="1"/>
                                     </Border.RenderTransform>
                                     <Border.Effect>
-                                        <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="40" ShadowDepth="0"/>
+                                        <DropShadowEffect Color="#22D3EE" Opacity="0.7" BlurRadius="40" ShadowDepth="0"/>
                                     </Border.Effect>
                                     <Border.Triggers>
                                         <EventTrigger RoutedEvent="Loaded">
                                             <BeginStoryboard>
                                                 <Storyboard RepeatBehavior="Forever" AutoReverse="True">
                                                     <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                                                   From="1" To="1.08" Duration="0:0:2"/>
+                                                                   From="1" To="1.05" Duration="0:0:2.5"
+                                                                   EasingFunction="{StaticResource EaseInOutQuad}"/>
                                                     <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                                                   From="1" To="1.08" Duration="0:0:2"/>
+                                                                   From="1" To="1.05" Duration="0:0:2.5"
+                                                                   EasingFunction="{StaticResource EaseInOutQuad}"/>
                                                 </Storyboard>
                                             </BeginStoryboard>
                                         </EventTrigger>
                                     </Border.Triggers>
 
-                                    <materialDesign:PackIcon Kind="ChartLineVariant"
-                                                            Width="60" Height="60"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            Foreground="White"/>
+                                    <Grid>
+                                        <!-- Glass overlay -->
+                                        <Border Background="{StaticResource GlassGradient}"
+                                               CornerRadius="45"/>
+
+                                        <materialDesign:PackIcon Kind="ChartLineVariant"
+                                                                Width="55" Height="55"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Foreground="White">
+                                            <materialDesign:PackIcon.Effect>
+                                                <DropShadowEffect Color="#000000" Opacity="0.3" BlurRadius="10" ShadowDepth="3"/>
+                                            </materialDesign:PackIcon.Effect>
+                                        </materialDesign:PackIcon>
+                                    </Grid>
                                 </Border>
                             </Grid>
 
-                            <!-- 📝 НАЗВАНИЕ С АНИМАЦИЕЙ -->
-                            <TextBlock x:Name="TitleText" Text="ПУЛЬС" 
-                                      FontSize="56" 
+                            <!-- 📝 ОПТИМИЗИРОВАННЫЙ ЗАГОЛОВОК -->
+                            <TextBlock x:Name="TitleText" 
+                                      Text="П  У  Л  Ь  С" 
+                                      FontSize="52" 
                                       FontWeight="Black"
                                       Foreground="White"
                                       HorizontalAlignment="Center"
                                       RenderTransformOrigin="0.5,0.5"
-                                      Opacity="0">
+                                      Opacity="0"
+                                      Margin="0,0,0,5">
                                 <TextBlock.RenderTransform>
                                     <TranslateTransform Y="30"/>
                                 </TextBlock.RenderTransform>
                                 <TextBlock.Effect>
-                                    <DropShadowEffect Color="#22D3EE" Opacity="0.5" BlurRadius="20" ShadowDepth="0"/>
+                                    <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="25" ShadowDepth="0"/>
                                 </TextBlock.Effect>
                                 <TextBlock.Triggers>
                                     <EventTrigger RoutedEvent="Loaded">
                                         <BeginStoryboard>
                                             <Storyboard>
                                                 <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                               From="0" To="1" Duration="0:0:0.8"
-                                                               BeginTime="0:0:0.2"/>
+                                                               From="0" To="1" Duration="0:0:1"
+                                                               BeginTime="0:0:0.3"
+                                                               EasingFunction="{StaticResource EaseOutCubic}"/>
                                                 <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
-                                                               From="30" To="0" Duration="0:0:0.8"
-                                                               BeginTime="0:0:0.2"
-                                                               EasingFunction="{StaticResource EaseOutQuad}"/>
+                                                               From="30" To="0" Duration="0:0:1"
+                                                               BeginTime="0:0:0.3"
+                                                               EasingFunction="{StaticResource EaseOutBack}"/>
                                             </Storyboard>
                                         </BeginStoryboard>
                                     </EventTrigger>
                                 </TextBlock.Triggers>
                             </TextBlock>
 
-                            <TextBlock Text="Коворкинг менеджер" 
-                                      FontSize="18" 
+                            <TextBlock x:Name="SubtitleText"
+                                      Text="К О В О Р К И Н Г   М Е Н Е Д Ж Е Р" 
+                                      FontSize="15" 
                                       FontWeight="Light"
                                       Foreground="White"
                                       HorizontalAlignment="Center"
-                                      Opacity="0.9"
-                                      Margin="0,10,0,0"/>
-
-                            <!-- ДЕКОРАТИВНАЯ ЛИНИЯ -->
-                            <Border Height="2" 
-                                   Width="100"
-                                   Margin="0,40,0,40">
-                                <Border.Background>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#0022D3EE" Offset="0"/>
-                                        <GradientStop Color="#FF22D3EE" Offset="0.5"/>
-                                        <GradientStop Color="#0022D3EE" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Border.Background>
-                            </Border>
-
-                            <!-- ОПИСАНИЕ -->
-                            <TextBlock TextAlignment="Center"
-                                      Foreground="White"
-                                      Opacity="0.85"
-                                      FontSize="15"
-                                      LineHeight="26"
-                                      MaxWidth="380"
-                                      FontWeight="Light"
-                                      Margin="0,0,0,40">
-                                Инновационная платформа<LineBreak/>
-                                для управления бронированиями<LineBreak/>
-                                коворкинг-пространства нового поколения
+                                      Opacity="0"
+                                      Margin="0,0,0,30">
+                                <TextBlock.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                               From="0" To="0.9" Duration="0:0:0.8"
+                                                               BeginTime="0:0:0.5"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </TextBlock.Triggers>
                             </TextBlock>
 
-                            <!-- ⚡ FEATURES - ✅ ИСПРАВЛЕНО с Padding для эффектов -->
-                            <StackPanel Margin="0,0,0,20">
+                            <!-- ПРЕМИУМ ДЕКОРАТИВНАЯ ЛИНИЯ -->
+                            <Grid Height="3" Width="100" Margin="0,0,0,30">
+                                <Border Height="1" Background="#1022D3EE" VerticalAlignment="Top"/>
+                                <Border x:Name="AnimatedLine" Height="3" HorizontalAlignment="Left" Width="0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#0022D3EE" Offset="0"/>
+                                            <GradientStop Color="#FF22D3EE" Offset="0.5"/>
+                                            <GradientStop Color="#0022D3EE" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#22D3EE" Opacity="0.8" BlurRadius="12" ShadowDepth="0"/>
+                                    </Border.Effect>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                                   From="0" To="100" Duration="0:0:0.8"
+                                                                   BeginTime="0:0:0.7"
+                                                                   EasingFunction="{StaticResource EaseOutCubic}"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Border.Triggers>
+                                </Border>
+                            </Grid>
+
+                            <!-- ОПТИМИЗИРОВАННОЕ ОПИСАНИЕ -->
+                            <TextBlock x:Name="DescriptionText"
+                                      TextAlignment="Center"
+                                      Foreground="White"
+                                      Opacity="0"
+                                      FontSize="14"
+                                      LineHeight="24"
+                                      MaxWidth="400"
+                                      FontWeight="Light"
+                                      Margin="0,0,0,35">
+                                <Run Text="Инновационная платформа"/><LineBreak/>
+                                <Run Text="для управления бронированиями"/><LineBreak/>
+                                <Run Text="коворкинг-пространства нового поколения"/>
+                                <TextBlock.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                               From="0" To="0.85" Duration="0:0:0.8"
+                                                               BeginTime="0:0:0.9"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </TextBlock.Triggers>
+                            </TextBlock>
+
+                            <!-- ⚡ ОПТИМИЗИРОВАННЫЕ FEATURES -->
+                            <StackPanel x:Name="FeaturesPanel" Margin="0,0,0,20">
                                 <!-- Feature 1 -->
-                                <StackPanel Orientation="Horizontal" Width="250"
-                                           Margin="0,8"
-                                           HorizontalAlignment="Center">
-                                    <!-- ✅ ИСПРАВЛЕНИЕ: Добавлен Margin для эффекта свечения -->
-                                    <Grid Width="36" Height="36" Margin="0,0,16,0">
-                                        <Border Background="{StaticResource NeonCyanBrush}"
-                                               Width="36" Height="36"
-                                               CornerRadius="8">
-                                            <Border.Effect>
-                                                <DropShadowEffect Color="#22D3EE" Opacity="0.5" BlurRadius="15" ShadowDepth="0"/>
-                                            </Border.Effect>
-                                            <materialDesign:PackIcon Kind="FlashOutline" 
-                                                                    Width="20" Height="20"
-                                                                    HorizontalAlignment="Center"
-                                                                    VerticalAlignment="Center"
-                                                                    Foreground="White"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock Text="Моментальное бронирование" 
-                                              Foreground="White" 
-                                              FontSize="14"
-                                              VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Border x:Name="Feature1"
+                                       Background="#10FFFFFF"
+                                       CornerRadius="12"
+                                       Padding="14,10"
+                                       Margin="0,0,0,10"
+                                       Opacity="0"
+                                       RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <TranslateTransform X="-30"/>
+                                    </Border.RenderTransform>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#000000" Opacity="0.2" BlurRadius="15" ShadowDepth="0"/>
+                                    </Border.Effect>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="1" Duration="0:0:0.6"
+                                                                   BeginTime="0:0:1.1"
+                                                                   EasingFunction="{StaticResource EaseOutCubic}"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                   From="-30" To="0" Duration="0:0:0.6"
+                                                                   BeginTime="0:0:1.1"
+                                                                   EasingFunction="{StaticResource EaseOutBack}"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Border.Triggers>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Grid Width="36" Height="36" Margin="0,0,12,0">
+                                            <Border Background="{StaticResource NeonCyanBrush}"
+                                                   Width="36" Height="36"
+                                                   CornerRadius="10">
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="16" ShadowDepth="0"/>
+                                                </Border.Effect>
+                                                <materialDesign:PackIcon Kind="FlashOutline" 
+                                                                        Width="18" Height="18"
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Моментальное бронирование" 
+                                                      Foreground="White" 
+                                                      FontSize="13"
+                                                      FontWeight="SemiBold"
+                                                      Margin="0,0,0,2"/>
+                                            <TextBlock Text="Резервация за 30 секунд" 
+                                                      Foreground="White" 
+                                                      FontSize="11"
+                                                      Opacity="0.7"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
 
                                 <!-- Feature 2 -->
-                                <StackPanel Orientation="Horizontal" Width="250" 
-                                           Margin="0,8"
-                                           HorizontalAlignment="Center">
-                                    <!-- ✅ ИСПРАВЛЕНИЕ: Добавлен Grid с Margin -->
-                                    <Grid Width="36" Height="36" Margin="0,0,16,0">
-                                        <Border Background="{StaticResource AccentBrush}"
-                                               Width="36" Height="36"
-                                               CornerRadius="8">
-                                            <Border.Effect>
-                                                <DropShadowEffect Color="#A78BFA" Opacity="0.5" BlurRadius="15" ShadowDepth="0"/>
-                                            </Border.Effect>
-                                            <materialDesign:PackIcon Kind="ChartLineVariant" 
-                                                                    Width="20" Height="20"
-                                                                    HorizontalAlignment="Center"
-                                                                    VerticalAlignment="Center"
-                                                                    Foreground="White"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock Text="Продвинутая аналитика" 
-                                              Foreground="White" 
-                                              FontSize="14"
-                                              VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Border x:Name="Feature2"
+                                       Background="#10FFFFFF"
+                                       CornerRadius="12"
+                                       Padding="14,10"
+                                       Margin="0,0,0,10"
+                                       Opacity="0"
+                                       RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <TranslateTransform X="-30"/>
+                                    </Border.RenderTransform>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#000000" Opacity="0.2" BlurRadius="15" ShadowDepth="0"/>
+                                    </Border.Effect>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="1" Duration="0:0:0.6"
+                                                                   BeginTime="0:0:1.3"
+                                                                   EasingFunction="{StaticResource EaseOutCubic}"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                   From="-30" To="0" Duration="0:0:0.6"
+                                                                   BeginTime="0:0:1.3"
+                                                                   EasingFunction="{StaticResource EaseOutBack}"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Border.Triggers>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Grid Width="36" Height="36" Margin="0,0,12,0">
+                                            <Border Background="{StaticResource AccentBrush}"
+                                                   Width="36" Height="36"
+                                                   CornerRadius="10">
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#A78BFA" Opacity="0.6" BlurRadius="16" ShadowDepth="0"/>
+                                                </Border.Effect>
+                                                <materialDesign:PackIcon Kind="ChartLineVariant" 
+                                                                        Width="18" Height="18"
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Продвинутая аналитика" 
+                                                      Foreground="White" 
+                                                      FontSize="13"
+                                                      FontWeight="SemiBold"
+                                                      Margin="0,0,0,2"/>
+                                            <TextBlock Text="Отчёты в реальном времени" 
+                                                      Foreground="White" 
+                                                      FontSize="11"
+                                                      Opacity="0.7"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
 
                                 <!-- Feature 3 -->
-                                <StackPanel Orientation="Horizontal" 
-                                           Margin="0,8"
-                                           HorizontalAlignment="Center" Width="250">
-                                    <!-- ✅ ИСПРАВЛЕНИЕ: Добавлен Grid с Margin -->
-                                    <Grid Width="36" Height="36" Margin="0,0,16,0">
-                                        <Border Background="{StaticResource NeonCyanBrush}"
-                                               Width="36" Height="36"
-                                               CornerRadius="8">
-                                            <Border.Effect>
-                                                <DropShadowEffect Color="#22D3EE" Opacity="0.5" BlurRadius="15" ShadowDepth="0"/>
-                                            </Border.Effect>
-                                            <materialDesign:PackIcon Kind="CloudLock" 
-                                                                    Width="20" Height="20"
-                                                                    HorizontalAlignment="Center"
-                                                                    VerticalAlignment="Center"
-                                                                    Foreground="White"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock Text="Надёжная защита данных" 
-                                              Foreground="White" 
-                                              FontSize="14"
-                                              VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Border x:Name="Feature3"
+                                       Background="#10FFFFFF"
+                                       CornerRadius="12"
+                                       Padding="14,10"
+                                       Opacity="0"
+                                       RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <TranslateTransform X="-30"/>
+                                    </Border.RenderTransform>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#000000" Opacity="0.2" BlurRadius="15" ShadowDepth="0"/>
+                                    </Border.Effect>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                   From="0" To="1" Duration="0:0:0.6"
+                                                                   BeginTime="0:0:1.5"
+                                                                   EasingFunction="{StaticResource EaseOutCubic}"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                   From="-30" To="0" Duration="0:0:0.6"
+                                                                   BeginTime="0:0:1.5"
+                                                                   EasingFunction="{StaticResource EaseOutBack}"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Border.Triggers>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Grid Width="36" Height="36" Margin="0,0,12,0">
+                                            <Border Background="{StaticResource NeonCyanBrush}"
+                                                   Width="36" Height="36"
+                                                   CornerRadius="10">
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="16" ShadowDepth="0"/>
+                                                </Border.Effect>
+                                                <materialDesign:PackIcon Kind="ShieldCheckOutline" 
+                                                                        Width="18" Height="18"
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Надёжная защита данных" 
+                                                      Foreground="White" 
+                                                      FontSize="13"
+                                                      FontWeight="SemiBold"
+                                                      Margin="0,0,0,2"/>
+                                            <TextBlock Text="Шифрование AES-256" 
+                                                      Foreground="White" 
+                                                      FontSize="11"
+                                                      Opacity="0.7"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
 
                         </StackPanel>
@@ -330,9 +717,12 @@
             </Border>
 
             <!-- ═══════════════════════════════════════════════════════════ -->
-            <!-- 📋 ПРАВАЯ ЧАСТЬ - ФОРМА -->
+            <!-- 📋 ПРАВАЯ ЧАСТЬ - ОПТИМИЗИРОВАННАЯ ФОРМА -->
             <!-- ═══════════════════════════════════════════════════════════ -->
-            <Grid Grid.Column="1" Background="White">
+            <Grid x:Name="RightPanel" 
+                  Grid.Column="1" 
+                  Background="White"
+                  Opacity="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -340,242 +730,506 @@
 
                 <!-- ❌ КНОПКА ЗАКРЫТЬ -->
                 <Button Grid.Row="0"
-                       Style="{StaticResource MaterialDesignIconButton}"
+                       Width="44" Height="44"
                        HorizontalAlignment="Right"
-                       Margin="20"
+                       Margin="16"
                        Click="CloseButton_Click"
-                       Foreground="{StaticResource TextSecondaryBrush}">
-                    <materialDesign:PackIcon Kind="Close" 
-                                            Width="24" Height="24"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"/>
+                       Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FEE2E2"/>
+                                    <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <Border Width="44" Height="44" CornerRadius="12">
+                        <materialDesign:PackIcon Kind="Close" 
+                                                Width="20" Height="20"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"/>
+                    </Border>
                 </Button>
 
-                <!-- 📝 ФОРМА -->
-                <StackPanel Grid.Row="1"
-                           VerticalAlignment="Center" 
-                           Margin="70,0">
+                <!-- 📝 ФОРМА БЕЗ SCROLL -->
+                <Grid Grid.Row="1" Margin="60,0,60,30">
+                    <StackPanel VerticalAlignment="Center">
 
-                    <TextBlock Text="С возвращением!" 
-                              FontSize="36" 
-                              FontWeight="Bold"
-                              Foreground="{StaticResource TextPrimaryBrush}"
-                              Margin="0,0,0,8"/>
+                        <!-- Заголовок -->
+                        <StackPanel Margin="0,0,0,32">
+                            <TextBlock Text="С возвращением!" 
+                                      FontSize="32" 
+                                      FontWeight="Bold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,8">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect Color="#22D3EE" Opacity="0.08" BlurRadius="8" ShadowDepth="2"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
 
-                    <TextBlock Text="Войдите в систему для продолжения" 
-                              FontSize="15" 
-                              Foreground="{StaticResource TextSecondaryBrush}"
-                              Margin="0,0,0,40"/>
-
-                    <!-- 👤 ЛОГИН -->
-                    <TextBox materialDesign:HintAssist.Hint="Логин"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                            FontSize="16"
-                            Height="56"
-                            Margin="0,0,0,20"
-                            materialDesign:TextFieldAssist.UnderlineBrush="{StaticResource NeonCyanBrush}"
-                            Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.InputBindings>
-                            <KeyBinding Key="Enter" Command="{Binding LoginCommand}"/>
-                        </TextBox.InputBindings>
-                    </TextBox>
-
-                    <!-- 🔐 ПАРОЛЬ -->
-                    <PasswordBox x:Name="PasswordBox"
-                                materialDesign:HintAssist.Hint="Пароль"
-                                Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
-                                FontSize="16"
-                                Height="56"
-                                Margin="0,0,0,12"
-                                materialDesign:TextFieldAssist.UnderlineBrush="{StaticResource NeonCyanBrush}"
-                                PasswordChanged="PasswordBox_PasswordChanged">
-                        <PasswordBox.InputBindings>
-                            <KeyBinding Key="Enter" Command="{Binding LoginCommand}"/>
-                        </PasswordBox.InputBindings>
-                    </PasswordBox>
-
-                    <!-- ☑️ ЗАПОМНИТЬ -->
-                    <CheckBox Content="Запомнить меня" 
-                             IsChecked="{Binding RememberMe}"
-                             Margin="4,8,0,30"
-                             FontSize="14"
-                             Foreground="{StaticResource TextSecondaryBrush}"/>
-
-                    <!-- 🚀 КНОПКА ВХОДА С АНИМАЦИЕЙ -->
-                    <Button Content="ВОЙТИ В СИСТЕМУ"
-                           Command="{Binding LoginCommand}"
-                           Height="56"
-                           FontSize="16"
-                           FontWeight="SemiBold"
-                           Margin="0,0,0,20"
-                           Cursor="Hand"
-                           Foreground="White">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background" Value="{StaticResource NeonGradient}"/>
-                                <Setter Property="BorderThickness" Value="0"/>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="border"
-                                                   Background="{TemplateBinding Background}"
-                                                   CornerRadius="12"
-                                                   Padding="{TemplateBinding Padding}"
-                                                   RenderTransformOrigin="0.5,0.5">
-                                                <Border.RenderTransform>
-                                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                                </Border.RenderTransform>
-                                                <ContentPresenter HorizontalAlignment="Center" 
-                                                                VerticalAlignment="Center"/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="{StaticResource DarkNeonGradient}"/>
-                                                    <Setter TargetName="border" Property="Effect">
-                                                        <Setter.Value>
-                                                            <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="30" ShadowDepth="0"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Trigger.EnterActions>
-                                                        <BeginStoryboard>
-                                                            <Storyboard>
-                                                                <DoubleAnimation Storyboard.TargetName="border"
-                                                                               Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                                                               To="1.02" Duration="0:0:0.2"/>
-                                                                <DoubleAnimation Storyboard.TargetName="border"
-                                                                               Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                                                               To="1.02" Duration="0:0:0.2"/>
-                                                            </Storyboard>
-                                                        </BeginStoryboard>
-                                                    </Trigger.EnterActions>
-                                                    <Trigger.ExitActions>
-                                                        <BeginStoryboard>
-                                                            <Storyboard>
-                                                                <DoubleAnimation Storyboard.TargetName="border"
-                                                                               Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                                                               To="1" Duration="0:0:0.2"/>
-                                                                <DoubleAnimation Storyboard.TargetName="border"
-                                                                               Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                                                               To="1" Duration="0:0:0.2"/>
-                                                            </Storyboard>
-                                                        </BeginStoryboard>
-                                                    </Trigger.ExitActions>
-                                                </Trigger>
-                                                <Trigger Property="IsPressed" Value="True">
-                                                    <Setter TargetName="border" Property="RenderTransform">
-                                                        <Setter.Value>
-                                                            <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </Button.Style>
-                    </Button>
-
-                    <!-- ⚠️ ОШИБКА -->
-                    <Border Background="#FEE2E2" 
-                           CornerRadius="10"
-                           Padding="16"
-                           Margin="0,0,0,12"
-                           Visibility="{Binding ErrorMessageVisibility}">
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="AlertCircleOutline" 
-                                                    Foreground="{StaticResource ErrorBrush}"
-                                                    VerticalAlignment="Center"
-                                                    HorizontalAlignment="Center"
-                                                    Width="22" Height="22"
-                                                    Margin="0,0,12,0"/>
-                            <TextBlock Text="{Binding ErrorMessage}" 
-                                      Foreground="{StaticResource ErrorBrush}"
-                                      TextWrapping="Wrap"
-                                      VerticalAlignment="Center"
-                                      FontSize="14"/>
+                            <TextBlock Text="Войдите в систему для продолжения" 
+                                      FontSize="14" 
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Opacity="0.8"/>
                         </StackPanel>
-                    </Border>
 
-                    <!-- 💡 ПОДСКАЗКА -->
-                    <Border CornerRadius="10"
-                           Padding="18"
-                           Margin="0,12,0,0">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Color="#1422D3EE" Offset="0"/>
-                                <GradientStop Color="#14A78BFA" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                <!-- ✅ ИСПРАВЛЕНИЕ для иконки в подсказке -->
-                                <Grid Width="24" Height="24" Margin="0,0,10,0">
-                                    <Border Background="{StaticResource NeonGradient}"
-                                           Width="24" Height="24"
-                                           CornerRadius="12">
+                        <!-- ⚠️ ЗОНА ОШИБОК (компактная) -->
+                        <Border Background="#FEE2E2" 
+                               CornerRadius="12"
+                               Padding="14,12"
+                               MinHeight="48"
+                               MaxHeight="70"
+                               Margin="0,0,0,18"
+                               Visibility="{Binding ErrorMessageVisibility}"
+                               RenderTransformOrigin="0.5,0.5">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#EF4444" Opacity="0.15" BlurRadius="12" ShadowDepth="0"/>
+                            </Border.Effect>
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            </Border.RenderTransform>
+                            <Border.Triggers>
+                                <EventTrigger RoutedEvent="Border.Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                           From="0.95" To="1" Duration="0:0:0.3"
+                                                           EasingFunction="{StaticResource EaseOutBack}"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                           From="0.95" To="1" Duration="0:0:0.3"
+                                                           EasingFunction="{StaticResource EaseOutBack}"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Border.Triggers>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Grid Width="20" Height="20" Margin="0,0,10,0" VerticalAlignment="Top">
+                                    <Ellipse Fill="#FEE2E2" Width="20" Height="20"/>
+                                    <materialDesign:PackIcon Kind="AlertCircle" 
+                                                            Foreground="{StaticResource ErrorBrush}"
+                                                            Width="16" Height="16"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"/>
+                                </Grid>
+                                <TextBlock Text="{Binding ErrorMessage}" 
+                                          Foreground="{StaticResource ErrorBrush}"
+                                          TextWrapping="Wrap"
+                                          VerticalAlignment="Center"
+                                          FontSize="13"
+                                          FontWeight="Medium"
+                                          LineHeight="20"
+                                          MaxWidth="280"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 👤 ЛОГИН (оптимизирован) -->
+                        <Border CornerRadius="12"
+                               BorderBrush="#E5E7EB"
+                               BorderThickness="2"
+                               Margin="0,0,0,16">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource NeonCyanBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+
+                            <Grid>
+                                <TextBox materialDesign:HintAssist.Hint="Логин"
+                                        Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                        FontSize="14"
+                                        Height="54"
+                                        BorderThickness="0"
+                                        Padding="50,14,16,14"
+                                        materialDesign:TextFieldAssist.UnderlineBrush="{StaticResource NeonCyanBrush}"
+                                        Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}">
+                                    <TextBox.InputBindings>
+                                        <KeyBinding Key="Enter" Command="{Binding LoginCommand}"/>
+                                    </TextBox.InputBindings>
+                                </TextBox>
+
+                                <Border Width="36" Height="36"
+                                       Background="#F0F9FF"
+                                       CornerRadius="10"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0,0,0"
+                                       IsHitTestVisible="False">
+                                    <materialDesign:PackIcon Kind="AccountOutline"
+                                                            Width="18" Height="18"
+                                                            Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- 🔐 ПАРОЛЬ (оптимизирован) -->
+                        <Border CornerRadius="12"
+                               BorderBrush="#E5E7EB"
+                               BorderThickness="2"
+                               Margin="0,0,0,14">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource NeonCyanBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+
+                            <Grid Height="54">
+                                <!-- PasswordBox -->
+                                <PasswordBox x:Name="PasswordBox"
+                                            materialDesign:HintAssist.Hint="Пароль"
+                                            Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
+                                            FontSize="14"
+                                            BorderThickness="0"
+                                            Padding="50,14,50,14"
+                                            materialDesign:TextFieldAssist.UnderlineBrush="{StaticResource NeonCyanBrush}"
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Visibility="{Binding IsPasswordVisible, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    <PasswordBox.InputBindings>
+                                        <KeyBinding Key="Enter" Command="{Binding LoginCommand}"/>
+                                    </PasswordBox.InputBindings>
+                                </PasswordBox>
+
+                                <!-- TextBox (видимый пароль) -->
+                                <TextBox x:Name="PasswordTextBox"
+                                        materialDesign:HintAssist.Hint="Пароль"
+                                        Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                        FontSize="14"
+                                        BorderThickness="0"
+                                        Padding="50,14,50,14"
+                                        materialDesign:TextFieldAssist.UnderlineBrush="{StaticResource NeonCyanBrush}"
+                                        Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                                        Visibility="{Binding IsPasswordVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        TextChanged="PasswordTextBox_TextChanged">
+                                    <TextBox.InputBindings>
+                                        <KeyBinding Key="Enter" Command="{Binding LoginCommand}"/>
+                                    </TextBox.InputBindings>
+                                </TextBox>
+
+                                <!-- Иконка замка -->
+                                <Border Width="36" Height="36"
+                                       Background="#F0F9FF"
+                                       CornerRadius="10"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0,0,0"
+                                       IsHitTestVisible="False">
+                                    <materialDesign:PackIcon Kind="LockOutline"
+                                                            Width="18" Height="18"
+                                                            Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"/>
+                                </Border>
+
+                                <!-- 👁️ КНОПКА ПОКАЗА ПАРОЛЯ -->
+                                <Button Width="36" Height="36"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"
+                                       Command="{Binding TogglePasswordVisibilityCommand}"
+                                       ToolTip="Показать/скрыть пароль"
+                                       Cursor="Hand">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#F0F9FF"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource NeonCyanDarkBrush}"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <materialDesign:PackIcon Width="18" Height="18"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center">
+                                            <materialDesign:PackIcon.Style>
+                                                <Style TargetType="materialDesign:PackIcon">
+                                                    <Setter Property="Kind" Value="EyeOutline"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPasswordVisible}" Value="True">
+                                                            <Setter Property="Kind" Value="EyeOffOutline"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </materialDesign:PackIcon.Style>
+                                        </materialDesign:PackIcon>
+                                    </Border>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- ☑️ ЧЕКБОКС -->
+                        <CheckBox Content="Запомнить меня на этом устройстве" 
+                                 IsChecked="{Binding RememberMe}"
+                                 Margin="4,0,0,24"
+                                 FontSize="13"
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 materialDesign:CheckBoxAssist.CheckBoxSize="20"/>
+
+                        <!-- 🚀 КНОПКА ВХОДА -->
+                        <Button Height="54"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               Margin="0,0,0,20"
+                               Cursor="Hand"
+                               Command="{Binding LoginCommand}">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="{StaticResource NeonGradient}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border"
+                                                       Background="{TemplateBinding Background}"
+                                                       CornerRadius="12"
+                                                       Padding="{TemplateBinding Padding}"
+                                                       RenderTransformOrigin="0.5,0.5">
+                                                    <Border.RenderTransform>
+                                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                    </Border.RenderTransform>
+                                                    <Border.Effect>
+                                                        <DropShadowEffect x:Name="shadow" 
+                                                                         Color="#22D3EE" 
+                                                                         Opacity="0.5" 
+                                                                         BlurRadius="20" 
+                                                                         ShadowDepth="0"/>
+                                                    </Border.Effect>
+
+                                                    <Grid>
+                                                        <!-- Glass overlay -->
+                                                        <Border Background="{StaticResource GlassGradient}"
+                                                               CornerRadius="12"/>
+
+                                                        <!-- Текст кнопки -->
+                                                        <StackPanel x:Name="ButtonContent"
+                                                                   Orientation="Horizontal"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center">
+                                                            <materialDesign:PackIcon Kind="Login"
+                                                                                    Width="20" Height="20"
+                                                                                    Margin="0,0,10,0"
+                                                                                    VerticalAlignment="Center"
+                                                                                    Foreground="White"/>
+                                                            <TextBlock Text="В О Й Т И   В   С И С Т Е М У"
+                                                                      FontWeight="Bold"
+                                                                      VerticalAlignment="Center"/>
+                                                        </StackPanel>
+
+                                                        <!-- Индикатор загрузки -->
+                                                        <StackPanel x:Name="LoadingPanel"
+                                                                   Orientation="Horizontal"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   Visibility="Collapsed">
+                                                            <materialDesign:PackIcon Kind="Loading"
+                                                                                    Width="20" Height="20"
+                                                                                    Foreground="White"
+                                                                                    Margin="0,0,10,0">
+                                                                <materialDesign:PackIcon.RenderTransform>
+                                                                    <RotateTransform Angle="0" CenterX="10" CenterY="10"/>
+                                                                </materialDesign:PackIcon.RenderTransform>
+                                                                <materialDesign:PackIcon.Triggers>
+                                                                    <EventTrigger RoutedEvent="Loaded">
+                                                                        <BeginStoryboard>
+                                                                            <Storyboard RepeatBehavior="Forever">
+                                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                               From="0" To="360" Duration="0:0:1"/>
+                                                                            </Storyboard>
+                                                                        </BeginStoryboard>
+                                                                    </EventTrigger>
+                                                                </materialDesign:PackIcon.Triggers>
+                                                            </materialDesign:PackIcon>
+                                                            <TextBlock Text="В Х О Д . . ."
+                                                                      FontWeight="Bold"
+                                                                      FontSize="15"
+                                                                      Foreground="White"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <!-- Показываем загрузку -->
+                                                    <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                                        <Setter TargetName="ButtonContent" Property="Visibility" Value="Collapsed"/>
+                                                        <Setter TargetName="LoadingPanel" Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="{StaticResource DarkNeonGradient}"/>
+                                                        <Trigger.EnterActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="border"
+                                                                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                                   To="1.02" Duration="0:0:0.2"
+                                                                                   EasingFunction="{StaticResource EaseOutQuad}"/>
+                                                                    <DoubleAnimation Storyboard.TargetName="border"
+                                                                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                                   To="1.02" Duration="0:0:0.2"
+                                                                                   EasingFunction="{StaticResource EaseOutQuad}"/>
+                                                                    <DoubleAnimation Storyboard.TargetName="shadow"
+                                                                                   Storyboard.TargetProperty="BlurRadius"
+                                                                                   To="28" Duration="0:0:0.2"/>
+                                                                    <DoubleAnimation Storyboard.TargetName="shadow"
+                                                                                   Storyboard.TargetProperty="Opacity"
+                                                                                   To="0.7" Duration="0:0:0.2"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.EnterActions>
+                                                        <Trigger.ExitActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="border"
+                                                                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                                   To="1" Duration="0:0:0.2"/>
+                                                                    <DoubleAnimation Storyboard.TargetName="border"
+                                                                                   Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                                   To="1" Duration="0:0:0.2"/>
+                                                                    <DoubleAnimation Storyboard.TargetName="shadow"
+                                                                                   Storyboard.TargetProperty="BlurRadius"
+                                                                                   To="20" Duration="0:0:0.2"/>
+                                                                    <DoubleAnimation Storyboard.TargetName="shadow"
+                                                                                   Storyboard.TargetProperty="Opacity"
+                                                                                   To="0.5" Duration="0:0:0.2"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.ExitActions>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="RenderTransform">
+                                                            <Setter.Value>
+                                                                <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <!-- 💡 КОМПАКТНАЯ ПОДСКАЗКА -->
+                        <Border CornerRadius="12"
+                               Padding="16,14"
+                               Margin="0,0,0,18">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#E0F2FE" Offset="0"/>
+                                    <GradientStop Color="#DBEAFE" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#22D3EE" Opacity="0.15" BlurRadius="12" ShadowDepth="0"/>
+                            </Border.Effect>
+
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="24" Height="24"
+                                           Background="{StaticResource NeonGradient}"
+                                           CornerRadius="12"
+                                           Margin="0,0,10,0">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#22D3EE" Opacity="0.4" BlurRadius="10" ShadowDepth="0"/>
+                                        </Border.Effect>
                                         <materialDesign:PackIcon Kind="InformationOutline" 
                                                                 Foreground="White"
                                                                 Width="14" Height="14"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"/>
                                     </Border>
+                                    <TextBlock Text="Тестовые данные для входа" 
+                                              FontWeight="Bold"
+                                              Foreground="{StaticResource TextPrimaryBrush}"
+                                              FontSize="13"
+                                              VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <Grid Margin="34,0,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0"
+                                              Text="Логин:" 
+                                              FontWeight="SemiBold"
+                                              Foreground="{StaticResource TextSecondaryBrush}"
+                                              FontSize="12"
+                                              Margin="0,0,10,6"/>
+                                    <Border Grid.Row="0" Grid.Column="1"
+                                           Background="White"
+                                           CornerRadius="6"
+                                           Padding="8,4"
+                                           Margin="0,0,0,6">
+                                        <TextBlock Text="admin" 
+                                                  FontFamily="Consolas"
+                                                  FontSize="12"
+                                                  Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                  FontWeight="Bold"/>
+                                    </Border>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0"
+                                              Text="Пароль:" 
+                                              FontWeight="SemiBold"
+                                              Foreground="{StaticResource TextSecondaryBrush}"
+                                              FontSize="12"
+                                              Margin="0,0,10,0"/>
+                                    <Border Grid.Row="1" Grid.Column="1"
+                                           Background="White"
+                                           CornerRadius="6"
+                                           Padding="8,4">
+                                        <TextBlock Text="123456" 
+                                                  FontFamily="Consolas"
+                                                  FontSize="12"
+                                                  Foreground="{StaticResource NeonCyanDarkBrush}"
+                                                  FontWeight="Bold"/>
+                                    </Border>
                                 </Grid>
-                                <TextBlock Text="Тестовые данные для входа" 
-                                          FontWeight="SemiBold"
-                                          Foreground="{StaticResource TextPrimaryBrush}"
-                                          FontSize="14"
-                                          VerticalAlignment="Center"/>
                             </StackPanel>
-                            <Grid Margin="34,0,0,0">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
+                        </Border>
 
-                                <TextBlock Grid.Row="0" Grid.Column="0"
-                                          Text="Логин:" 
-                                          FontWeight="Medium"
-                                          Foreground="{StaticResource TextSecondaryBrush}"
-                                          FontSize="13"
-                                          Margin="0,0,10,6"/>
-                                <TextBlock Grid.Row="0" Grid.Column="1"
-                                          Text="admin" 
-                                          FontFamily="Consolas"
-                                          FontSize="13"
-                                          Foreground="{StaticResource NeonCyanDarkBrush}"
-                                          FontWeight="SemiBold"
-                                          Margin="0,0,0,6"/>
-
-                                <TextBlock Grid.Row="1" Grid.Column="0"
-                                          Text="Пароль:" 
-                                          FontWeight="Medium"
-                                          Foreground="{StaticResource TextSecondaryBrush}"
-                                          FontSize="13"
-                                          Margin="0,0,10,0"/>
-                                <TextBlock Grid.Row="1" Grid.Column="1"
-                                          Text="123456" 
-                                          FontFamily="Consolas"
-                                          FontSize="13"
-                                          Foreground="{StaticResource NeonCyanDarkBrush}"
-                                          FontWeight="SemiBold"/>
-                            </Grid>
+                        <!-- ВЕРСИЯ (всегда видна) -->
+                        <StackPanel Opacity="0.5">
+                            <TextBlock Text="ПУЛЬС v1.0.0 • 2025" 
+                                      FontSize="11" 
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      HorizontalAlignment="Center"
+                                      FontWeight="Medium"
+                                      Margin="0,0,0,3"/>
+                            <TextBlock Text="© Коворкинг менеджер" 
+                                      FontSize="10" 
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      HorizontalAlignment="Center"/>
                         </StackPanel>
-                    </Border>
 
-                    <!-- ВЕРСИЯ -->
-                    <TextBlock Text="ПУЛЬС v1.0.0 • 2025" 
-                              FontSize="11" 
-                              Foreground="{StaticResource TextSecondaryBrush}"
-                              HorizontalAlignment="Center"
-                              Opacity="0.5"
-                              Margin="0,30,0,0"/>
-
-                </StackPanel>
+                    </StackPanel>
+                </Grid>
             </Grid>
 
         </Grid>

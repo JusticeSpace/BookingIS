@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 E:\CoworkingIS\App.xaml
-41482747701
+6-1198691553
 22035508349
-35284585540
+42-910984292
 27221403901
-Views\MainWindow.xaml;Views\DashboardView.xaml;Views\LoginWindow.xaml;Views\SpacesView.xaml;
+Views\BookingsView.xaml;Views\ClientsView.xaml;Views\MainWindow.xaml;Views\DashboardView.xaml;Views\LoginWindow.xaml;Views\SpacesView.xaml;
 
 False
 

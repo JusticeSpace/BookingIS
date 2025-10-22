@@ -3,23 +3,22 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using CoworkingIS.Commands;
 using CoworkingIS.Services;
 using CoworkingIS.Views;
-using CoworkingIS.Commands; // ← В начало файла
 
 namespace CoworkingIS.ViewModels
 {
     public class MainViewModel : INotifyPropertyChanged
     {
-        private object _currentView;
+        private UserControl _currentView;
+        private string _currentUserName;
+        private string _currentUserRole;
+        private Visibility _isAdminVisibility;
 
-        #region Properties
-
-        /// <summary>
-        /// Текущая отображаемая страница
-        /// </summary>
-        public object CurrentView
+        public UserControl CurrentView
         {
             get => _currentView;
             set
@@ -29,146 +28,158 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        /// <summary>
-        /// ФИО текущего пользователя
-        /// </summary>
-        public string CurrentUserName => CurrentUser.Instance.FullName;
+        public string CurrentUserName
+        {
+            get => _currentUserName;
+            set
+            {
+                _currentUserName = value;
+                OnPropertyChanged();
+            }
+        }
 
-        /// <summary>
-        /// Роль пользователя
-        /// </summary>
-        public string CurrentUserRole => CurrentUser.Instance.RoleName;
+        public string CurrentUserRole
+        {
+            get => _currentUserRole;
+            set
+            {
+                _currentUserRole = value;
+                OnPropertyChanged();
+            }
+        }
 
-        /// <summary>
-        /// Инициалы для аватара
-        /// </summary>
-        public string UserInitials => CurrentUser.Instance.Initials;
+        public string UserInitials
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(CurrentUserName))
+                    return "?";
 
-        /// <summary>
-        /// Видимость пунктов меню для админа
-        /// </summary>
-        public Visibility IsAdminVisibility => CurrentUser.Instance.IsAdmin
-            ? Visibility.Visible
-            : Visibility.Collapsed;
+                var parts = CurrentUserName.Split(' ');
+                if (parts.Length >= 2)
+                    return $"{parts[0][0]}{parts[1][0]}";
 
-        #endregion
+                return CurrentUserName.Substring(0, Math.Min(2, CurrentUserName.Length)).ToUpper();
+            }
+        }
 
-        #region Commands
+        public Visibility IsAdminVisibility
+        {
+            get => _isAdminVisibility;
+            set
+            {
+                _isAdminVisibility = value;
+                OnPropertyChanged();
+            }
+        }
 
+        // ✅ ИСПРАВЛЕНО: команды
         public ICommand NavigateCommand { get; }
         public ICommand LogoutCommand { get; }
 
-        #endregion
-
         public MainViewModel()
         {
-            NavigateCommand = new RelayCommand(Navigate);
-            LogoutCommand = new RelayCommand(_ => Logout());
+            // ✅ ИСПРАВЛЕНО: NavigateCommand принимает параметр string
+            NavigateCommand = new RelayCommand<string>(Navigate);
 
-            // По умолчанию открываем Dashboard
+            // ✅ ИСПРАВЛЕНО: LogoutCommand без параметров
+            LogoutCommand = new RelayCommand(Logout);
+
+            LoadUserInfo();
             Navigate("Dashboard");
         }
 
-        #region Methods
-
-        /// <summary>
-        /// Навигация между страницами
-        /// </summary>
-        private void Navigate(object parameter)
+        private void LoadUserInfo()
         {
-            string page = parameter as string;
+            var user = CurrentUser.Instance.User;
 
-            switch (page)
+            if (user != null)
             {
-                case "Dashboard":
-                    CurrentView = new DashboardView();
-                    break;
+                CurrentUserName = user.Employee != null
+                    ? $"{user.Employee.LastName} {user.Employee.FirstName}"
+                    : user.Username;
 
-                case "Bookings":
-                    MessageBox.Show(
-                        "Страница 'Бронирования' в разработке",
-                        "ПУЛЬС",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information
-                    );
-                    break;
+                CurrentUserRole = user.UserRole?.RoleName ?? "Пользователь";
 
-                case "Spaces":
-                    CurrentView = new SpacesView();
-                    break;
-
-                case "Clients":
-                    MessageBox.Show(
-                        "Страница 'Клиенты' в разработке",
-                        "ПУЛЬС",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information
-                    );
-                    break;
-
-                case "Reports":
-                    MessageBox.Show(
-                        "Страница 'Отчёты' в разработке",
-                        "ПУЛЬС",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information
-                    );
-                    break;
-
-                case "Settings":
-                    if (CurrentUser.Instance.IsAdmin)
-                    {
-                        MessageBox.Show(
-                            "Страница 'Настройки' в разработке",
-                            "ПУЛЬС",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Information
-                        );
-                    }
-                    break;
+                IsAdminVisibility = user.RoleID == 1
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+            }
+            else
+            {
+                CurrentUserName = "Гость";
+                CurrentUserRole = "Неизвестно";
+                IsAdminVisibility = Visibility.Collapsed;
             }
         }
 
-        /// <summary>
-        /// Выход из системы
-        /// </summary>
+        private void Navigate(string viewName)
+        {
+            try
+            {
+                switch (viewName)
+                {
+                    case "Dashboard":
+                        CurrentView = new DashboardView();
+                        break;
+                    case "Bookings":
+                        CurrentView = new BookingsView();
+                        break;
+                    case "Spaces":
+                        CurrentView = new SpacesView();
+                        break;
+                    case "Clients":
+                        CurrentView = new ClientsView();
+                        break;
+                    case "Reports":
+                        MessageBox.Show("Раздел 'Отчёты' в разработке", "ПУЛЬС",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
+                        break;
+                    case "Settings":
+                        MessageBox.Show("Раздел 'Настройки' в разработке", "ПУЛЬС",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
+                        break;
+                    default:
+                        CurrentView = new DashboardView();
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка навигации: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void Logout()
         {
             var result = MessageBox.Show(
-                "Вы уверены, что хотите выйти из системы?",
-                "ПУЛЬС - Выход",
+                "Вы действительно хотите выйти из системы?",
+                "Выход",
                 MessageBoxButton.YesNo,
-                MessageBoxImage.Question
-            );
+                MessageBoxImage.Question);
 
             if (result == MessageBoxResult.Yes)
             {
-                // Очищаем данные пользователя
-                CurrentUser.Instance.Logout();
+                CurrentUser.Instance.ClearUser();
 
-                // Открываем окно входа
-                var loginWindow = new LoginWindow();
-                loginWindow.Show();
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    var loginWindow = new LoginWindow();
+                    loginWindow.Show();
 
-                // Закрываем главное окно
-                Application.Current.Windows
-                    .OfType<MainWindow>()
-                    .FirstOrDefault()
-                    ?.Close();
+                    Application.Current.Windows
+                        .OfType<MainWindow>()
+                        .FirstOrDefault()
+                        ?.Close();
+                });
             }
         }
 
-        #endregion
-
-        #region INotifyPropertyChanged
-
         public event PropertyChangedEventHandler PropertyChanged;
-
         protected void OnPropertyChanged([CallerMemberName] string name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
-
-        #endregion
     }
 }
