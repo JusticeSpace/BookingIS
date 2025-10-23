@@ -7,6 +7,7 @@ namespace CoworkingIS.Views
         public SpacesView()
         {
             InitializeComponent();
+            Loaded += (s, e) => (DataContext as ViewModels.SpacesViewModel)?.LoadData();
         }
     }
 }

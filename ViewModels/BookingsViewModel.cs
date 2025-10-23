@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Data.Entity;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -11,6 +12,8 @@ namespace CoworkingIS.ViewModels
 {
     public class BookingsViewModel : INotifyPropertyChanged
     {
+        private readonly CoworkingDBEntities _context;
+
         private ObservableCollection<BookingItemDto> _bookings;
         private BookingItemDto _selectedBooking;
         private string _searchText;
@@ -19,6 +22,15 @@ namespace CoworkingIS.ViewModels
         private int _currentPage = 1;
         private int _totalCount;
         private const int PageSize = 20;
+
+        // Side Panel
+        private bool _isSidePanelVisible;
+        private bool _isSidePanelEditMode;
+        private string _sidePanelTitle;
+        private Booking _editingBooking;
+        private ObservableCollection<Client> _availableClients;
+        private ObservableCollection<Space> _availableSpaces;
+        private ObservableCollection<BookingStatus> _bookingStatuses;
 
         #region Properties
 
@@ -75,19 +87,69 @@ namespace CoworkingIS.ViewModels
         public int CurrentPage
         {
             get => _currentPage;
-            set { _currentPage = value; OnPropertyChanged(); }
+            set { _currentPage = value; OnPropertyChanged(); LoadBookings(); }
         }
 
         public int TotalCount
         {
             get => _totalCount;
-            set { _totalCount = value; OnPropertyChanged(); }
+            set { _totalCount = value; OnPropertyChanged(); OnPropertyChanged(nameof(TotalPages)); }
+        }
+
+        public int TotalPages
+        {
+            get => TotalCount > 0 ? (int)Math.Ceiling((double)TotalCount / PageSize) : 1;
+        }
+
+        // Side Panel Properties
+        public bool IsSidePanelVisible
+        {
+            get => _isSidePanelVisible;
+            set { _isSidePanelVisible = value; OnPropertyChanged(); }
+        }
+
+        public bool IsSidePanelEditMode
+        {
+            get => _isSidePanelEditMode;
+            set { _isSidePanelEditMode = value; OnPropertyChanged(); }
+        }
+
+        public string SidePanelTitle
+        {
+            get => _sidePanelTitle;
+            set { _sidePanelTitle = value; OnPropertyChanged(); }
+        }
+
+        public Booking EditingBooking
+        {
+            get => _editingBooking;
+            set { _editingBooking = value; OnPropertyChanged(); }
+        }
+
+        public ObservableCollection<Client> AvailableClients
+        {
+            get => _availableClients;
+            set { _availableClients = value; OnPropertyChanged(); }
+        }
+
+        public ObservableCollection<Space> AvailableSpaces
+        {
+            get => _availableSpaces;
+            set { _availableSpaces = value; OnPropertyChanged(); }
+        }
+
+        public ObservableCollection<BookingStatus> BookingStatuses
+        {
+            get => _bookingStatuses;
+            set { _bookingStatuses = value; OnPropertyChanged(); }
         }
 
         public ICommand CreateBookingCommand { get; }
         public ICommand ViewDetailsCommand { get; }
         public ICommand EditBookingCommand { get; }
         public ICommand CancelBookingCommand { get; }
+        public ICommand SaveBookingCommand { get; }
+        public ICommand CloseSidePanelCommand { get; }
         public ICommand ResetFiltersCommand { get; }
         public ICommand PreviousPageCommand { get; }
         public ICommand NextPageCommand { get; }
@@ -96,91 +158,109 @@ namespace CoworkingIS.ViewModels
 
         public BookingsViewModel()
         {
+            _context = new CoworkingDBEntities();
+
             Bookings = new ObservableCollection<BookingItemDto>();
             Statuses = new ObservableCollection<StatusDto>();
 
-            // ✅ Команды БЕЗ параметров
-            CreateBookingCommand = new RelayCommand(CreateBooking);
+            // Команды БЕЗ параметров
+            CreateBookingCommand = new RelayCommand(OpenCreatePanel);
             ResetFiltersCommand = new RelayCommand(ResetFilters);
+            SaveBookingCommand = new RelayCommand(SaveBooking, CanSaveBooking);
+            CloseSidePanelCommand = new RelayCommand(CloseSidePanel);
             PreviousPageCommand = new RelayCommand(PreviousPage, () => CurrentPage > 1);
-            NextPageCommand = new RelayCommand(NextPage);
+            NextPageCommand = new RelayCommand(NextPage, () => CurrentPage < TotalPages);
 
-            // ✅ Команды С параметром <Booking>
-            ViewDetailsCommand = new RelayCommand<Booking>(ViewDetails);
-            EditBookingCommand = new RelayCommand<Booking>(EditBooking);
-            CancelBookingCommand = new RelayCommand<Booking>(CancelBooking);
+            // Команды С параметром
+            ViewDetailsCommand = new RelayCommand<BookingItemDto>(ViewDetails);
+            EditBookingCommand = new RelayCommand<BookingItemDto>(OpenEditPanel);
+            CancelBookingCommand = new RelayCommand<BookingItemDto>(CancelBooking);
+        }
 
+        public void LoadData()
+        {
             InitializeStatuses();
             LoadBookings();
         }
 
         private void InitializeStatuses()
         {
-            // Инициализация статусов без обращения к БД
-            Statuses.Clear();
-            Statuses.Add(new StatusDto { ID = 0, Name = "Все статусы" });
-            Statuses.Add(new StatusDto { ID = 1, Name = "Ожидание" });
-            Statuses.Add(new StatusDto { ID = 2, Name = "Подтверждено" });
-            Statuses.Add(new StatusDto { ID = 3, Name = "Оплачено" });
-            Statuses.Add(new StatusDto { ID = 4, Name = "Завершено" });
-            Statuses.Add(new StatusDto { ID = 5, Name = "Отменено" });
-            SelectedStatus = Statuses.First();
+            try
+            {
+                Statuses.Clear();
+                Statuses.Add(new StatusDto { ID = 0, Name = "Все статусы" });
+
+                var dbStatuses = _context.BookingStatuses.ToList();
+                foreach (var status in dbStatuses)
+                {
+                    Statuses.Add(new StatusDto { ID = status.StatusID, Name = status.StatusName });
+                }
+
+                SelectedStatus = Statuses.First();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки статусов: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void LoadBookings()
         {
             try
             {
-                // Создаем тестовые данные для демонстрации
-                var testBookings = new ObservableCollection<BookingItemDto>();
+                var query = _context.Bookings
+                    .Include(b => b.Client)
+                    .Include(b => b.Space)
+                    .Include(b => b.BookingStatus)
+                    .AsQueryable();
 
-                // Генерируем тестовые данные
-                var random = new Random();
-                var statuses = new[] { "Подтверждено", "Ожидание", "Оплачено", "Завершено", "Отменено" };
-                var spaces = new[] { "Конференц-зал А", "Переговорная №1", "Open Space", "Кабинет 205", "Зал презентаций" };
-                var clients = new[] { "Иван Петров", "Мария Сидорова", "Александр Козлов", "Елена Новикова", "Дмитрий Смирнов" };
-
-                for (int i = 1; i <= 50; i++)
+                // Поиск
+                if (!string.IsNullOrWhiteSpace(SearchText))
                 {
-                    var startDate = DateTime.Now.AddDays(random.Next(-30, 30)).AddHours(random.Next(8, 18));
-                    var booking = new BookingItemDto
-                    {
-                        BookingID = i,
-                        BookingCode = $"BK{2025000 + i:D6}",
-                        ClientName = clients[random.Next(clients.Length)],
-                        SpaceName = spaces[random.Next(spaces.Length)],
-                        StartDateTime = startDate,
-                        EndDateTime = startDate.AddHours(random.Next(1, 4)),
-                        TotalPrice = random.Next(1000, 10000),
-                        StatusName = statuses[random.Next(statuses.Length)],
-                        CreatedDate = DateTime.Now.AddDays(-random.Next(1, 30))
-                    };
-
-                    // Применяем фильтры
-                    bool matchesSearch = string.IsNullOrWhiteSpace(SearchText) ||
-                        booking.BookingCode.ToLower().Contains(SearchText.ToLower()) ||
-                        booking.ClientName.ToLower().Contains(SearchText.ToLower()) ||
-                        booking.SpaceName.ToLower().Contains(SearchText.ToLower());
-
-                    bool matchesStatus = SelectedStatus == null || SelectedStatus.ID == 0 ||
-                        booking.StatusName == SelectedStatus.Name;
-
-                    bool matchesDate = !FilterDate.HasValue ||
-                        booking.StartDateTime.Date == FilterDate.Value.Date;
-
-                    if (matchesSearch && matchesStatus && matchesDate)
-                    {
-                        testBookings.Add(booking);
-                    }
+                    var search = SearchText.ToLower();
+                    query = query.Where(b =>
+                        b.BookingCode.ToLower().Contains(search) ||
+                        b.Client.FirstName.ToLower().Contains(search) ||
+                        b.Client.LastName.ToLower().Contains(search) ||
+                        b.Space.SpaceName.ToLower().Contains(search));
                 }
 
-                // Пагинация
-                TotalCount = testBookings.Count;
-                var paginatedBookings = testBookings
-                    .Skip((CurrentPage - 1) * PageSize)
-                    .Take(PageSize);
+                // Фильтр по статусу
+                if (SelectedStatus != null && SelectedStatus.ID != 0)
+                {
+                    query = query.Where(b => b.StatusID == SelectedStatus.ID);
+                }
 
-                Bookings = new ObservableCollection<BookingItemDto>(paginatedBookings);
+                // Фильтр по дате
+                if (FilterDate.HasValue)
+                {
+                    var filterDate = FilterDate.Value.Date;
+                    query = query.Where(b =>
+                        DbFunctions.TruncateTime(b.StartDateTime) == filterDate);
+                }
+
+                TotalCount = query.Count();
+
+                var bookings = query
+                    .OrderByDescending(b => b.CreatedDate)
+                    .Skip((CurrentPage - 1) * PageSize)
+                    .Take(PageSize)
+                    .ToList();
+
+                Bookings = new ObservableCollection<BookingItemDto>(
+                    bookings.Select(b => new BookingItemDto
+                    {
+                        BookingID = b.BookingID,
+                        BookingCode = b.BookingCode,
+                        ClientName = $"{b.Client.LastName} {b.Client.FirstName}",
+                        SpaceName = b.Space.SpaceName,
+                        StartDateTime = b.StartDateTime,
+                        EndDateTime = b.EndDateTime,
+                        TotalPrice = b.TotalPrice,
+                        StatusName = b.BookingStatus.StatusName,
+                        CreatedDate = b.CreatedDate ?? DateTime.Now
+                    }));
             }
             catch (Exception ex)
             {
@@ -189,56 +269,234 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        private void CreateBooking()
+        #region Side Panel Methods
+
+        private void OpenCreatePanel()
         {
-            MessageBox.Show("Функция создания бронирования в разработке", "ПУЛЬС", MessageBoxButton.OK, MessageBoxImage.Information);
+            LoadReferences();
+
+            EditingBooking = new Booking
+            {
+                BookingCode = GenerateBookingCode(),
+                StartDateTime = DateTime.Now.Date.AddHours(9),
+                EndDateTime = DateTime.Now.Date.AddHours(10),
+                StatusID = 1, // Подтверждено
+                IsPaid = false,
+                CreatedDate = DateTime.Now,
+                CreatedByUserID = GetCurrentUserId()
+            };
+
+            SidePanelTitle = "Новое бронирование";
+            IsSidePanelEditMode = true;
+            IsSidePanelVisible = true;
         }
 
-        private void ViewDetails(object parameter)
+        private void OpenEditPanel(BookingItemDto bookingDto)
         {
-            if (parameter is BookingItemDto booking)
+            if (bookingDto == null) return;
+
+            LoadReferences();
+
+            var dbBooking = _context.Bookings.Find(bookingDto.BookingID);
+            if (dbBooking == null)
             {
-                MessageBox.Show(
-                    $"Детали бронирования:\n\n" +
-                    $"Код: {booking.BookingCode}\n" +
-                    $"Клиент: {booking.ClientName}\n" +
-                    $"Помещение: {booking.SpaceName}\n" +
-                    $"Начало: {booking.StartDateTime:dd.MM.yyyy HH:mm}\n" +
-                    $"Конец: {booking.EndDateTime:dd.MM.yyyy HH:mm}\n" +
-                    $"Статус: {booking.StatusName}\n" +
-                    $"Сумма: {booking.TotalPrice:N2} ₽",
-                    "Детали бронирования",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                MessageBox.Show("Бронирование не найдено", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
+
+            EditingBooking = dbBooking;
+            SidePanelTitle = "Редактирование бронирования";
+            IsSidePanelEditMode = true;
+            IsSidePanelVisible = true;
         }
 
-        private void EditBooking(object parameter)
+        private void ViewDetails(BookingItemDto bookingDto)
         {
-            if (parameter is BookingItemDto booking)
-            {
-                MessageBox.Show($"Редактирование бронирования {booking.BookingCode} в разработке",
-                    "ПУЛЬС", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            if (bookingDto == null) return;
+
+            var dbBooking = _context.Bookings
+                .Include(b => b.Client)
+                .Include(b => b.Space)
+                .Include(b => b.BookingStatus)
+                .FirstOrDefault(b => b.BookingID == bookingDto.BookingID);
+
+            if (dbBooking == null) return;
+
+            EditingBooking = dbBooking;
+            SidePanelTitle = "Детали бронирования";
+            IsSidePanelEditMode = false;
+            IsSidePanelVisible = true;
         }
 
-        private void CancelBooking(object parameter)
+        private void CloseSidePanel()
         {
-            if (parameter is BookingItemDto booking)
+            if (EditingBooking != null)
             {
-                var result = MessageBox.Show(
-                    $"Вы действительно хотите отменить бронирование {booking.BookingCode}?",
-                    "Подтверждение",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question);
-
-                if (result == MessageBoxResult.Yes)
+                var entry = _context.Entry(EditingBooking);
+                if (entry.State == System.Data.Entity.EntityState.Modified)
                 {
-                    booking.StatusName = "Отменено";
-                    LoadBookings();
-                    MessageBox.Show("Бронирование отменено", "ПУЛЬС", MessageBoxButton.OK, MessageBoxImage.Information);
+                    entry.Reload();
                 }
             }
+
+            IsSidePanelVisible = false;
+            EditingBooking = null;
+        }
+
+        private void LoadReferences()
+        {
+            try
+            {
+                AvailableClients = new ObservableCollection<Client>(
+                    _context.Clients.Where(c => c.IsActive == true).OrderBy(c => c.LastName).ToList());
+
+                AvailableSpaces = new ObservableCollection<Space>(
+                    _context.Spaces.Where(s => s.IsActive == true).OrderBy(s => s.SpaceName).ToList());
+
+                BookingStatuses = new ObservableCollection<BookingStatus>(
+                    _context.BookingStatuses.ToList());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки справочников: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private bool CanSaveBooking()
+        {
+            if (EditingBooking == null) return false;
+
+            return EditingBooking.ClientID > 0 &&
+                   EditingBooking.SpaceID > 0 &&
+                   EditingBooking.StartDateTime < EditingBooking.EndDateTime;
+        }
+
+        private void SaveBooking()
+        {
+            if (EditingBooking == null || !CanSaveBooking())
+            {
+                MessageBox.Show("Заполните все обязательные поля!", "Внимание",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                // Расчет стоимости
+                var hours = (EditingBooking.EndDateTime - EditingBooking.StartDateTime).TotalHours;
+                var space = _context.Spaces.Find(EditingBooking.SpaceID);
+                if (space != null)
+                {
+                    EditingBooking.TotalPrice = (decimal)(space.HourlyRate * (decimal)hours);
+                }
+
+                if (EditingBooking.BookingID == 0)
+                {
+                    // Создание
+                    EditingBooking.BookingCode = GenerateBookingCode();
+                    EditingBooking.CreatedDate = DateTime.Now;
+                    EditingBooking.CreatedByUserID = GetCurrentUserId();
+                    _context.Bookings.Add(EditingBooking);
+                }
+                else
+                {
+                    // Обновление
+                    var existingBooking = _context.Bookings.Find(EditingBooking.BookingID);
+                    if (existingBooking != null)
+                    {
+                        existingBooking.ClientID = EditingBooking.ClientID;
+                        existingBooking.SpaceID = EditingBooking.SpaceID;
+                        existingBooking.StartDateTime = EditingBooking.StartDateTime;
+                        existingBooking.EndDateTime = EditingBooking.EndDateTime;
+                        existingBooking.StatusID = EditingBooking.StatusID;
+                        existingBooking.Purpose = EditingBooking.Purpose;
+                        existingBooking.GuestCount = EditingBooking.GuestCount;
+                        existingBooking.TotalPrice = EditingBooking.TotalPrice;
+                        existingBooking.ModifiedDate = DateTime.Now;
+                        existingBooking.ModifiedByUserID = GetCurrentUserId();
+                    }
+                }
+
+                _context.SaveChanges();
+
+                MessageBox.Show("Бронирование успешно сохранено!", "Успех",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+
+                LoadBookings();
+                CloseSidePanel();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при сохранении:\n{ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CancelBooking(BookingItemDto bookingDto)
+        {
+            if (bookingDto == null) return;
+
+            var result = MessageBox.Show(
+                $"Вы уверены, что хотите отменить бронирование {bookingDto.BookingCode}?\n\nЭто действие нельзя отменить!",
+                "Подтверждение отмены",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    var dbBooking = _context.Bookings.Find(bookingDto.BookingID);
+                    if (dbBooking != null)
+                    {
+                        // Находим ID статуса "Отменено" (обычно 4)
+                        var cancelledStatus = _context.BookingStatuses.FirstOrDefault(s => s.StatusName == "Отменено");
+                        if (cancelledStatus != null)
+                        {
+                            dbBooking.StatusID = cancelledStatus.StatusID;
+                            dbBooking.CancelledDate = DateTime.Now;
+                            dbBooking.CancelReason = "Отменено пользователем";
+                            dbBooking.ModifiedDate = DateTime.Now;
+                            dbBooking.ModifiedByUserID = GetCurrentUserId();
+
+                            _context.SaveChanges();
+
+                            MessageBox.Show("Бронирование отменено!", "Успех",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
+
+                            LoadBookings();
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при отмене:\n{ex.Message}",
+                        "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        #endregion
+
+        #region Helper Methods
+
+        private string GenerateBookingCode()
+        {
+            var lastBooking = _context.Bookings
+                .OrderByDescending(b => b.BookingID)
+                .FirstOrDefault();
+
+            int nextNumber = (lastBooking?.BookingID ?? 0) + 1;
+            return $"BK-{DateTime.Now:yyyyMMdd}-{nextNumber:D4}";
+        }
+
+        private int GetCurrentUserId()
+        {
+            // В реальном приложении берем из сессии
+            // Пока возвращаем ID админа
+            return 1;
         }
 
         private void ResetFilters()
@@ -252,20 +510,16 @@ namespace CoworkingIS.ViewModels
         private void PreviousPage()
         {
             if (CurrentPage > 1)
-            {
                 CurrentPage--;
-                LoadBookings();
-            }
         }
 
         private void NextPage()
         {
-            if (Bookings.Count >= PageSize)
-            {
+            if (CurrentPage < TotalPages)
                 CurrentPage++;
-                LoadBookings();
-            }
         }
+
+        #endregion
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
@@ -274,9 +528,11 @@ namespace CoworkingIS.ViewModels
         }
     }
 
-    // ✅ DTO классы (независимые от БД)
-    public class BookingItemDto
+    // DTO классы
+    public class BookingItemDto : INotifyPropertyChanged
     {
+        private string _statusName;
+
         public int BookingID { get; set; }
         public string BookingCode { get; set; }
         public string ClientName { get; set; }
@@ -284,7 +540,18 @@ namespace CoworkingIS.ViewModels
         public DateTime StartDateTime { get; set; }
         public DateTime EndDateTime { get; set; }
         public decimal? TotalPrice { get; set; }
-        public string StatusName { get; set; }
+
+        public string StatusName
+        {
+            get => _statusName;
+            set
+            {
+                _statusName = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(StatusColor));
+            }
+        }
+
         public DateTime CreatedDate { get; set; }
 
         public string StatusColor
@@ -294,13 +561,18 @@ namespace CoworkingIS.ViewModels
                 switch (StatusName)
                 {
                     case "Подтверждено": return "#22C55E";
-                    case "Ожидание": return "#F59E0B";
+                    case "Ожидает оплаты": return "#F59E0B";
                     case "Отменено": return "#EF4444";
                     case "Завершено": return "#6366F1";
-                    case "Оплачено": return "#10B981";
                     default: return "#94A3B8";
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 

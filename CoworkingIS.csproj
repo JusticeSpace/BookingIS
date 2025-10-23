@@ -7,7 +7,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-	<LangVersion>8.0</LangVersion>
+    <LangVersion>8.0</LangVersion>
     <RootNamespace>CoworkingIS</RootNamespace>
     <AssemblyName>CoworkingIS</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -103,6 +103,7 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Commands\RelayCommand.cs" />
+    <Compile Include="Converters\ClientTypeConverter.cs" />
     <Compile Include="Converters\InitialsConverter.cs" />
     <Compile Include="Converters\SingleInitialsConverter.cs" />
     <Compile Include="Converters\InverseBooleanToVisibilityConverter.cs" />

@@ -7,6 +7,7 @@ namespace CoworkingIS.Views
         public BookingsView()
         {
             InitializeComponent();
+            Loaded += (s, e) => (DataContext as ViewModels.BookingsViewModel)?.LoadData();
         }
     }
 }
