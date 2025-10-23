@@ -32,6 +32,67 @@ namespace CoworkingIS.ViewModels
         private ObservableCollection<Space> _availableSpaces;
         private ObservableCollection<BookingStatus> _bookingStatuses;
 
+        // ═══════════════════════════════════════════════════════════
+        // 📅 СВОЙСТВА ДЛЯ КАЛЕНДАРЯ
+        // ═══════════════════════════════════════════════════════════
+
+        private bool _isListView = true;
+        private bool _isCalendarView = false;
+        private DateTime _selectedDate = DateTime.Today;
+        private ObservableCollection<BookingItemDto> _dayBookings;
+
+        public bool IsListView
+        {
+            get => _isListView;
+            set
+            {
+                _isListView = value;
+                OnPropertyChanged();
+                if (value) IsCalendarView = false;
+            }
+        }
+
+        public bool IsCalendarView
+        {
+            get => _isCalendarView;
+            set
+            {
+                _isCalendarView = value;
+                OnPropertyChanged();
+                if (value)
+                {
+                    IsListView = false;
+                    LoadDayBookings();
+                }
+            }
+        }
+
+        public DateTime SelectedDate
+        {
+            get => _selectedDate;
+            set
+            {
+                _selectedDate = value;
+                OnPropertyChanged();
+                LoadDayBookings();
+            }
+        }
+
+        public ObservableCollection<BookingItemDto> DayBookings
+        {
+            get => _dayBookings;
+            set
+            {
+                _dayBookings = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(HasDayBookings));
+                OnPropertyChanged(nameof(HasNoDayBookings));
+            }
+        }
+
+        public bool HasDayBookings => DayBookings != null && DayBookings.Any();
+        public bool HasNoDayBookings => !HasDayBookings;
+
         #region Properties
 
         public ObservableCollection<BookingItemDto> Bookings
@@ -162,6 +223,7 @@ namespace CoworkingIS.ViewModels
 
             Bookings = new ObservableCollection<BookingItemDto>();
             Statuses = new ObservableCollection<StatusDto>();
+            DayBookings = new ObservableCollection<BookingItemDto>(); // ✅ Инициализация
 
             // Команды БЕЗ параметров
             CreateBookingCommand = new RelayCommand(OpenCreatePanel);
@@ -266,6 +328,49 @@ namespace CoworkingIS.ViewModels
             {
                 MessageBox.Show($"Ошибка загрузки бронирований:\n{ex.Message}",
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // 📅 ЗАГРУЗКА БРОНИРОВАНИЙ НА ВЫБРАННУЮ ДАТУ
+        // ═══════════════════════════════════════════════════════════
+
+        private void LoadDayBookings()
+        {
+            if (!IsCalendarView) return;
+
+            try
+            {
+                var dayStart = SelectedDate.Date;
+                var dayEnd = dayStart.AddDays(1);
+
+                var bookings = _context.Bookings
+                    .Include(b => b.Client)
+                    .Include(b => b.Space)
+                    .Include(b => b.BookingStatus)
+                    .Where(b => b.StartDateTime >= dayStart && b.StartDateTime < dayEnd)
+                    .OrderBy(b => b.StartDateTime)
+                    .ToList();
+
+                DayBookings = new ObservableCollection<BookingItemDto>(
+                    bookings.Select(b => new BookingItemDto
+                    {
+                        BookingID = b.BookingID,
+                        BookingCode = b.BookingCode,
+                        ClientName = $"{b.Client.LastName} {b.Client.FirstName}".Trim(),
+                        SpaceName = b.Space.SpaceName,
+                        StartDateTime = b.StartDateTime,
+                        EndDateTime = b.EndDateTime,
+                        TotalPrice = b.TotalPrice,
+                        StatusName = b.BookingStatus.StatusName,
+                        CreatedDate = b.CreatedDate ?? DateTime.Now
+                    }));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                DayBookings = new ObservableCollection<BookingItemDto>();
             }
         }
 
@@ -528,7 +633,10 @@ namespace CoworkingIS.ViewModels
         }
     }
 
-    // DTO классы
+    // ═══════════════════════════════════════════════════════════
+    // 📦 DTO КЛАССЫ
+    // ═══════════════════════════════════════════════════════════
+
     public class BookingItemDto : INotifyPropertyChanged
     {
         private string _statusName;
@@ -562,10 +670,25 @@ namespace CoworkingIS.ViewModels
                 {
                     case "Подтверждено": return "#22C55E";
                     case "Ожидает оплаты": return "#F59E0B";
+                    case "Оплачено": return "#06B6D4";
                     case "Отменено": return "#EF4444";
                     case "Завершено": return "#6366F1";
                     default: return "#94A3B8";
                 }
+            }
+        }
+
+        // ✅ ДОБАВЛЕНО: Свойство Duration для календаря
+        public string Duration
+        {
+            get
+            {
+                var duration = EndDateTime - StartDateTime;
+                if (duration.TotalDays >= 1)
+                    return $"{(int)duration.TotalDays} дн.";
+                if (duration.TotalHours >= 1)
+                    return $"{(int)duration.TotalHours} ч.";
+                return $"{(int)duration.TotalMinutes} мин.";
             }
         }
 

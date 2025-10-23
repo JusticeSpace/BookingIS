@@ -132,8 +132,7 @@ namespace CoworkingIS.ViewModels
                         CurrentView = new ClientsView();
                         break;
                     case "Reports":
-                        MessageBox.Show("Раздел 'Отчёты' в разработке", "ПУЛЬС",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
+                        CurrentView = new ReportsView(); // ✅ ИСПРАВЛЕНО
                         break;
                     case "Settings":
                         MessageBox.Show("Раздел 'Настройки' в разработке", "ПУЛЬС",

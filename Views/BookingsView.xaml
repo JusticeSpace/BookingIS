@@ -11,9 +11,10 @@
     </UserControl.DataContext>
 
     <UserControl.Resources>
-
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <converters:SingleInitialsConverter x:Key="SingleInitialsConverter"/>
-        
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+
         <!-- Стиль для анимированной карточки -->
         <Style x:Key="AnimatedCard" TargetType="materialDesign:Card">
             <Setter Property="UniformCornerRadius" Value="16"/>
@@ -357,11 +358,432 @@
         </materialDesign:Card>
 
         <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- 🔄 ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМА ПРОСМОТРА -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" 
+            Margin="0,0,0,16" VerticalAlignment="Top">
+            <materialDesign:PackIcon Kind="ViewList" Width="18" Height="18"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            VerticalAlignment="Center" Margin="0,0,12,0" Opacity="0.6"/>
+
+            <RadioButton Content="📋 Список" GroupName="ViewMode"
+                 IsChecked="{Binding IsListView, Mode=TwoWay}"
+                 FontSize="14" FontWeight="SemiBold" Margin="0,0,16,0">
+                <RadioButton.Style>
+                    <Style TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                        <Setter Property="Opacity" Value="0.6"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource NeonCyanDarkBrush}"/>
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </RadioButton.Style>
+            </RadioButton>
+
+            <RadioButton Content="📅 Календарь" GroupName="ViewMode"
+                 IsChecked="{Binding IsCalendarView, Mode=TwoWay}"
+                 FontSize="14" FontWeight="SemiBold">
+                <RadioButton.Style>
+                    <Style TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                        <Setter Property="Opacity" Value="0.6"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource NeonCyanDarkBrush}"/>
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </RadioButton.Style>
+            </RadioButton>
+        </StackPanel>
+
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- 📅 КАЛЕНДАРНОЕ ПРЕДСТАВЛЕНИЕ -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <materialDesign:Card Grid.Row="2" 
+                     Padding="28,24" 
+                     UniformCornerRadius="22" 
+                     Style="{StaticResource AnimatedCard}"
+                     Visibility="{Binding IsCalendarView, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="420"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ═══════════════════════════════════════════════════════════ -->
+                <!-- 📆 КАЛЕНДАРЬ -->
+                <!-- ═══════════════════════════════════════════════════════════ -->
+                <Border Grid.Column="0" Background="#F8FAFC" CornerRadius="16" Padding="24">
+                    <StackPanel>
+                        <!-- Заголовок -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                            <Border Width="48" Height="48" CornerRadius="12">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#22D3EE" Offset="0"/>
+                                        <GradientStop Color="#06B6D4" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#22D3EE" Opacity="0.4" BlurRadius="16"/>
+                                </Border.Effect>
+                                <materialDesign:PackIcon Kind="CalendarMonth" Width="24" Height="24"
+                                                Foreground="White"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="14,0,0,0">
+                                <TextBlock Text="Календарь" FontSize="18" FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="Выберите дату" FontSize="12"
+                                  Foreground="{StaticResource TextSecondaryBrush}" Opacity="0.8"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- WPF Calendar -->
+                        <Calendar x:Name="BookingCalendar"
+                         SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                         DisplayDate="{Binding SelectedDate, Mode=TwoWay}"
+                         SelectionMode="SingleDate"
+                         Background="White"
+                         BorderThickness="0"
+                         Margin="0,0,0,24">
+                            <Calendar.Resources>
+                                <!-- Стиль дня -->
+                                <Style TargetType="CalendarDayButton">
+                                    <Setter Property="Width" Value="50"/>
+                                    <Setter Property="Height" Value="50"/>
+                                    <Setter Property="Margin" Value="2"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Background" Value="White"/>
+                                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="CalendarDayButton">
+                                                <Border x:Name="ButtonBorder"
+                                               Background="{TemplateBinding Background}"
+                                               CornerRadius="10"
+                                               BorderThickness="0">
+                                                    <TextBlock Text="{TemplateBinding Content}"
+                                                      FontSize="{TemplateBinding FontSize}"
+                                                      FontWeight="{TemplateBinding FontWeight}"
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <!-- Выбранная дата -->
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="ButtonBorder" Property="Background">
+                                                            <Setter.Value>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                    <GradientStop Color="#22D3EE" Offset="0"/>
+                                                                    <GradientStop Color="#06B6D4" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Setter Property="Foreground" Value="White"/>
+                                                        <Setter TargetName="ButtonBorder" Property="Effect">
+                                                            <Setter.Value>
+                                                                <DropShadowEffect Color="#22D3EE" Opacity="0.5" BlurRadius="12"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                    <!-- Сегодня -->
+                                                    <Trigger Property="IsToday" Value="True">
+                                                        <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#22D3EE"/>
+                                                        <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="2"/>
+                                                    </Trigger>
+                                                    <!-- Hover -->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ButtonBorder" Property="Background" Value="#E0F2FE"/>
+                                                    </Trigger>
+                                                    <!-- Другой месяц -->
+                                                    <Trigger Property="IsInactive" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                                        <Setter Property="Opacity" Value="0.3"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Calendar.Resources>
+                        </Calendar>
+
+                        <!-- Легенда -->
+                        <Border Background="White" CornerRadius="12" Padding="16">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="8"/>
+                            </Border.Effect>
+                            <StackPanel>
+                                <TextBlock Text="Легенда" FontSize="12" FontWeight="Bold"
+                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                  Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="24" Height="24" CornerRadius="6" Margin="0,0,10,0">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#22D3EE" Offset="0"/>
+                                                <GradientStop Color="#06B6D4" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock Text="Выбранная дата" FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="24" Height="24" CornerRadius="6" 
+                                   BorderBrush="#22D3EE" BorderThickness="2"
+                                   Background="White" Margin="0,0,10,0"/>
+                                    <TextBlock Text="Сегодня" FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- ═══════════════════════════════════════════════════════════ -->
+                <!-- 📋 СПИСОК БРОНИРОВАНИЙ НА ВЫБРАННУЮ ДАТУ -->
+                <!-- ═══════════════════════════════════════════════════════════ -->
+                <StackPanel Grid.Column="2">
+                    <!-- Заголовок -->
+                    <Grid Margin="0,0,0,24">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="FormatListBulleted" Width="24" Height="24"
+                                            Foreground="{StaticResource NeonCyanDarkBrush}"
+                                            VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="18" FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Margin="0,0,0,4">
+                            <Run Text="Бронирования на"/>
+                            <Run Text="{Binding SelectedDate, StringFormat='dd MMMM yyyy', Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Opacity="0.8">
+                            <Run Text="Найдено:"/>
+                            <Run Text="{Binding DayBookings.Count, Mode=OneWay}" FontWeight="Bold"/>
+                            <Run Text="записей"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Background="{StaticResource NeonGradient}"
+                       CornerRadius="12" Padding="12,6"
+                       HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#22D3EE" Opacity="0.3" BlurRadius="8"/>
+                            </Border.Effect>
+                            <TextBlock FontSize="12" FontWeight="Bold" Foreground="White">
+                        <Run Text="Всего:"/>
+                        <Run Text="{Binding DayBookings.Count, Mode=OneWay}"/>
+                            </TextBlock>
+                        </Border>
+                    </Grid>
+
+                    <!-- Пустое состояние -->
+                    <StackPanel Visibility="{Binding HasNoDayBookings, Converter={StaticResource BoolToVisibilityConverter}}"
+                       HorizontalAlignment="Center" Margin="0,80">
+                        <Border Width="120" Height="120" CornerRadius="60" Background="#F0F9FF" Margin="0,0,0,24">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#22D3EE" Opacity="0.2" BlurRadius="24"/>
+                            </Border.Effect>
+                            <materialDesign:PackIcon Kind="CalendarBlank" Width="60" Height="60"
+                                            Foreground="{StaticResource NeonCyanBrush}"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Нет бронирований" FontSize="20" FontWeight="Bold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="На выбранную дату нет активных бронирований" FontSize="13"
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          HorizontalAlignment="Center" Opacity="0.7"
+                          TextWrapping="Wrap" TextAlignment="Center" MaxWidth="300"/>
+                    </StackPanel>
+
+                    <!-- Список -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="650"
+                         Visibility="{Binding HasDayBookings, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <ItemsControl ItemsSource="{Binding DayBookings}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <materialDesign:Card Margin="0,0,0,16" Padding="20" UniformCornerRadius="16"
+                                               Cursor="Hand">
+                                        <materialDesign:Card.Style>
+                                            <Style TargetType="materialDesign:Card">
+                                                <Setter Property="Background" Value="White"/>
+                                                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Trigger.EnterActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                           To="1.02" Duration="0:0:0.15">
+                                                                        <DoubleAnimation.EasingFunction>
+                                                                            <CubicEase EasingMode="EaseOut"/>
+                                                                        </DoubleAnimation.EasingFunction>
+                                                                    </DoubleAnimation>
+                                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                           To="1.02" Duration="0:0:0.15">
+                                                                        <DoubleAnimation.EasingFunction>
+                                                                            <CubicEase EasingMode="EaseOut"/>
+                                                                        </DoubleAnimation.EasingFunction>
+                                                                    </DoubleAnimation>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.EnterActions>
+                                                        <Trigger.ExitActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                           To="1" Duration="0:0:0.15"/>
+                                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                           To="1" Duration="0:0:0.15"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.ExitActions>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </materialDesign:Card.Style>
+
+                                        <materialDesign:Card.Effect>
+                                            <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="16" ShadowDepth="2"/>
+                                        </materialDesign:Card.Effect>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Временная полоса -->
+                                            <Border Grid.Column="0" Width="90" Background="#E0F2FE" 
+                                           CornerRadius="12" Padding="12,16" Margin="0,0,20,0">
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#22D3EE" Opacity="0.15" BlurRadius="8"/>
+                                                </Border.Effect>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding StartDateTime, StringFormat='HH:mm'}"
+                                                      FontSize="20" FontWeight="Bold"
+                                                      Foreground="#0284C7" HorizontalAlignment="Center"/>
+                                                    <Border Height="2" Background="#22D3EE" CornerRadius="1" Margin="0,8"/>
+                                                    <TextBlock Text="{Binding EndDateTime, StringFormat='HH:mm'}"
+                                                      FontSize="20" FontWeight="Bold"
+                                                      Foreground="#0284C7" HorizontalAlignment="Center"/>
+
+                                                    <!-- Длительность -->
+                                                    <TextBlock FontSize="10" 
+                                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                                      HorizontalAlignment="Center"
+                                                      Margin="0,8,0,0">
+                                                <Run Text="{Binding Duration, Mode=OneWay}"/>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Информация -->
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding SpaceName}" FontSize="17" FontWeight="Bold"
+                                                  Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                    <materialDesign:PackIcon Kind="Account" Width="16" Height="16"
+                                                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                                                    Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding ClientName}" FontSize="13"
+                                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal">
+                                                    <materialDesign:PackIcon Kind="Tag" Width="16" Height="16"
+                                                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                                                    Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding BookingCode}" FontFamily="Consolas"
+                                                      FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Статус и цена -->
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Width="140">
+                                                <Border CornerRadius="10" Padding="12,8" Margin="0,0,0,10">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Подтверждено">
+                                                                    <Setter Property="Background" Value="#22C55E"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Ожидание">
+                                                                    <Setter Property="Background" Value="#F59E0B"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Ожидает оплаты">
+                                                                    <Setter Property="Background" Value="#F59E0B"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Оплачено">
+                                                                    <Setter Property="Background" Value="#06B6D4"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Завершено">
+                                                                    <Setter Property="Background" Value="#6366F1"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding StatusName}" Value="Отменено">
+                                                                    <Setter Property="Background" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#000000" Opacity="0.2" BlurRadius="8"/>
+                                                    </Border.Effect>
+                                                    <TextBlock Text="{Binding StatusName}" FontSize="11" 
+                                                      FontWeight="Bold" Foreground="White"
+                                                      HorizontalAlignment="Center"/>
+                                                </Border>
+
+                                                <Border Background="#F0FDF4" CornerRadius="10" Padding="12,8">
+                                                    <TextBlock HorizontalAlignment="Center">
+                                                <Run Text="{Binding TotalPrice, StringFormat=N0, Mode=OneWay}" 
+                                                     FontWeight="Bold" FontSize="16"
+                                                     Foreground="{StaticResource SuccessBrush}"/>
+                                                <Run Text=" ₽" FontSize="12"
+                                                     Foreground="{StaticResource SuccessBrush}"/>
+                                                    </TextBlock>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+                                    </materialDesign:Card>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
+
+        <!-- ═══════════════════════════════════════════════════════════ -->
         <!-- 📊 ТАБЛИЦА С ПРЕМИУМ ДИЗАЙНОМ -->
         <!-- ═══════════════════════════════════════════════════════════ -->
         <materialDesign:Card Grid.Row="2" 
-                            Padding="0" 
-                            Style="{StaticResource AnimatedCard}">
+                     Padding="0" 
+                     Style="{StaticResource AnimatedCard}"
+                     Visibility="{Binding IsListView, Converter={StaticResource BoolToVisibilityConverter}}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -815,5 +1237,251 @@
                 </Border>
             </Grid>
         </materialDesign:Card>
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- 📝 SIDE PANEL - БРОНИРОВАНИЯ -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <Grid Grid.RowSpan="3" 
+      HorizontalAlignment="Right"
+      Width="520"
+      Margin="24,0,0,0">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsSidePanelVisible}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                               From="520" To="0" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                               From="0" To="1" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Grid.RenderTransform>
+                <TranslateTransform X="0"/>
+            </Grid.RenderTransform>
+
+            <materialDesign:Card UniformCornerRadius="16" 
+                        materialDesign:ElevationAssist.Elevation="Dp16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Заголовок -->
+                    <Border Grid.Row="0" Style="{StaticResource SidePanelHeader}">
+                        <Grid>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding SidePanelTitle}" 
+                                  FontSize="22" 
+                                  FontWeight="Bold"
+                                  Foreground="White" 
+                                  Margin="0,0,0,6">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="#000000" Opacity="0.3" BlurRadius="5" ShadowDepth="2"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <TextBlock Text="{Binding EditingBooking.BookingCode}" 
+                                  FontSize="13"
+                                  Foreground="White" 
+                                  Opacity="0.9"/>
+                            </StackPanel>
+                            <Button HorizontalAlignment="Right" 
+                           Command="{Binding CloseSidePanelCommand}"
+                           Style="{StaticResource SidePanelCloseButton}">
+                                <materialDesign:PackIcon Kind="Close" Width="20" Height="20"/>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- Контент -->
+                    <ScrollViewer Grid.Row="1" Style="{StaticResource SidePanelContent}">
+                        <StackPanel>
+                            <!-- Клиент -->
+                            <TextBlock Text="Клиент" 
+                              Style="{StaticResource SidePanelSectionTitle}"/>
+
+                            <ComboBox materialDesign:HintAssist.Hint="Выберите клиента *"
+                             materialDesign:HintAssist.FloatingScale="0.75"
+                             IsEnabled="{Binding IsSidePanelEditMode}"
+                             ItemsSource="{Binding AvailableClients}"
+                             SelectedValue="{Binding EditingBooking.ClientID}"
+                             SelectedValuePath="ClientID"
+                             Style="{StaticResource SidePanelComboBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding LastName}" FontWeight="SemiBold" Margin="0,0,4,0"/>
+                                            <TextBlock Text="{Binding FirstName}"/>
+                                            <TextBlock Text=" (" Foreground="{StaticResource TextSecondaryBrush}" Margin="4,0,0,0"/>
+                                            <TextBlock Text="{Binding Email}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                            <TextBlock Text=")" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <!-- Помещение -->
+                            <TextBlock Text="Помещение" 
+                              Style="{StaticResource SidePanelSectionTitle}"/>
+
+                            <ComboBox materialDesign:HintAssist.Hint="Выберите помещение *"
+                             materialDesign:HintAssist.FloatingScale="0.75"
+                             IsEnabled="{Binding IsSidePanelEditMode}"
+                             ItemsSource="{Binding AvailableSpaces}"
+                             SelectedValue="{Binding EditingBooking.SpaceID}"
+                             SelectedValuePath="SpaceID"
+                             Style="{StaticResource SidePanelComboBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding SpaceName}" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                                            <TextBlock Text="(" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                            <TextBlock Text="{Binding HourlyRate, StringFormat=N0}" Foreground="{StaticResource SuccessBrush}" FontWeight="Bold"/>
+                                            <TextBlock Text=" ₽/ч)" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <!-- Период бронирования -->
+                            <TextBlock Text="Период бронирования" 
+                              Style="{StaticResource SidePanelSectionTitle}"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <DatePicker Grid.Column="0"
+                                           materialDesign:HintAssist.Hint="Дата начала *"
+                                           materialDesign:HintAssist.FloatingScale="0.75"
+                                           IsEnabled="{Binding IsSidePanelEditMode}"
+                                           SelectedDate="{Binding EditingBooking.StartDateTime}"
+                                           Style="{StaticResource SidePanelDatePicker}"/>
+
+                                <materialDesign:TimePicker Grid.Column="2"
+                                                  materialDesign:HintAssist.Hint="Время *"
+                                                  materialDesign:HintAssist.FloatingScale="0.75"
+                                                  Height="56" Margin="0,0,0,16"
+                                                  IsEnabled="{Binding IsSidePanelEditMode}"
+                                                  SelectedTime="{Binding EditingBooking.StartDateTime}"
+                                                  Style="{StaticResource MaterialDesignOutlinedTimePicker}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <DatePicker Grid.Column="0"
+                                   materialDesign:HintAssist.Hint="Дата окончания *"
+                                   materialDesign:HintAssist.FloatingScale="0.75"
+                                   IsEnabled="{Binding IsSidePanelEditMode}"
+                                   SelectedDate="{Binding EditingBooking.EndDateTime}"
+                                   Style="{StaticResource SidePanelDatePicker}"/>
+
+                                <materialDesign:TimePicker Grid.Column="2"
+                                                  materialDesign:HintAssist.Hint="Время *"
+                                                  materialDesign:HintAssist.FloatingScale="0.75"
+                                                  Height="56" Margin="0,0,0,16"
+                                                  IsEnabled="{Binding IsSidePanelEditMode}"
+                                                  SelectedTime="{Binding EditingBooking.EndDateTime}"
+                                                  Style="{StaticResource MaterialDesignOutlinedTimePicker}"/>
+                            </Grid>
+
+                            <!-- Дополнительно -->
+                            <TextBlock Text="Дополнительная информация" 
+                              Style="{StaticResource SidePanelSectionTitle}"/>
+
+                            <TextBox Text="{Binding EditingBooking.Purpose, UpdateSourceTrigger=PropertyChanged}"
+                            materialDesign:HintAssist.Hint="Цель бронирования"
+                            materialDesign:HintAssist.FloatingScale="0.75"
+                            IsEnabled="{Binding IsSidePanelEditMode}"
+                            Style="{StaticResource SidePanelTextBox}"/>
+
+                            <TextBox Text="{Binding EditingBooking.GuestCount, UpdateSourceTrigger=PropertyChanged}"
+                            materialDesign:HintAssist.Hint="Количество гостей"
+                            materialDesign:HintAssist.FloatingScale="0.75"
+                            IsEnabled="{Binding IsSidePanelEditMode}"
+                            Style="{StaticResource SidePanelTextBox}"/>
+
+                            <ComboBox materialDesign:HintAssist.Hint="Статус"
+                             materialDesign:HintAssist.FloatingScale="0.75"
+                             IsEnabled="{Binding IsSidePanelEditMode}"
+                             ItemsSource="{Binding BookingStatuses}"
+                             SelectedValue="{Binding EditingBooking.StatusID}"
+                             SelectedValuePath="StatusID"
+                             DisplayMemberPath="StatusName"
+                             Style="{StaticResource SidePanelComboBox}"/>
+
+                            <!-- Информация о стоимости -->
+                            <Border Background="#F0FDF4" CornerRadius="12" Padding="16" Margin="0,8,0,0"
+                           Visibility="{Binding IsSidePanelEditMode, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="Стоимость" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                    <TextBlock HorizontalAlignment="Center">
+                                <Run Text="{Binding EditingBooking.TotalPrice, StringFormat=N2, Mode=OneWay}" 
+                                     FontSize="28" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"/>
+                                <Run Text=" ₽" FontSize="18" Foreground="{StaticResource SuccessBrush}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Кнопки -->
+                    <Border Grid.Row="2" Style="{StaticResource SidePanelFooter}">
+                        <Grid>
+                            <!-- Режим просмотра -->
+                            <Grid Visibility="{Binding IsSidePanelEditMode, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                <Button Content="Закрыть" 
+                               Width="140" 
+                               Height="48"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Right"
+                               Command="{Binding CloseSidePanelCommand}"
+                               Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                            </Grid>
+
+                            <!-- Режим редактирования -->
+                            <Grid Visibility="{Binding IsSidePanelEditMode, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Button Content="Отмена" 
+                               Width="120" 
+                               Height="48"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Left"
+                               Command="{Binding CloseSidePanelCommand}"
+                               Style="{StaticResource MaterialDesignOutlinedButton}"/>
+
+                                <Button Content="Сохранить" 
+                               Width="140"
+                               Height="48"
+                               HorizontalAlignment="Right"
+                               Command="{Binding SaveBookingCommand}"
+                               Style="{StaticResource SidePanelSaveButton}"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
     </Grid>
 </UserControl>

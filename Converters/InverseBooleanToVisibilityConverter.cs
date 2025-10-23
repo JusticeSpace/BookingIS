@@ -5,10 +5,6 @@ using System.Windows.Data;
 
 namespace CoworkingIS.Converters
 {
-    /// <summary>
-    /// Конвертер для инверсии bool в Visibility
-    /// True -> Collapsed, False -> Visible
-    /// </summary>
     public class InverseBooleanToVisibilityConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

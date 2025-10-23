@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converters="clr-namespace:CoworkingIS.Converters"
              xmlns:viewmodels="clr-namespace:CoworkingIS.ViewModels"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d" 
@@ -15,6 +16,10 @@
     </UserControl.DataContext>
 
     <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:SingleInitialsConverter x:Key="SingleInitialsConverter"/>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+
         <!-- Стиль анимированной карточки -->
         <Style x:Key="AnimatedCard" TargetType="materialDesign:Card">
             <Setter Property="UniformCornerRadius" Value="16"/>
@@ -743,7 +748,7 @@
             </Grid>
         </materialDesign:Card>
         <!-- ═══════════════════════════════════════════════════════════ -->
-        <!-- 📝 SIDE PANEL -->
+        <!-- 📝 SIDE PANEL - ПОМЕЩЕНИЯ -->
         <!-- ═══════════════════════════════════════════════════════════ -->
         <Grid Grid.RowSpan="3" 
       HorizontalAlignment="Right"
@@ -787,113 +792,84 @@
                     </Grid.RowDefinitions>
 
                     <!-- Заголовок -->
-                    <Border Grid.Row="0" 
-                   Background="{StaticResource MidnightGradient}"
-                   CornerRadius="16,16,0,0" 
-                   Height="80">
-                        <Grid Margin="24,0">
+                    <Border Grid.Row="0" Style="{StaticResource SidePanelHeader}">
+                        <Grid>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock Text="{Binding SidePanelTitle}" 
-                                  FontSize="20" 
+                                  FontSize="22" 
                                   FontWeight="Bold"
                                   Foreground="White" 
-                                  Margin="0,0,0,4"/>
+                                  Margin="0,0,0,6">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="#000000" Opacity="0.3" BlurRadius="5" ShadowDepth="2"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
                                 <TextBlock Text="{Binding SidePanelSubtitle}" 
-                                  FontSize="12"
+                                  FontSize="13"
                                   Foreground="White" 
-                                  Opacity="0.8"/>
+                                  Opacity="0.9"/>
                             </StackPanel>
                             <Button HorizontalAlignment="Right" 
-                           Width="36" Height="36" 
-                           Cursor="Hand"
-                           Command="{Binding CloseSidePanelCommand}">
-                                <Button.Style>
-                                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
-                                        <Setter Property="Background" Value="Transparent"/>
-                                        <Setter Property="Foreground" Value="White"/>
-                                        <Style.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter Property="Background" Value="#30FFFFFF"/>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                                <materialDesign:PackIcon Kind="Close" Width="18" Height="18"/>
+                           Command="{Binding CloseSidePanelCommand}"
+                           Style="{StaticResource SidePanelCloseButton}">
+                                <materialDesign:PackIcon Kind="Close" Width="20" Height="20"/>
                             </Button>
                         </Grid>
                     </Border>
 
                     <!-- Контент -->
-                    <ScrollViewer Grid.Row="1" 
-                         VerticalScrollBarVisibility="Auto" 
-                         Padding="24" 
-                         Background="White">
+                    <ScrollViewer Grid.Row="1" Style="{StaticResource SidePanelContent}">
                         <StackPanel>
                             <!-- Основная информация -->
                             <TextBlock Text="Основная информация" 
-                              FontWeight="SemiBold" 
-                              FontSize="14"
-                              Foreground="{StaticResource TextPrimaryBrush}" 
-                              Margin="0,0,0,16"/>
+                              Style="{StaticResource SidePanelSectionTitle}"/>
 
                             <TextBox Text="{Binding EditingSpace.SpaceCode, UpdateSourceTrigger=PropertyChanged}"
                             materialDesign:HintAssist.Hint="Код помещения *"
                             materialDesign:HintAssist.FloatingScale="0.75"
-                            Height="56" Margin="0,0,0,16"
                             IsEnabled="{Binding IsSidePanelEditMode}"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            Style="{StaticResource SidePanelTextBox}"/>
 
                             <TextBox Text="{Binding EditingSpace.SpaceName, UpdateSourceTrigger=PropertyChanged}"
                             materialDesign:HintAssist.Hint="Название помещения *"
                             materialDesign:HintAssist.FloatingScale="0.75"
-                            Height="56" Margin="0,0,0,16"
                             IsEnabled="{Binding IsSidePanelEditMode}"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            Style="{StaticResource SidePanelTextBox}"/>
 
                             <ComboBox materialDesign:HintAssist.Hint="Тип помещения *"
                              materialDesign:HintAssist.FloatingScale="0.75"
-                             Height="56" Margin="0,0,0,16"
                              IsEnabled="{Binding IsSidePanelEditMode}"
                              ItemsSource="{Binding SpaceTypes}"
                              SelectedValue="{Binding EditingSpace.TypeID}"
                              SelectedValuePath="TypeID"
                              DisplayMemberPath="TypeName"
-                             Style="{StaticResource MaterialDesignOutlinedComboBox}"/>
+                             Style="{StaticResource SidePanelComboBox}"/>
 
                             <!-- Характеристики -->
                             <TextBlock Text="Характеристики" 
-                              FontWeight="SemiBold" 
-                              FontSize="14"
-                              Foreground="{StaticResource TextPrimaryBrush}" 
-                              Margin="0,8,0,16"/>
+                              Style="{StaticResource SidePanelSectionTitle}"/>
 
                             <TextBox Text="{Binding EditingSpace.Capacity, UpdateSourceTrigger=PropertyChanged}"
                             materialDesign:HintAssist.Hint="Вместимость (человек) *"
                             materialDesign:HintAssist.FloatingScale="0.75"
-                            Height="56" Margin="0,0,0,16"
                             IsEnabled="{Binding IsSidePanelEditMode}"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            Style="{StaticResource SidePanelTextBox}"/>
 
                             <TextBox Text="{Binding EditingSpace.Floor, UpdateSourceTrigger=PropertyChanged}"
                             materialDesign:HintAssist.Hint="Этаж"
                             materialDesign:HintAssist.FloatingScale="0.75"
-                            Height="56" Margin="0,0,0,16"
                             IsEnabled="{Binding IsSidePanelEditMode}"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            Style="{StaticResource SidePanelTextBox}"/>
 
                             <!-- Стоимость -->
                             <TextBlock Text="Стоимость" 
-                              FontWeight="SemiBold" 
-                              FontSize="14"
-                              Foreground="{StaticResource TextPrimaryBrush}" 
-                              Margin="0,8,0,16"/>
+                              Style="{StaticResource SidePanelSectionTitle}"/>
 
                             <TextBox Text="{Binding EditingSpace.HourlyRate, UpdateSourceTrigger=PropertyChanged}"
                             materialDesign:HintAssist.Hint="Цена за час (₽) *"
                             materialDesign:HintAssist.FloatingScale="0.75"
-                            Height="56" Margin="0,0,0,16"
                             IsEnabled="{Binding IsSidePanelEditMode}"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            Style="{StaticResource SidePanelTextBox}"/>
 
                             <!-- Описание -->
                             <TextBox Text="{Binding EditingSpace.Description, UpdateSourceTrigger=PropertyChanged}"
@@ -915,124 +891,42 @@
                     </ScrollViewer>
 
                     <!-- Кнопки -->
-                    <Border Grid.Row="2" 
-                   BorderBrush="#E5E7EB" 
-                   BorderThickness="0,1,0,0"
-                   Padding="24,20" 
-                   Background="White" 
-                   CornerRadius="0,0,16,16">
+                    <Border Grid.Row="2" Style="{StaticResource SidePanelFooter}">
                         <Grid>
                             <!-- Режим просмотра -->
-                            <Button Content="Закрыть" 
-                                   Width="120" Height="44" 
-                                   HorizontalAlignment="Right"
-                                   Command="{Binding CloseSidePanelCommand}">
-                                <!-- ✅ УБРАЛИ Style отсюда -->
-                                <Button.Style>
-                                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsSidePanelEditMode}" Value="False">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
+                            <Grid Visibility="{Binding IsSidePanelEditMode, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                <Button Content="Закрыть" 
+                               Width="140" 
+                               Height="48"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Right"
+                               Command="{Binding CloseSidePanelCommand}"
+                               Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                            </Grid>
 
                             <!-- Режим редактирования -->
-                            <Grid>
-                                <Grid.Style>
-                                    <Style TargetType="Grid">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsSidePanelEditMode}" Value="True">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Grid.Style>
-
+                            <Grid Visibility="{Binding IsSidePanelEditMode, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <Button Content="Отмена" 
-                               Width="110" Height="44" 
+                               Width="120" 
+                               Height="48"
+                               FontWeight="SemiBold"
                                HorizontalAlignment="Left"
                                Command="{Binding CloseSidePanelCommand}"
                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
 
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                     <Button Content="Удалить" 
-                                   Width="110" Height="44" 
-                                   Margin="0,0,12,0" 
-                                   Cursor="Hand"
+                                   Width="120" 
+                                   Margin="0,0,12,0"
                                    Command="{Binding DeleteSpaceCommand}"
-                                   CommandParameter="{Binding EditingSpace}">
-                                        <Button.Style>
-                                            <Style TargetType="Button">
-                                                <Setter Property="Background" Value="{StaticResource ErrorBrush}"/>
-                                                <Setter Property="Foreground" Value="White"/>
-                                                <Setter Property="BorderThickness" Value="0"/>
-                                                <Setter Property="FontWeight" Value="SemiBold"/>
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                <Setter Property="Template">
-                                                    <Setter.Value>
-                                                        <ControlTemplate TargetType="Button">
-                                                            <Border Background="{TemplateBinding Background}" 
-                                                           CornerRadius="10" 
-                                                           Padding="20,0">
-                                                                <ContentPresenter HorizontalAlignment="Center" 
-                                                                         VerticalAlignment="Center"/>
-                                                            </Border>
-                                                        </ControlTemplate>
-                                                    </Setter.Value>
-                                                </Setter>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding CanDeleteSpace}" Value="True">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Opacity" Value="0.85"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
+                                   CommandParameter="{Binding EditingSpace}"
+                                   Visibility="{Binding CanDeleteSpace, Converter={StaticResource BoolToVisibilityConverter}}"
+                                   Style="{StaticResource SidePanelDeleteButton}"/>
 
                                     <Button Content="Сохранить" 
-                                   Width="130" Height="44" 
-                                   Cursor="Hand"
-                                   Command="{Binding SaveSpaceCommand}">
-                                        <Button.Style>
-                                            <Style TargetType="Button">
-                                                <Setter Property="Background" Value="{StaticResource NeonGradient}"/>
-                                                <Setter Property="Foreground" Value="White"/>
-                                                <Setter Property="BorderThickness" Value="0"/>
-                                                <Setter Property="FontWeight" Value="SemiBold"/>
-                                                <Setter Property="Template">
-                                                    <Setter.Value>
-                                                        <ControlTemplate TargetType="Button">
-                                                            <Border Background="{TemplateBinding Background}" 
-                                                           CornerRadius="10" 
-                                                           Padding="20,0">
-                                                                <Border.Effect>
-                                                                    <DropShadowEffect Color="#22D3EE" 
-                                                                             Opacity="0.3" 
-                                                                             BlurRadius="12" 
-                                                                             ShadowDepth="0"/>
-                                                                </Border.Effect>
-                                                                <ContentPresenter HorizontalAlignment="Center" 
-                                                                         VerticalAlignment="Center"/>
-                                                            </Border>
-                                                        </ControlTemplate>
-                                                    </Setter.Value>
-                                                </Setter>
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource NeonCyanDarkBrush}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
+                                   Width="140"
+                                   Command="{Binding SaveSpaceCommand}"
+                                   Style="{StaticResource SidePanelSaveButton}"/>
                                 </StackPanel>
                             </Grid>
                         </Grid>
