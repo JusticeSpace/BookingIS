@@ -1,9 +1,11 @@
 ﻿
 
-FC:\Users\nurul\BookingIS\Views\BookingsView.xaml;;
-FC:\Users\nurul\BookingIS\Views\ClientsView.xaml;;
-FC:\Users\nurul\BookingIS\Views\MainWindow.xaml;;
-FC:\Users\nurul\BookingIS\Views\DashboardView.xaml;;
-FC:\Users\nurul\BookingIS\Views\LoginWindow.xaml;;
-FC:\Users\nurul\BookingIS\Views\SpacesView.xaml;;
+FE:\CoworkingIS\Views\BookingsView.xaml;;
+FE:\CoworkingIS\Views\ClientsView.xaml;;
+FE:\CoworkingIS\Views\MainWindow.xaml;;
+FE:\CoworkingIS\Views\DashboardView.xaml;;
+FE:\CoworkingIS\Views\LoginWindow.xaml;;
+FE:\CoworkingIS\Views\ProfileView.xaml;;
+FE:\CoworkingIS\Views\SettingsView.xaml;;
+FE:\CoworkingIS\Views\SpacesView.xaml;;
 

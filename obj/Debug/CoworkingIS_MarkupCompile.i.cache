@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\nurul\BookingIS\obj\Debug\
+E:\CoworkingIS\obj\Debug\
 CoworkingIS
 none
 false
 DEBUG;TRACE
-C:\Users\nurul\BookingIS\App.xaml
-7-1780591623
+E:\CoworkingIS\App.xaml
+9-1169305091
 22035508349
-532141328870
-142-1128090586
-Views\BookingsView.xaml;Views\ClientsView.xaml;Views\MainWindow.xaml;Views\DashboardView.xaml;Views\LoginWindow.xaml;Views\ReportsView.xaml;Views\SpacesView.xaml;
+57-1312047540
+142228512438
+Views\BookingsView.xaml;Views\ClientsView.xaml;Views\MainWindow.xaml;Views\DashboardView.xaml;Views\LoginWindow.xaml;Views\ProfileView.xaml;Views\ReportsView.xaml;Views\SettingsView.xaml;Views\SpacesView.xaml;
 
 True
 

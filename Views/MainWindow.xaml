@@ -228,44 +228,89 @@
                 <!-- ПРАВАЯ ЧАСТЬ -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
 
-                    <!-- Аватар -->
-                    <Border Width="48" Height="48" CornerRadius="24" Margin="0,0,14,0" BorderThickness="3">
-                        <Border.BorderBrush>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#22D3EE" Offset="0"/>
-                                <GradientStop Color="#A78BFA" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Effect>
-                            <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="20" ShadowDepth="0"/>
-                        </Border.Effect>
-                        <Border CornerRadius="21">
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#22D3EE" Offset="0"/>
-                                    <GradientStop Color="#A78BFA" Offset="1"/>
-                                </LinearGradientBrush>
-                            </Border.Background>
-                            <TextBlock Text="{Binding UserInitials}" FontSize="18" FontWeight="Bold"
-                                      Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </Border>
+                    <!-- Аватар (кликабельный) -->
+                    <Button Command="{Binding OpenProfileCommand}"
+            ToolTip="Мой профиль"
+            Cursor="Hand"
+            Margin="0,0,14,0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Width="48" Height="48" CornerRadius="24" BorderThickness="3"
+                                   RenderTransformOrigin="0.5,0.5">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                </Border.RenderTransform>
+                                                <Border.BorderBrush>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#22D3EE" Offset="0"/>
+                                                        <GradientStop Color="#A78BFA" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.BorderBrush>
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#22D3EE" Opacity="0.6" BlurRadius="20" ShadowDepth="0"/>
+                                                </Border.Effect>
+                                                <Border CornerRadius="21">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#22D3EE" Offset="0"/>
+                                                            <GradientStop Color="#A78BFA" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock Text="{Binding UserInitials}" FontSize="18" FontWeight="Bold"
+                                              Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Trigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                               To="1.1" Duration="0:0:0.2"/>
+                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                               To="1.1" Duration="0:0:0.2"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.EnterActions>
+                                                    <Trigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                               To="1" Duration="0:0:0.2"/>
+                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                               To="1" Duration="0:0:0.2"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.ExitActions>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
 
                     <!-- Информация о пользователе -->
                     <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
                         <TextBlock Text="{Binding CurrentUserName}" FontWeight="Bold" Foreground="White"
-                                  FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="180"/>
+                  FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="180"/>
                         <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                             <Border Background="#22D3EE" CornerRadius="8" Padding="8,3">
                                 <TextBlock Text="{Binding CurrentUserRole}" Foreground="White"
-                                          FontSize="10" FontWeight="SemiBold"/>
+                          FontSize="10" FontWeight="SemiBold"/>
                             </Border>
                         </StackPanel>
                     </StackPanel>
 
                     <!-- Выход -->
-                    <Button ToolTip="Выход из системы" Width="44" Height="44"
-                           Command="{Binding LogoutCommand}">
+                    <Button ToolTip="Выход из системы" Width="48" Height="48"
+           Command="{Binding LogoutCommand}">
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
                                 <Setter Property="Background" Value="#20FFFFFF"/>
@@ -277,7 +322,10 @@
                                 </Style.Triggers>
                             </Style>
                         </Button.Style>
-                        <materialDesign:PackIcon Kind="LogoutVariant" Width="22" Height="22"/>
+                        <materialDesign:PackIcon Kind="LogoutVariant" 
+                                Width="20" Height="20" 
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
                     </Button>
                 </StackPanel>
             </Grid>
@@ -307,74 +355,78 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20">
                     <StackPanel Margin="14,0">
 
-                        <!-- Главная -->
+                        <!-- Главная (все видят) -->
                         <RadioButton Style="{StaticResource ModernMenuButton}"
-                                    Command="{Binding NavigateCommand}"
-                                    CommandParameter="Dashboard"
-                                    IsChecked="True">
+                Command="{Binding NavigateCommand}"
+                CommandParameter="Dashboard"
+                IsChecked="True">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="ViewDashboardOutline" Width="24" Height="24"
-                                                        Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    Margin="0,0,16,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Главная" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Бронирования -->
+                        <!-- Бронирования (все видят) -->
                         <RadioButton Style="{StaticResource ModernMenuButton}"
-                                    Command="{Binding NavigateCommand}"
-                                    CommandParameter="Bookings">
+                Command="{Binding NavigateCommand}"
+                CommandParameter="Bookings">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="CalendarCheckOutline" Width="24" Height="24"
-                                                        Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    Margin="0,0,16,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Бронирования" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Помещения -->
+                        <!-- Помещения (Админ + Менеджер) -->
                         <RadioButton Style="{StaticResource ModernMenuButton}"
-                                    Command="{Binding NavigateCommand}"
-                                    CommandParameter="Spaces">
+                Command="{Binding NavigateCommand}"
+                CommandParameter="Spaces"
+                Visibility="{Binding SpacesVisibility}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="DoorOpen" Width="24" Height="24"
-                                                        Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    Margin="0,0,16,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Помещения" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Клиенты -->
+                        <!-- Клиенты (Админ + Менеджер) -->
                         <RadioButton Style="{StaticResource ModernMenuButton}"
-                                    Command="{Binding NavigateCommand}"
-                                    CommandParameter="Clients">
+                Command="{Binding NavigateCommand}"
+                CommandParameter="Clients"
+                Visibility="{Binding ClientsVisibility}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="AccountMultipleOutline" Width="24" Height="24"
-                                                        Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    Margin="0,0,16,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Клиенты" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Разделитель -->
-                        <Border Height="1" Background="#E5E7EB" Margin="16,20"/>
+                        <!-- Разделитель (только если есть что разделять) -->
+                        <Border Height="1" Background="#E5E7EB" Margin="16,20"
+            Visibility="{Binding ReportsVisibility}"/>
 
-                        <!-- Отчёты -->
+                        <!-- Отчёты (Админ + Менеджер) -->
                         <RadioButton Style="{StaticResource ModernMenuButton}"
-                                    Command="{Binding NavigateCommand}"
-                                    CommandParameter="Reports">
+                Command="{Binding NavigateCommand}"
+                CommandParameter="Reports"
+                Visibility="{Binding ReportsVisibility}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="ChartBoxOutline" Width="24" Height="24"
-                                                        Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    Margin="0,0,16,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Отчёты" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Настройки (только для админа) -->
+                        <!-- Сотрудники (только Админ) -->
                         <RadioButton Style="{StaticResource ModernMenuButton}"
-                                    Command="{Binding NavigateCommand}"
-                                    CommandParameter="Settings"
-                                    Visibility="{Binding IsAdminVisibility}">
+            Command="{Binding NavigateCommand}"
+            CommandParameter="Employees"
+            Visibility="{Binding SettingsVisibility}">
                             <StackPanel Orientation="Horizontal">
-                                <materialDesign:PackIcon Kind="CogOutline" Width="24" Height="24"
-                                                        Margin="0,0,16,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Настройки" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <materialDesign:PackIcon Kind="AccountCog" Width="24" Height="24"
+                                Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Сотрудники" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
@@ -392,14 +444,14 @@
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                     <materialDesign:PackIcon Kind="Lightbulb" Width="20" Height="20"
-                                                            Foreground="White" Margin="0,0,10,0"/>
+                                        Foreground="White" Margin="0,0,10,0"/>
                                     <TextBlock Text="Система ПУЛЬС" Foreground="White"
-                                              FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                          FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <TextBlock Text="Версия 1.0.0" Foreground="White" FontSize="11"
-                                          Opacity="0.9" Margin="30,0,0,4"/>
+                      Opacity="0.9" Margin="30,0,0,4"/>
                                 <TextBlock Text="© 2025 Коворкинг-центр" Foreground="White"
-                                          FontSize="10" Opacity="0.8" Margin="30,0,0,0"/>
+                      FontSize="10" Opacity="0.8" Margin="30,0,0,0"/>
                             </StackPanel>
                         </Border>
 

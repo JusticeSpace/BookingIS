@@ -132,70 +132,11 @@ namespace CoworkingIS.ViewModels
             {
                 IsLoading = true;
 
-                // ✅ ОТЛАДКА
-                System.Diagnostics.Debug.WriteLine($"=== ПОПЫТКА ВХОДА ===");
-                System.Diagnostics.Debug.WriteLine($"Логин: {Username}");
-                System.Diagnostics.Debug.WriteLine($"Пароль: {Password}");
-                System.Diagnostics.Debug.WriteLine($"Длина пароля: {Password?.Length ?? 0}");
+                var result = await AuthService.LoginAsync(Username, Password);
 
-                using (var context = new CoworkingDBEntities())
+                if (result.Success)
                 {
-                    // Проверка подключения
-                    if (!context.Database.Exists())
-                    {
-                        ErrorMessage = "💥 База данных не найдена!";
-                        MessageBox.Show("База данных не найдена. Проверьте строку подключения в App.config",
-                            "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                        return;
-                    }
-
-                    // Загружаем пользователя
-                    var user = await context.Users
-                        .Include(u => u.Employee)
-                        .Include(u => u.UserRole)
-                        .FirstOrDefaultAsync(u => u.Username == Username);
-
-                    System.Diagnostics.Debug.WriteLine($"Пользователь найден: {user != null}");
-
-                    // ❌ ПОЛЬЗОВАТЕЛЬ НЕ НАЙДЕН
-                    if (user == null)
-                    {
-                        System.Diagnostics.Debug.WriteLine($"❌ Пользователь '{Username}' НЕ НАЙДЕН");
-                        ErrorMessage = "❌ Пользователь с таким логином не найден";
-                        return;
-                    }
-
-                    System.Diagnostics.Debug.WriteLine($"✅ Найден: {user.Username}");
-                    System.Diagnostics.Debug.WriteLine($"Хеш из БД: {user.PasswordHash}");
-                    System.Diagnostics.Debug.WriteLine($"Длина хеша: {user.PasswordHash?.Length ?? 0}");
-
-                    // ❌ УЧЁТНАЯ ЗАПИСЬ ЗАБЛОКИРОВАНА
-                    if (user.IsActive.HasValue && !user.IsActive.Value)
-                    {
-                        System.Diagnostics.Debug.WriteLine($"🚫 Учётная запись заблокирована");
-                        ErrorMessage = "🚫 Учётная запись заблокирована";
-                        return;
-                    }
-
-                    // ❌ ПРОВЕРКА ПАРОЛЯ
-                    bool isPasswordValid = PasswordService.VerifyPassword(Password, user.PasswordHash);
-
-                    System.Diagnostics.Debug.WriteLine($"Результат проверки: {isPasswordValid}");
-
-                    if (!isPasswordValid)
-                    {
-                        ErrorMessage = "❌ Неверный пароль";
-                        return;
-                    }
-
-                    // ✅ УСПЕШНЫЙ ВХОД
-                    System.Diagnostics.Debug.WriteLine($"✅ УСПЕШНЫЙ ВХОД!");
                     ErrorMessage = string.Empty;
-
-                    user.LastLoginDate = DateTime.Now;
-                    await context.SaveChangesAsync();
-
-                    CurrentUser.Instance.SetUser(user);
 
                     Application.Current.Dispatcher.Invoke(() =>
                     {
@@ -208,29 +149,15 @@ namespace CoworkingIS.ViewModels
                             ?.Close();
                     });
                 }
-            }
-            catch (System.Data.Entity.Core.EntityException dbEx)
-            {
-                System.Diagnostics.Debug.WriteLine($"💥 ОШИБКА БД: {dbEx.Message}");
-                ErrorMessage = "💥 Ошибка подключения к БД";
-                MessageBox.Show(
-                    $"Ошибка подключения к базе данных:\n\n{dbEx.Message}",
-                    "Ошибка БД",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error
-                );
+                else
+                {
+                    ErrorMessage = result.ErrorMessage;
+                }
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"💥 ОШИБКА: {ex.Message}");
-                System.Diagnostics.Debug.WriteLine($"StackTrace: {ex.StackTrace}");
                 ErrorMessage = "💥 Неизвестная ошибка";
-                MessageBox.Show(
-                    $"Ошибка:\n\n{ex.Message}\n\nInner: {ex.InnerException?.Message}",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error
-                );
             }
             finally
             {
