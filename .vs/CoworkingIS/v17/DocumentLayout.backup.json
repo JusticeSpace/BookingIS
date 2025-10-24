@@ -3,28 +3,76 @@
   "WorkspaceRootPath": "C:\\Users\\nurul\\BookingIS\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\services\\currentuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:services\\currentuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\services\\passwordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:services\\passwordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\converters\\clienttypeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:converters\\clienttypeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\viewmodels\\dashboardstatsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\dashboardstatsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\dashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\dashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\bookingsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\bookingsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\bookingsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\bookingsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\views\\bookingsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\bookingsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\dashboardstatsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\dashboardstatsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\converters\\decimaltospacedstringconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:converters\\decimaltospacedstringconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\dashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\dashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\bookingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,51 +87,35 @@
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:vw_bookingsfullinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\viewmodels\\bookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\bookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\bookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\converters\\stringtoboolconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\converters\\stringtoboolconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:converters\\stringtoboolconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\viewmodels\\reportsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\reportsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\reportsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\views\\reportsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\reportsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\reportsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nurul\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\helpers\\reportsexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\helpers\\reportsexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:helpers\\reportsexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\helpers\\excelexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\helpers\\excelexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:helpers\\excelexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\views\\reportsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\reportsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\reportsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -110,7 +142,7 @@
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:converters\\singleinitialsconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|c:\\users\\nurul\\bookingis\\helpers\\pdfexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\helpers\\pdfexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:helpers\\pdfexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -120,10 +152,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\converters\\initialsconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:converters\\initialsconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\converters\\clienttypeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:converters\\clienttypeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\spacesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -136,10 +164,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\clientsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\clientsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\views\\clientsview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -162,10 +186,6 @@
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:vw_spacestatistics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\membershiptype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:membershiptype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -182,20 +202,12 @@
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\services\\currentuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:services\\currentuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\model.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:model.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Admin\\AppData\\Local\\Temp\\.vsdbgsrc\\a6a4a77fc56dccb071b3d74ff483e24a520d6e64b85390de8d44979816e4cf74\\WpfXamlLoader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -215,10 +227,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\model.context.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:model.context.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|C:\\Users\\nurul\\BookingIS\\services\\passwordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{874B70AA-EC29-4EBB-B4D1-E16B3B1467FB}|CoworkingIS.csproj|solutionrelative:services\\passwordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -232,160 +240,33 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "BookingsView.xaml",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml",
-              "RelativeDocumentMoniker": "Views\\BookingsView.xaml",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml",
-              "RelativeToolTip": "Views\\BookingsView.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-23T17:46:38.432Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "BookingsViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingsViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\BookingsViewModel.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingsViewModel.cs",
-              "RelativeToolTip": "ViewModels\\BookingsViewModel.cs",
-              "ViewState": "AgIAADYCAAAAAAAAAAAkwLQCAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.472Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Booking.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Booking.cs",
-              "RelativeDocumentMoniker": "Booking.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Booking.cs",
-              "RelativeToolTip": "Booking.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAzwCsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.475Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DashboardView.xaml",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml",
-              "RelativeDocumentMoniker": "Views\\DashboardView.xaml",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml",
-              "RelativeToolTip": "Views\\DashboardView.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-23T17:46:38.461Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "DashboardView.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\DashboardView.xaml.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml.cs",
-              "RelativeToolTip": "Views\\DashboardView.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.55Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "BookingsView.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\BookingsView.xaml.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml.cs",
-              "RelativeToolTip": "Views\\BookingsView.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.467Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "DashboardStatsDto.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardStatsDto.cs",
-              "RelativeDocumentMoniker": "ViewModels\\DashboardStatsDto.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardStatsDto.cs",
-              "RelativeToolTip": "ViewModels\\DashboardStatsDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABZAAAAAAAAAA==",
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Services\\AuthService.cs",
+              "RelativeToolTip": "Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAD4vwwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T21:42:08.273Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "DashboardViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\DashboardViewModel.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardViewModel.cs",
-              "RelativeToolTip": "ViewModels\\DashboardViewModel.cs",
-              "ViewState": "AgIAAIMAAAAAAAAAAAAYwI8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.503Z",
+              "WhenOpened": "2025-10-24T01:46:27.645Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "vw_BookingsFullInfo.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\vw_BookingsFullInfo.cs",
-              "RelativeDocumentMoniker": "vw_BookingsFullInfo.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\vw_BookingsFullInfo.cs",
-              "RelativeToolTip": "vw_BookingsFullInfo.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.48Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "BookingDto.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingDto.cs",
-              "RelativeDocumentMoniker": "ViewModels\\BookingDto.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingDto.cs",
-              "RelativeToolTip": "ViewModels\\BookingDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T21:42:17.646Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\MainWindow.xaml",
-              "RelativeToolTip": "Views\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-23T17:46:38.464Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
               "Title": "MainViewModel.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\MainViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\MainViewModel.cs",
               "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\MainViewModel.cs",
               "RelativeToolTip": "ViewModels\\MainViewModel.cs",
-              "ViewState": "AgIAAHMAAAAAAAAAAAAYwIQAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAAwLcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-23T17:46:38.509Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 7,
               "Title": "LoginWindow.xaml",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\LoginWindow.xaml",
               "RelativeDocumentMoniker": "Views\\LoginWindow.xaml",
@@ -397,97 +278,85 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "ReportsView.xaml",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml",
-              "RelativeDocumentMoniker": "Views\\ReportsView.xaml",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml",
-              "RelativeToolTip": "Views\\ReportsView.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-23T21:59:38.384Z",
+              "DocumentIndex": 0,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\LoginViewModel.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAALQAAAAAAAAAAAAAwMgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:37.908Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "ReportsViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\ReportsViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\ReportsViewModel.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\ReportsViewModel.cs",
-              "RelativeToolTip": "ViewModels\\ReportsViewModel.cs",
-              "ViewState": "AgIAAJ0AAAAAAAAAAADwv60AAAAJAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "ClientTypeConverter.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\ClientTypeConverter.cs",
+              "RelativeDocumentMoniker": "Converters\\ClientTypeConverter.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Converters\\ClientTypeConverter.cs",
+              "RelativeToolTip": "Converters\\ClientTypeConverter.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA8wBsAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T21:59:56Z",
+              "WhenOpened": "2025-10-23T17:46:38.483Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "StringToBoolConverter.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\StringToBoolConverter.cs",
-              "RelativeDocumentMoniker": "Converters\\StringToBoolConverter.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Converters\\StringToBoolConverter.cs",
-              "RelativeToolTip": "Converters\\StringToBoolConverter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "CurrentUser.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Services\\CurrentUser.cs",
+              "RelativeDocumentMoniker": "Services\\CurrentUser.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Services\\CurrentUser.cs",
+              "RelativeToolTip": "Services\\CurrentUser.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAkwBoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T22:29:28.004Z",
+              "WhenOpened": "2025-10-23T17:46:38.511Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "ReportsView.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\ReportsView.xaml.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml.cs",
-              "RelativeToolTip": "Views\\ReportsView.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAbAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "PasswordService.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Services\\PasswordService.cs",
+              "RelativeDocumentMoniker": "Services\\PasswordService.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Services\\PasswordService.cs",
+              "RelativeToolTip": "Services\\PasswordService.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAYwEIAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T22:00:15.75Z",
+              "WhenOpened": "2025-10-23T17:46:38.553Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "ReportsExporter.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Helpers\\ReportsExporter.cs",
-              "RelativeDocumentMoniker": "Helpers\\ReportsExporter.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Helpers\\ReportsExporter.cs",
-              "RelativeToolTip": "Helpers\\ReportsExporter.cs",
-              "ViewState": "AgIAALAAAAAAAAAAAAAkwMoAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "UserRole.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\UserRole.cs",
+              "RelativeDocumentMoniker": "UserRole.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\UserRole.cs",
+              "RelativeToolTip": "UserRole.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T22:09:51.264Z",
+              "WhenOpened": "2025-10-23T17:46:38.505Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Storyboard.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs",
-              "RelativeDocumentMoniker": "..\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs",
-              "ToolTip": "C:\\Users\\nurul\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "RelativeToolTip": "..\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "ViewState": "AgIAAG4CAAAAAAAAAADwv3cCAAA3AAAAAQAAAA==",
+              "DocumentIndex": 4,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\User.cs",
+              "RelativeDocumentMoniker": "User.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\User.cs",
+              "RelativeToolTip": "User.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAA2wCgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T22:11:24.827Z",
-              "EditorCaption": " [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "ExcelExporter.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Helpers\\ExcelExporter.cs",
-              "RelativeDocumentMoniker": "Helpers\\ExcelExporter.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Helpers\\ExcelExporter.cs",
-              "RelativeToolTip": "Helpers\\ExcelExporter.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAkwG8AAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T21:30:19.758Z",
+              "WhenOpened": "2025-10-23T17:46:38.482Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 9,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\MainWindow.xaml.cs",
@@ -500,7 +369,240 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-23T17:46:38.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardViewModel.cs",
+              "RelativeToolTip": "ViewModels\\DashboardViewModel.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAUwDAAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:38.503Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DashboardView.xaml",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml",
+              "RelativeDocumentMoniker": "Views\\DashboardView.xaml",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml",
+              "RelativeToolTip": "Views\\DashboardView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-23T17:46:38.461Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "DashboardStatsDto.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardStatsDto.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DashboardStatsDto.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\DashboardStatsDto.cs",
+              "RelativeToolTip": "ViewModels\\DashboardStatsDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T21:42:08.273Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "BookingsView.xaml",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml",
+              "RelativeDocumentMoniker": "Views\\BookingsView.xaml",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml",
+              "RelativeToolTip": "Views\\BookingsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-23T17:46:38.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "BookingsView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\BookingsView.xaml.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\BookingsView.xaml.cs",
+              "RelativeToolTip": "Views\\BookingsView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:38.467Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Booking.cs",
+              "RelativeDocumentMoniker": "Booking.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Booking.cs",
+              "RelativeToolTip": "Booking.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAzwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:38.475Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DecimalToSpacedStringConverter.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\DecimalToSpacedStringConverter.cs",
+              "RelativeDocumentMoniker": "Converters\\DecimalToSpacedStringConverter.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Converters\\DecimalToSpacedStringConverter.cs",
+              "RelativeToolTip": "Converters\\DecimalToSpacedStringConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAkwBgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-24T00:40:29.573Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "BookingDto.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingDto.cs",
+              "RelativeDocumentMoniker": "ViewModels\\BookingDto.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingDto.cs",
+              "RelativeToolTip": "ViewModels\\BookingDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T21:42:17.646Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "BookingsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingsViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\BookingsViewModel.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\BookingsViewModel.cs",
+              "RelativeToolTip": "ViewModels\\BookingsViewModel.cs",
+              "ViewState": "AgIAADYCAAAAAAAAAAAkwLQCAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:38.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "vw_BookingsFullInfo.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\vw_BookingsFullInfo.cs",
+              "RelativeDocumentMoniker": "vw_BookingsFullInfo.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\vw_BookingsFullInfo.cs",
+              "RelativeToolTip": "vw_BookingsFullInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:38.48Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DashboardView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\DashboardView.xaml.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\DashboardView.xaml.cs",
+              "RelativeToolTip": "Views\\DashboardView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T17:46:38.55Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ReportsView.xaml",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml",
+              "RelativeDocumentMoniker": "Views\\ReportsView.xaml",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml",
+              "RelativeToolTip": "Views\\ReportsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-23T21:59:38.384Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 23,
+              "Title": "ReportsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\ReportsViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ReportsViewModel.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\ReportsViewModel.cs",
+              "RelativeToolTip": "ViewModels\\ReportsViewModel.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAADwv60AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T21:59:56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "StringToBoolConverter.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\StringToBoolConverter.cs",
+              "RelativeDocumentMoniker": "Converters\\StringToBoolConverter.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Converters\\StringToBoolConverter.cs",
+              "RelativeToolTip": "Converters\\StringToBoolConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T22:29:28.004Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ReportsView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\ReportsView.xaml.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\ReportsView.xaml.cs",
+              "RelativeToolTip": "Views\\ReportsView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T22:00:15.75Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ReportsExporter.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Helpers\\ReportsExporter.cs",
+              "RelativeDocumentMoniker": "Helpers\\ReportsExporter.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Helpers\\ReportsExporter.cs",
+              "RelativeToolTip": "Helpers\\ReportsExporter.cs",
+              "ViewState": "AgIAALAAAAAAAAAAAAAkwMoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T22:09:51.264Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Storyboard.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs",
+              "RelativeDocumentMoniker": "..\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs",
+              "ToolTip": "C:\\Users\\nurul\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
+              "RelativeToolTip": "..\\AppData\\Local\\Temp\\.vsdbgsrc\\92a55ada2dd14c597d671f498d0088eed7bd36127645c3f93e1b173c5e115e9c\\Storyboard.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
+              "ViewState": "AgIAAG4CAAAAAAAAAADwv3cCAAA3AAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T22:11:24.827Z",
+              "EditorCaption": " [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ExcelExporter.cs",
+              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Helpers\\ExcelExporter.cs",
+              "RelativeDocumentMoniker": "Helpers\\ExcelExporter.cs",
+              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Helpers\\ExcelExporter.cs",
+              "RelativeToolTip": "Helpers\\ExcelExporter.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAkwG8AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T21:30:19.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
               "Title": "ClientsView.xaml",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\ClientsView.xaml",
               "RelativeDocumentMoniker": "Views\\ClientsView.xaml",
@@ -512,7 +614,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 30,
               "Title": "App.config",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\App.config",
               "RelativeDocumentMoniker": "App.config",
@@ -520,12 +622,11 @@
               "RelativeToolTip": "App.config",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAxAQAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2025-10-23T17:46:38.508Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T17:46:38.508Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 29,
               "Title": "App.xaml",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\App.xaml",
               "RelativeDocumentMoniker": "App.xaml",
@@ -537,7 +638,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 32,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Commands\\RelayCommand.cs",
               "RelativeDocumentMoniker": "Commands\\RelayCommand.cs",
@@ -545,12 +646,11 @@
               "RelativeToolTip": "Commands\\RelayCommand.cs",
               "ViewState": "AgIAABwAAAAAAAAAAAAuwDoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.47Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T17:46:38.47Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 33,
               "Title": "InverseBooleanToVisibilityConverter.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\InverseBooleanToVisibilityConverter.cs",
               "RelativeDocumentMoniker": "Converters\\InverseBooleanToVisibilityConverter.cs",
@@ -558,12 +658,11 @@
               "RelativeToolTip": "Converters\\InverseBooleanToVisibilityConverter.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.478Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T17:46:38.478Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 38,
               "Title": "SpacesViewModel.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\SpacesViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\SpacesViewModel.cs",
@@ -575,7 +674,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 42,
               "Title": "Space.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Space.cs",
               "RelativeDocumentMoniker": "Space.cs",
@@ -588,18 +687,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 34,
-              "Title": "LoginViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\LoginViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\LoginViewModel.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\ViewModels\\LoginViewModel.cs",
-              "RelativeToolTip": "ViewModels\\LoginViewModel.cs",
-              "ViewState": "AQIAAFMAAAAAAAAAAAAAwGQAAAAfAAAA",
-              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJUSURBVDhP3ZC/TxpxGMbf73GAeIhXKz9SbWMQ\u002B8NcMMWgQtpGBwZjhybWGhs2p66t1SYdutXO7aTtaOLQgYmBkgh0aqjBhGgjlCiHSOU8hEPkDg7uete0Y/\u002BA9jO8eYfnGT4P/Pto1BORI/jC3AJpnDB2NZ1NwnrfSow8GtH7Xf5GNBpFnjnPJeY2Y/A/9Ytrr9d6Tm6ddJhdZpGO0RImyzKG7WNjHM8FGlgjSXQRSRNuSpKI/Fh0FnsP2cMhXuQDOkkXoI/osVK99FloCYE8nh\u002BDV4Dhob0QeVQ\u002BWtnOb7ttRpvWO\u002B7d1\u002BP6Vl2ss0OXhwxNsflsK7NFKRnIsJllwGAgX81bZUl\u002B7ADHLh5OhfFas3YNRzhM35z\u002BqkGaFzLIVVZgeXunvaj8G\u002B6r7nspJgVaTLsxS83eLXCF0/PG\u002Bac\u002B6Kvj4YMw2DptMHpl9EAQhUUf5UshhCR1G1WvwBaYbkO3qNPokMVoYXqJXkmv1YsYwioxiEmYGmxLbQAErUw1U/pTVuE4jqy1au83E5uDaTZtj2QiH5aCS2SaSTva0H4\u002BbBomca/VCwISIFvJdpTrZSq0GzpTy0yF4XfKO3S/tn/Fd923wl6wSNFbWxxfXF7/ss5luew7c9VcxadcU63iaTEXz8XvtOX22\u002BxZVlRGhAvxIp34kXgy6ZmM585zy2QHCTODMzRloWjlF4WGkIu9jLWQ6hncDU4cl4/fRL5HbigLg\u002BIMAz0DeybZNL86v3r6y\u002BcvYKozQRFxsod8ABI4K/WKkxd4pyALD3XfdKXfuf8XgJ/U5B69phRCXgAAAABJRU5ErkJggg==",
-              "WhenOpened": "2025-10-23T17:46:37.908Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
               "Title": "SingleInitialsConverter.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\SingleInitialsConverter.cs",
               "RelativeDocumentMoniker": "Converters\\SingleInitialsConverter.cs",
@@ -607,12 +694,11 @@
               "RelativeToolTip": "Converters\\SingleInitialsConverter.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAYwC8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.497Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T17:46:38.497Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 35,
               "Title": "PdfExporter.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Helpers\\PdfExporter.cs",
               "RelativeDocumentMoniker": "Helpers\\PdfExporter.cs",
@@ -620,24 +706,22 @@
               "RelativeToolTip": "Helpers\\PdfExporter.cs",
               "ViewState": "AgIAAIQAAAAAAAAAAAAkwJQAAABnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T21:30:37.632Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T21:30:37.632Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 36,
               "Title": "SpacesView.xaml",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\SpacesView.xaml",
               "RelativeDocumentMoniker": "Views\\SpacesView.xaml",
               "ToolTip": "C:\\Users\\nurul\\BookingIS\\Views\\SpacesView.xaml",
               "RelativeToolTip": "Views\\SpacesView.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-23T17:46:37.709Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T17:46:37.709Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 37,
               "Title": "InitialsConverter.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\InitialsConverter.cs",
               "RelativeDocumentMoniker": "Converters\\InitialsConverter.cs",
@@ -645,25 +729,11 @@
               "RelativeToolTip": "Converters\\InitialsConverter.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAuwBIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.495Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-23T17:46:38.495Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "ClientTypeConverter.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Converters\\ClientTypeConverter.cs",
-              "RelativeDocumentMoniker": "Converters\\ClientTypeConverter.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Converters\\ClientTypeConverter.cs",
-              "RelativeToolTip": "Converters\\ClientTypeConverter.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAuwBcAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T17:46:38.483Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 40,
               "Title": "ClientsViewModel.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\ClientsViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\ClientsViewModel.cs",
@@ -675,7 +745,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 39,
               "Title": "SpacesView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\SpacesView.xaml.cs",
               "RelativeDocumentMoniker": "Views\\SpacesView.xaml.cs",
@@ -687,7 +757,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 41,
               "Title": "ClientsView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\ClientsView.xaml.cs",
               "RelativeDocumentMoniker": "Views\\ClientsView.xaml.cs",
@@ -699,19 +769,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\User.cs",
-              "RelativeDocumentMoniker": "User.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\User.cs",
-              "RelativeToolTip": "User.cs",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAiwCgAAAAAAAAA",
-              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHiSURBVDhPY2SAgpb1Vww4WNh2SguwM7EyMQYL/5I95ujI\u002BAcqjRMwMsTvNAAxfPWF1cwUeKfvvvqBz1GNb7\u002BW4Ocp25ZOffTt2zewQikpKYaAgACQgTccHR3hBrMw/GUsADGO3vok9P7LH66bL76xKIuy2hiJ/pdTVFT8DjLg9\u002B/fYMVv3rz5JCkpWXHs2LELVlZW30FijAwxO8VAjHIvaR0FEc6Vi469FEm3k2CwVeFk\u002BPvjM8O/f/8YXrx4wbBp0yaGHz9\u002B/PPz87vNw8OTCDT0NMglTAxL3F\u002BBsAQf67s/f/7\u002Bq/CUZbBV42HgYmVg4ObmZuDl5WXg4uJi\u002BP//P8O7d\u002B\u002BYgAapPn/\u002BvANopwbIYiYQAQIKrM8YlDleMehJsTBwMv8D2wwDrKysDGJiYgxA5zNwcHAwAb3At2HDBhaQHDNYBRBICAtIvH7\u002BJFZPR4ubhQUuDAZsbGwMMjIyDFpaWgxKSkoMt27devH06dON165dewF3wbNnz8D4zx/MmIO5QFpaGuwKEB8G4AaQC0YNQDIAFLKMjIzgVAeMIpwYJA\u002BKKVhMgBMDCAATyHcmJqYrW7duFQYZhAuAEtjXr19vgdSD\u002BHCV9fX1LMAkKgDMPAS9xc7O/geYsD41Njb\u002BAQB9hMCogeGQ7QAAAABJRU5ErkJggg==",
-              "WhenOpened": "2025-10-23T17:46:38.482Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 47,
               "Title": "Employee.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Employee.cs",
               "RelativeDocumentMoniker": "Employee.cs",
@@ -723,7 +781,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 43,
               "Title": "SpaceType.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\SpaceType.cs",
               "RelativeDocumentMoniker": "SpaceType.cs",
@@ -735,7 +793,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 48,
               "Title": "Client.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Client.cs",
               "RelativeDocumentMoniker": "Client.cs",
@@ -747,7 +805,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 46,
               "Title": "MembershipType.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\MembershipType.cs",
               "RelativeDocumentMoniker": "MembershipType.cs",
@@ -759,7 +817,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 44,
               "Title": "vw_UsersInfo.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\vw_UsersInfo.cs",
               "RelativeDocumentMoniker": "vw_UsersInfo.cs",
@@ -771,7 +829,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 45,
               "Title": "vw_SpaceStatistics.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\vw_SpaceStatistics.cs",
               "RelativeDocumentMoniker": "vw_SpaceStatistics.cs",
@@ -783,7 +841,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 49,
               "Title": "packages.config",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\packages.config",
               "RelativeDocumentMoniker": "packages.config",
@@ -795,7 +853,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 50,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\ViewModels\\RelayCommand.cs",
               "RelativeDocumentMoniker": "ViewModels\\RelayCommand.cs",
@@ -807,19 +865,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "UserRole.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\UserRole.cs",
-              "RelativeDocumentMoniker": "UserRole.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\UserRole.cs",
-              "RelativeToolTip": "UserRole.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB4AAAAAAAAA",
-              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHiSURBVDhPY2SAgpb1Vww4WNh2SguwM7EyMQYL/5I95ujI\u002BAcqjRMwMsTvNAAxfPWF1cwUeKfvvvqBz1GNb7\u002BW4Ocp25ZOffTt2zewQikpKYaAgACQgTccHR3hBrMw/GUsADGO3vok9P7LH66bL76xKIuy2hiJ/pdTVFT8DjLg9\u002B/fYMVv3rz5JCkpWXHs2LELVlZW30FijAwxO8VAjHIvaR0FEc6Vi469FEm3k2CwVeFk\u002BPvjM8O/f/8YXrx4wbBp0yaGHz9\u002B/PPz87vNw8OTCDT0NMglTAxL3F\u002BBsAQf67s/f/7\u002Bq/CUZbBV42HgYmVg4ObmZuDl5WXg4uJi\u002BP//P8O7d\u002B\u002BYgAapPn/\u002BvANopwbIYiYQAQIKrM8YlDleMehJsTBwMv8D2wwDrKysDGJiYgxA5zNwcHAwAb3At2HDBhaQHDNYBRBICAtIvH7\u002BJFZPR4ubhQUuDAZsbGwMMjIyDFpaWgxKSkoMt27devH06dON165dewF3wbNnz8D4zx/MmIO5QFpaGuwKEB8G4AaQC0YNQDIAFLKMjIzgVAeMIpwYJA\u002BKKVhMgBMDCAATyHcmJqYrW7duFQYZhAuAEtjXr19vgdSD\u002BHCV9fX1LMAkKgDMPAS9xc7O/geYsD41Njb\u002BAQB9hMCogeGQ7QAAAABJRU5ErkJggg==",
-              "WhenOpened": "2025-10-23T17:46:38.505Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 51,
               "Title": "Model.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Model.cs",
               "RelativeDocumentMoniker": "Model.cs",
@@ -831,19 +877,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "CurrentUser.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Services\\CurrentUser.cs",
-              "RelativeDocumentMoniker": "Services\\CurrentUser.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Services\\CurrentUser.cs",
-              "RelativeToolTip": "Services\\CurrentUser.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAYwBMAAAAYAAAA",
-              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJUSURBVDhP3ZC/TxpxGMbf73GAeIhXKz9SbWMQ\u002B8NcMMWgQtpGBwZjhybWGhs2p66t1SYdutXO7aTtaOLQgYmBkgh0aqjBhGgjlCiHSOU8hEPkDg7uete0Y/\u002BA9jO8eYfnGT4P/Pto1BORI/jC3AJpnDB2NZ1NwnrfSow8GtH7Xf5GNBpFnjnPJeY2Y/A/9Ytrr9d6Tm6ddJhdZpGO0RImyzKG7WNjHM8FGlgjSXQRSRNuSpKI/Fh0FnsP2cMhXuQDOkkXoI/osVK99FloCYE8nh\u002BDV4Dhob0QeVQ\u002BWtnOb7ttRpvWO\u002B7d1\u002BP6Vl2ss0OXhwxNsflsK7NFKRnIsJllwGAgX81bZUl\u002B7ADHLh5OhfFas3YNRzhM35z\u002BqkGaFzLIVVZgeXunvaj8G\u002B6r7nspJgVaTLsxS83eLXCF0/PG\u002Bac\u002B6Kvj4YMw2DptMHpl9EAQhUUf5UshhCR1G1WvwBaYbkO3qNPokMVoYXqJXkmv1YsYwioxiEmYGmxLbQAErUw1U/pTVuE4jqy1au83E5uDaTZtj2QiH5aCS2SaSTva0H4\u002BbBomca/VCwISIFvJdpTrZSq0GzpTy0yF4XfKO3S/tn/Fd923wl6wSNFbWxxfXF7/ss5luew7c9VcxadcU63iaTEXz8XvtOX22\u002BxZVlRGhAvxIp34kXgy6ZmM585zy2QHCTODMzRloWjlF4WGkIu9jLWQ6hncDU4cl4/fRL5HbigLg\u002BIMAz0DeybZNL86v3r6y\u002BcvYKozQRFxsod8ABI4K/WKkxd4pyALD3XfdKXfuf8XgJ/U5B69phRCXgAAAABJRU5ErkJggg==",
-              "WhenOpened": "2025-10-23T17:46:38.511Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 52,
               "Title": "WpfXamlLoader.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\AppData\\Local\\Temp\\.vsdbgsrc\\a6a4a77fc56dccb071b3d74ff483e24a520d6e64b85390de8d44979816e4cf74\\WpfXamlLoader.cs",
               "RelativeDocumentMoniker": "..\\..\\Admin\\AppData\\Local\\Temp\\.vsdbgsrc\\a6a4a77fc56dccb071b3d74ff483e24a520d6e64b85390de8d44979816e4cf74\\WpfXamlLoader.cs",
@@ -855,7 +889,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 54,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\App.xaml.cs",
               "RelativeDocumentMoniker": "App.xaml.cs",
@@ -867,7 +901,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 53,
               "Title": "Model.Context.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Model.Context.cs",
               "RelativeDocumentMoniker": "Model.Context.cs",
@@ -879,7 +913,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 55,
               "Title": "LoginWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Views\\LoginWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\LoginWindow.xaml.cs",
@@ -891,7 +925,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 56,
               "Title": "Model.Context.tt",
               "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Model.Context.tt",
               "RelativeDocumentMoniker": "Model.Context.tt",
@@ -900,18 +934,6 @@
               "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHiSURBVDhPY2SAgpb1Vww4WNh2SguwM7EyMQYL/5I95ujI\u002BAcqjRMwMsTvNAAxfPWF1cwUeKfvvvqBz1GNb7\u002BW4Ocp25ZOffTt2zewQikpKYaAgACQgTccHR3hBrMw/GUsADGO3vok9P7LH66bL76xKIuy2hiJ/pdTVFT8DjLg9\u002B/fYMVv3rz5JCkpWXHs2LELVlZW30FijAwxO8VAjHIvaR0FEc6Vi469FEm3k2CwVeFk\u002BPvjM8O/f/8YXrx4wbBp0yaGHz9\u002B/PPz87vNw8OTCDT0NMglTAxL3F\u002BBsAQf67s/f/7\u002Bq/CUZbBV42HgYmVg4ObmZuDl5WXg4uJi\u002BP//P8O7d\u002B\u002BYgAapPn/\u002BvANopwbIYiYQAQIKrM8YlDleMehJsTBwMv8D2wwDrKysDGJiYgxA5zNwcHAwAb3At2HDBhaQHDNYBRBICAtIvH7\u002BJFZPR4ubhQUuDAZsbGwMMjIyDFpaWgxKSkoMt27devH06dON165dewF3wbNnz8D4zx/MmIO5QFpaGuwKEB8G4AaQC0YNQDIAFLKMjIzgVAeMIpwYJA\u002BKKVhMgBMDCAATyHcmJqYrW7duFQYZhAuAEtjXr19vgdSD\u002BHCV9fX1LMAkKgDMPAS9xc7O/geYsD41Njb\u002BAQB9hMCogeGQ7QAAAABJRU5ErkJggg==",
               "WhenOpened": "2025-10-23T17:46:38.552Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 54,
-              "Title": "PasswordService.cs",
-              "DocumentMoniker": "C:\\Users\\nurul\\BookingIS\\Services\\PasswordService.cs",
-              "RelativeDocumentMoniker": "Services\\PasswordService.cs",
-              "ToolTip": "C:\\Users\\nurul\\BookingIS\\Services\\PasswordService.cs",
-              "RelativeToolTip": "Services\\PasswordService.cs",
-              "ViewState": "AQIAAAwAAAAAAAAAAAAwwBYAAABJAAAA",
-              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJUSURBVDhP3ZC/TxpxGMbf73GAeIhXKz9SbWMQ\u002B8NcMMWgQtpGBwZjhybWGhs2p66t1SYdutXO7aTtaOLQgYmBkgh0aqjBhGgjlCiHSOU8hEPkDg7uete0Y/\u002BA9jO8eYfnGT4P/Pto1BORI/jC3AJpnDB2NZ1NwnrfSow8GtH7Xf5GNBpFnjnPJeY2Y/A/9Ytrr9d6Tm6ddJhdZpGO0RImyzKG7WNjHM8FGlgjSXQRSRNuSpKI/Fh0FnsP2cMhXuQDOkkXoI/osVK99FloCYE8nh\u002BDV4Dhob0QeVQ\u002BWtnOb7ttRpvWO\u002B7d1\u002BP6Vl2ss0OXhwxNsflsK7NFKRnIsJllwGAgX81bZUl\u002B7ADHLh5OhfFas3YNRzhM35z\u002BqkGaFzLIVVZgeXunvaj8G\u002B6r7nspJgVaTLsxS83eLXCF0/PG\u002Bac\u002B6Kvj4YMw2DptMHpl9EAQhUUf5UshhCR1G1WvwBaYbkO3qNPokMVoYXqJXkmv1YsYwioxiEmYGmxLbQAErUw1U/pTVuE4jqy1au83E5uDaTZtj2QiH5aCS2SaSTva0H4\u002BbBomca/VCwISIFvJdpTrZSq0GzpTy0yF4XfKO3S/tn/Fd923wl6wSNFbWxxfXF7/ss5luew7c9VcxadcU63iaTEXz8XvtOX22\u002BxZVlRGhAvxIp34kXgy6ZmM585zy2QHCTODMzRloWjlF4WGkIu9jLWQ6hncDU4cl4/fRL5HbigLg\u002BIMAz0DeybZNL86v3r6y\u002BcvYKozQRFxsod8ABI4K/WKkxd4pyALD3XfdKXfuf8XgJ/U5B69phRCXgAAAABJRU5ErkJggg==",
-              "WhenOpened": "2025-10-23T17:46:38.553Z"
             }
           ]
         }

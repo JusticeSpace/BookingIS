@@ -7,11 +7,12 @@
         public int TotalClients { get; set; }
         public int ActiveBookingsNow { get; set; }
         public int BookingsToday { get; set; }
+        public int BookingsYesterday { get; set; }
         public decimal RevenueThisMonth { get; set; }
         public decimal PaidRevenueThisMonth { get; set; }
-
-        public int NewClientsThisMonth { get; set; }        // Новые клиенты за месяц
-        public double OccupancyPercentage { get; set; }     // Процент загрузки помещений
-        public int BookingsYesterday { get; set; }          // Бронирования вчера (для сравнения)
+        public int NewClientsThisMonth { get; set; }
+        public double OccupancyPercentage { get; set; }
+        public int TotalBookingsAllTime { get; set; }
+        public int TotalBookingsThisMonth { get; set; }
     }
 }

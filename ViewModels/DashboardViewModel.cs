@@ -10,6 +10,7 @@ using CoworkingIS.Commands;
 using CoworkingIS.Helpers;
 using LiveCharts;
 using LiveCharts.Wpf;
+using System.Globalization;
 
 namespace CoworkingIS.ViewModels
 {
@@ -24,6 +25,7 @@ namespace CoworkingIS.ViewModels
         private string _selectedPeriod = "Неделя";
         private string _selectedChartType = "Выручка";
         private string _selectedChartStyle = "GradientColumns";
+        private bool _showOnlyPaid = false; // ✅ НОВОЕ
 
         // ═══════════════════════════════════════════════════════════
         // 📊 СВОЙСТВА
@@ -36,8 +38,17 @@ namespace CoworkingIS.ViewModels
             {
                 _stats = value;
                 OnPropertyChanged();
+
                 OnPropertyChanged(nameof(OccupiedText));
                 OnPropertyChanged(nameof(ActiveNowText));
+                OnPropertyChanged(nameof(NewClientsText));
+                OnPropertyChanged(nameof(OccupancyText));
+                OnPropertyChanged(nameof(BookingsTrendText));
+                OnPropertyChanged(nameof(RevenueFormatted));
+                OnPropertyChanged(nameof(PaidRevenueFormatted));
+                OnPropertyChanged(nameof(UnpaidRevenueFormatted));
+                OnPropertyChanged(nameof(CurrentRevenueValueText));
+                OnPropertyChanged(nameof(CurrentRevenueLabelText));
             }
         }
 
@@ -62,6 +73,25 @@ namespace CoworkingIS.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        // ✅ НОВОЕ: Переключатель "Только оплаченные"
+        public bool ShowOnlyPaid
+        {
+            get => _showOnlyPaid;
+            set
+            {
+                _showOnlyPaid = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CurrentRevenueLabelText)); // Меняем текст
+                OnPropertyChanged(nameof(CurrentRevenueValueText)); // Меняем значение
+            }
+        }
+
+        // ✅ НОВОЕ: Динамическая надпись
+        public string CurrentRevenueLabelText => ShowOnlyPaid ? "Оплачено" : "Вся выручка";
+        public string CurrentRevenueValueText => ShowOnlyPaid
+            ? PaidRevenueFormatted
+            : RevenueFormatted;
 
         public SeriesCollection ChartSeries
         {
@@ -126,7 +156,23 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        // Вычисляемые свойства
+        // ═══════════════════════════════════════════════════════════
+        // 🎯 ВЫЧИСЛЯЕМЫЕ СВОЙСТВА
+        // ═══════════════════════════════════════════════════════════
+
+        public string RevenueFormatted => Stats != null
+            ? FormatNumber(Stats.RevenueThisMonth)
+            : "0";
+
+        // ✅ ДОБАВЛЕНО
+        public string PaidRevenueFormatted => Stats != null
+            ? FormatNumber(Stats.PaidRevenueThisMonth)
+            : "0";
+
+        public string UnpaidRevenueFormatted => Stats != null
+            ? FormatNumber(Stats.RevenueThisMonth - Stats.PaidRevenueThisMonth)
+            : "0";
+
         public string OccupiedText => Stats != null
             ? $"{Stats.CurrentlyOccupiedSpaces} из {Stats.TotalSpaces} занято"
             : "Загрузка...";
@@ -136,23 +182,47 @@ namespace CoworkingIS.ViewModels
                 ? $"{Stats.ActiveBookingsNow} активных сейчас"
                 : "Нет активных"
             : "Загрузка...";
-        // После свойства ActiveNowText добавь:
 
-        public string NewClientsText => Stats != null
-            ? $"+{Stats.NewClientsThisMonth} новых за месяц"
-            : "Загрузка...";
+        public string NewClientsText
+        {
+            get
+            {
+                if (Stats == null) return "Загрузка...";
+                if (Stats.NewClientsThisMonth == 0)
+                    return "Новых клиентов нет";
+                return $"+{Stats.NewClientsThisMonth} новых за месяц";
+            }
+        }
 
-        public string OccupancyText => Stats != null
-            ? $"Загрузка: {Stats.OccupancyPercentage}%"
-            : "Загрузка...";
+        public string OccupancyText
+        {
+            get
+            {
+                if (Stats == null) return "Загрузка...";
+                if (Stats.OccupancyPercentage == 0)
+                    return "Все свободны";
+                return $"Загрузка: {Math.Round(Stats.OccupancyPercentage):F0}%";
+            }
+        }
 
-        public string BookingsTrendText => Stats != null && Stats.BookingsYesterday > 0
-            ? (Stats.BookingsToday > Stats.BookingsYesterday
-                ? $"↑ +{Stats.BookingsToday - Stats.BookingsYesterday} к вчера"
-                : Stats.BookingsToday < Stats.BookingsYesterday
-                    ? $"↓ {Stats.BookingsYesterday - Stats.BookingsToday} к вчера"
-                    : "Без изменений")
-            : "Первый день";
+        public string BookingsTrendText
+        {
+            get
+            {
+                if (Stats == null) return "Загрузка...";
+                if (Stats.BookingsYesterday == 0)
+                    return "Первый день";
+
+                int diff = Stats.BookingsToday - Stats.BookingsYesterday;
+
+                if (diff > 0)
+                    return $"↑ На {diff} больше, чем вчера";
+                else if (diff < 0)
+                    return $"↓ На {Math.Abs(diff)} меньше, чем вчера";
+                else
+                    return "Как вчера";
+            }
+        }
 
         public bool HasBookings => RecentBookings != null && RecentBookings.Any();
         public bool HasNoBookings => !HasBookings;
@@ -163,6 +233,21 @@ namespace CoworkingIS.ViewModels
         public ICommand ExportToPdfCommand { get; }
 
         // ═══════════════════════════════════════════════════════════
+        // 🛠️ ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
+        // ═══════════════════════════════════════════════════════════
+
+        private string FormatNumber(decimal value)
+        {
+            return value.ToString("N0", CultureInfo.InvariantCulture).Replace(",", " ");
+        }
+
+        private string FormatChartValue(double value, bool addCurrency = false)
+        {
+            string formatted = value.ToString("N0", CultureInfo.InvariantCulture).Replace(",", " ");
+            return addCurrency ? formatted + " ₽" : formatted;
+        }
+
+        // ═══════════════════════════════════════════════════════════
         // 🏗️ КОНСТРУКТОР
         // ═══════════════════════════════════════════════════════════
 
@@ -170,7 +255,8 @@ namespace CoworkingIS.ViewModels
         {
             Stats = new DashboardStatsDto();
             RecentBookings = new ObservableCollection<BookingDto>();
-            ChartFormatter = value => value.ToString("N0") + " ₽";
+
+            ChartFormatter = value => FormatChartValue(value, addCurrency: true);
 
             RefreshCommand = new RelayCommand(LoadDataAsync, () => !IsLoading);
             ExportToExcelCommand = new RelayCommand(ExportToExcel, () => HasBookings && !IsLoading);
@@ -205,7 +291,12 @@ namespace CoworkingIS.ViewModels
                 ActiveBookingsNow = 5,
                 BookingsToday = 8,
                 RevenueThisMonth = 245600,
-                PaidRevenueThisMonth = 189400
+                PaidRevenueThisMonth = 189400,
+                NewClientsThisMonth = 12,
+                OccupancyPercentage = 50.0,
+                BookingsYesterday = 6,
+                TotalBookingsAllTime = 156,
+                TotalBookingsThisMonth = 42
             };
 
             RecentBookings = new ObservableCollection<BookingDto>
@@ -249,7 +340,7 @@ namespace CoworkingIS.ViewModels
                     },
                     MaxColumnWidth = 40,
                     DataLabels = true,
-                    LabelPoint = point => point.Y.ToString("N0") + " ₽"
+                    LabelPoint = point => FormatChartValue(point.Y, addCurrency: true)
                 }
             };
         }
@@ -268,9 +359,9 @@ namespace CoworkingIS.ViewModels
                 {
                     var now = DateTime.Now;
                     var today = now.Date;
-                    var startOfMonth = new DateTime(now.Year, now.Month, 1);
+                    var yesterday = today.AddDays(-1);
+                    var firstDayOfMonth = new DateTime(now.Year, now.Month, 1);
 
-                    // Статистика
                     var totalSpaces = await context.Spaces.CountAsync();
                     var totalClients = await context.Clients.CountAsync();
 
@@ -286,29 +377,29 @@ namespace CoworkingIS.ViewModels
                     var bookingsToday = await context.Bookings
                         .CountAsync(b => DbFunctions.TruncateTime(b.StartDateTime) == today);
 
+                    var bookingsYesterday = await context.Bookings
+                        .CountAsync(b => DbFunctions.TruncateTime(b.StartDateTime) == yesterday);
+
+                    // ✅ Вся выручка за месяц
                     var revenueThisMonth = await context.Bookings
-                        .Where(b => b.StartDateTime >= startOfMonth)
+                        .Where(b => b.StartDateTime >= firstDayOfMonth)
                         .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
 
+                    // ✅ Только оплаченная выручка
                     var paidRevenue = await context.Bookings
-                        .Where(b => b.StartDateTime >= startOfMonth && b.IsPaid == true)
+                        .Where(b => b.StartDateTime >= firstDayOfMonth && b.IsPaid == true)
                         .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
 
-                    var firstDayOfMonth = new DateTime(now.Year, now.Month, 1);
-
-                    // Новые клиенты за месяц
                     var newClientsThisMonth = await context.Clients
                         .CountAsync(c => c.RegistrationDate >= firstDayOfMonth);
 
-                    // Процент загрузки
                     var occupancyPercentage = totalSpaces > 0
-                        ? Math.Round((double)occupiedSpaces / totalSpaces * 100, 1)
+                        ? Math.Round((double)occupiedSpaces / totalSpaces * 100, 0)
                         : 0;
 
-                    // Бронирования вчера
-                    var yesterday = today.AddDays(-1);
-                    var bookingsYesterday = await context.Bookings
-                        .CountAsync(b => DbFunctions.TruncateTime(b.StartDateTime) == yesterday);
+                    var totalBookingsAllTime = await context.Bookings.CountAsync();
+                    var totalBookingsThisMonth = await context.Bookings
+                        .CountAsync(b => b.StartDateTime >= firstDayOfMonth);
 
                     Stats = new DashboardStatsDto
                     {
@@ -317,16 +408,15 @@ namespace CoworkingIS.ViewModels
                         TotalClients = totalClients,
                         ActiveBookingsNow = activeBookings,
                         BookingsToday = bookingsToday,
+                        BookingsYesterday = bookingsYesterday,
                         RevenueThisMonth = revenueThisMonth,
-                        PaidRevenueThisMonth = paidRevenue,
-
-                        // ✅ НОВОЕ
+                        PaidRevenueThisMonth = paidRevenue, // ✅ ИСПРАВЛЕНО
                         NewClientsThisMonth = newClientsThisMonth,
                         OccupancyPercentage = occupancyPercentage,
-                        BookingsYesterday = bookingsYesterday
+                        TotalBookingsAllTime = totalBookingsAllTime,
+                        TotalBookingsThisMonth = totalBookingsThisMonth
                     };
 
-                    // Последние бронирования
                     var bookingsQuery = await context.Bookings
                         .Include(b => b.Client)
                         .Include(b => b.Space)
@@ -350,7 +440,6 @@ namespace CoworkingIS.ViewModels
 
                     RecentBookings = new ObservableCollection<BookingDto>(bookingsList);
 
-                    // График
                     await LoadChartDataAsync();
                 }
             }
@@ -404,10 +493,6 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        // ═══════════════════════════════════════════════════════════
-        // 💰 ГРАФИК ВЫРУЧКИ
-        // ═══════════════════════════════════════════════════════════
-
         private async System.Threading.Tasks.Task LoadRevenueChartAsync(CoworkingDBEntities context)
         {
             var now = DateTime.Now;
@@ -425,8 +510,10 @@ namespace CoworkingIS.ViewModels
                     {
                         var day = startOfWeek.AddDays(i);
                         var nextDay = day.AddDays(1);
+
+                        // ✅ Показываем ВСЮ выручку (не только оплаченную)
                         var revenue = await context.Bookings
-                            .Where(b => b.StartDateTime >= day && b.StartDateTime < nextDay && b.IsPaid == true)
+                            .Where(b => b.StartDateTime >= day && b.StartDateTime < nextDay)
                             .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
                         data[i] = (double)revenue;
                     }
@@ -444,7 +531,7 @@ namespace CoworkingIS.ViewModels
                         var weekStart = startOfMonth.AddDays(i * 7);
                         var weekEnd = weekStart.AddDays(7);
                         var revenue = await context.Bookings
-                            .Where(b => b.StartDateTime >= weekStart && b.StartDateTime < weekEnd && b.IsPaid == true)
+                            .Where(b => b.StartDateTime >= weekStart && b.StartDateTime < weekEnd)
                             .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
                         data[i] = (double)revenue;
                     }
@@ -460,7 +547,7 @@ namespace CoworkingIS.ViewModels
                         var monthStart = new DateTime(now.Year, i + 1, 1);
                         var monthEnd = monthStart.AddMonths(1);
                         var revenue = await context.Bookings
-                            .Where(b => b.StartDateTime >= monthStart && b.StartDateTime < monthEnd && b.IsPaid == true)
+                            .Where(b => b.StartDateTime >= monthStart && b.StartDateTime < monthEnd)
                             .SumAsync(b => (decimal?)b.TotalPrice) ?? 0;
                         data[i] = (double)revenue;
                     }
@@ -468,13 +555,9 @@ namespace CoworkingIS.ViewModels
             }
 
             ChartLabels = labels;
-            ChartFormatter = value => value.ToString("N0") + " ₽"; // ✅ ИСПРАВЛЕНО: устанавливаем ДО создания графика
+            ChartFormatter = value => FormatChartValue(value, addCurrency: true);
             ChartSeries = CreateChartSeries(data, SelectedChartStyle);
         }
-
-        // ═══════════════════════════════════════════════════════════
-        // 📅 ГРАФИК БРОНИРОВАНИЙ
-        // ═══════════════════════════════════════════════════════════
 
         private async System.Threading.Tasks.Task LoadBookingsChartAsync(CoworkingDBEntities context)
         {
@@ -533,13 +616,9 @@ namespace CoworkingIS.ViewModels
             }
 
             ChartLabels = labels;
-            ChartFormatter = value => value.ToString("N0");
+            ChartFormatter = value => FormatChartValue(value, addCurrency: false);
             ChartSeries = CreateBookingsChartSeries(data, SelectedChartStyle);
         }
-
-        // ═══════════════════════════════════════════════════════════
-        // 🏢 ГРАФИК ТОП-5 ПОМЕЩЕНИЙ
-        // ═══════════════════════════════════════════════════════════
 
         private async System.Threading.Tasks.Task LoadSpacesChartAsync(CoworkingDBEntities context)
         {
@@ -559,16 +638,15 @@ namespace CoworkingIS.ViewModels
 
             ChartLabels = topSpaces.Select(x => x.SpaceName).ToArray();
             var data = topSpaces.Select(x => (double)x.Count).ToArray();
-            ChartFormatter = value => value.ToString("N0");
+            ChartFormatter = value => FormatChartValue(value, addCurrency: false);
             ChartSeries = CreateBookingsChartSeries(data, SelectedChartStyle);
         }
 
-        // ═══════════════════════════════════════════════════════════
-        // 🎨 СОЗДАНИЕ СТИЛЕЙ ГРАФИКОВ (ВЫРУЧКА)
-        // ═══════════════════════════════════════════════════════════
-
         private SeriesCollection CreateChartSeries(double[] data, string style)
         {
+            var labelFormatter = new Func<ChartPoint, string>(point =>
+                FormatChartValue(point.Y, addCurrency: true));
+
             switch (style)
             {
                 case "GradientColumns":
@@ -593,7 +671,7 @@ namespace CoworkingIS.ViewModels
                             StrokeThickness = 0,
                             MaxColumnWidth = 50,
                             DataLabels = true,
-                            LabelPoint = point => point.Y.ToString("N0") + " ₽",
+                            LabelPoint = labelFormatter,
                             FontSize = 12,
                             FontWeight = System.Windows.FontWeights.Bold,
                             Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(15, 23, 42))
@@ -624,7 +702,7 @@ namespace CoworkingIS.ViewModels
                             PointForeground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.White),
                             LineSmoothness = 0.7,
                             DataLabels = true,
-                            LabelPoint = point => point.Y.ToString("N0") + " ₽",
+                            LabelPoint = labelFormatter,
                             FontSize = 11,
                             FontWeight = System.Windows.FontWeights.SemiBold
                         }
@@ -655,7 +733,7 @@ namespace CoworkingIS.ViewModels
                             PointForeground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(251, 146, 60)),
                             LineSmoothness = 0.5,
                             DataLabels = true,
-                            LabelPoint = point => point.Y.ToString("N0") + " ₽",
+                            LabelPoint = labelFormatter,
                             FontSize = 11,
                             FontWeight = System.Windows.FontWeights.SemiBold
                         }
@@ -666,12 +744,11 @@ namespace CoworkingIS.ViewModels
             }
         }
 
-        // ═══════════════════════════════════════════════════════════
-        // 🎨 СОЗДАНИЕ СТИЛЕЙ ГРАФИКОВ (БРОНИРОВАНИЯ)
-        // ═══════════════════════════════════════════════════════════
-
         private SeriesCollection CreateBookingsChartSeries(double[] data, string style)
         {
+            var labelFormatter = new Func<ChartPoint, string>(point =>
+                FormatChartValue(point.Y, addCurrency: false));
+
             switch (style)
             {
                 case "GradientColumns":
@@ -696,6 +773,7 @@ namespace CoworkingIS.ViewModels
                             StrokeThickness = 0,
                             MaxColumnWidth = 50,
                             DataLabels = true,
+                            LabelPoint = labelFormatter,
                             FontSize = 12,
                             FontWeight = System.Windows.FontWeights.Bold
                         }
@@ -725,6 +803,7 @@ namespace CoworkingIS.ViewModels
                             PointForeground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.White),
                             LineSmoothness = 0.7,
                             DataLabels = true,
+                            LabelPoint = labelFormatter,
                             FontSize = 11,
                             FontWeight = System.Windows.FontWeights.SemiBold
                         }
@@ -755,6 +834,7 @@ namespace CoworkingIS.ViewModels
                             PointForeground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(34, 211, 238)),
                             LineSmoothness = 0.5,
                             DataLabels = true,
+                            LabelPoint = labelFormatter,
                             FontSize = 11,
                             FontWeight = System.Windows.FontWeights.SemiBold
                         }
@@ -764,10 +844,6 @@ namespace CoworkingIS.ViewModels
                     return CreateBookingsChartSeries(data, "GradientColumns");
             }
         }
-
-        // ═══════════════════════════════════════════════════════════
-        // 📤 ЭКСПОРТ
-        // ═══════════════════════════════════════════════════════════
 
         private void ExportToExcel()
         {

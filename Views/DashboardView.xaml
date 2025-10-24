@@ -257,16 +257,21 @@
                             <StackPanel Grid.Row="1" Margin="0,0,0,18">
                                 <TextBlock Text="{Binding Stats.TotalSpaces}" 
                                           FontSize="44" FontWeight="Bold" Foreground="#0284C7" Margin="0,0,0,6"/>
-                                <TextBlock Text="Помещений" FontSize="15"
+                                <TextBlock Text="Всего помещений" FontSize="15"
                                           Foreground="{StaticResource TextSecondaryBrush}" FontWeight="Medium"/>
                             </StackPanel>
 
                             <Border Grid.Row="2" Background="#E0F2FE" CornerRadius="12" Padding="14,10">
                                 <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon Kind="Percent" Width="18" Height="18"
-                                Foreground="#0284C7" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding OccupancyText}" FontSize="12" FontWeight="SemiBold"
-                  Foreground="#0284C7" VerticalAlignment="Center"/>
+                                    <materialDesign:PackIcon Kind="CheckCircle" Width="18" Height="18"
+                                                            Foreground="#0284C7" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#0284C7" VerticalAlignment="Center">
+                                        <Run Text="Занято сейчас:"/>
+                                        <Run Text="{Binding Stats.CurrentlyOccupiedSpaces, Mode=OneWay}"/>
+                                        <Run Text="("/>
+                                        <Run Text="{Binding Stats.OccupancyPercentage, StringFormat='{}{0:F0}%', Mode=OneWay}"/>
+                                        <Run Text=")"/>
+                                    </TextBlock>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -310,16 +315,18 @@
                             <StackPanel Grid.Row="1" Margin="0,0,0,18">
                                 <TextBlock Text="{Binding Stats.TotalClients}" 
                                           FontSize="44" FontWeight="Bold" Foreground="#9333EA" Margin="0,0,0,6"/>
-                                <TextBlock Text="Клиентов" FontSize="15"
+                                <TextBlock Text="Всего клиентов" FontSize="15"
                                           Foreground="{StaticResource TextSecondaryBrush}" FontWeight="Medium"/>
                             </StackPanel>
 
                             <Border Grid.Row="2" Background="#F3E8FF" CornerRadius="12" Padding="14,10">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="AccountPlus" Width="18" Height="18"
-                                Foreground="#9333EA" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding NewClientsText}" FontSize="12" FontWeight="SemiBold"
-                  Foreground="#9333EA" VerticalAlignment="Center"/>
+                                                            Foreground="#9333EA" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#9333EA" VerticalAlignment="Center">
+                                        <Run Text="Новых в этом месяце:"/>
+                                        <Run Text="{Binding Stats.NewClientsThisMonth, Mode=OneWay}"/>
+                                    </TextBlock>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -363,22 +370,24 @@
                             <StackPanel Grid.Row="1" Margin="0,0,0,18">
                                 <TextBlock Text="{Binding Stats.BookingsToday}" 
                                           FontSize="44" FontWeight="Bold" Foreground="#06B6D4" Margin="0,0,0,6"/>
-                                <TextBlock Text="Сегодня" FontSize="15"
+                                <TextBlock Text="Начинаются сегодня" FontSize="15"
                                           Foreground="{StaticResource TextSecondaryBrush}" FontWeight="Medium"/>
                             </StackPanel>
 
                             <Border Grid.Row="2" Background="#CFFAFE" CornerRadius="12" Padding="14,10">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="TrendingUp" Width="18" Height="18"
-                                Foreground="#06B6D4" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding BookingsTrendText}" FontSize="12" FontWeight="SemiBold"
-                  Foreground="#06B6D4" VerticalAlignment="Center"/>
+                                                            Foreground="#06B6D4" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#06B6D4" VerticalAlignment="Center">
+                                        <Run Text="Вчера было:"/>
+                                        <Run Text="{Binding Stats.BookingsYesterday, Mode=OneWay}"/>
+                                    </TextBlock>
                                 </StackPanel>
                             </Border>
                         </Grid>
                     </materialDesign:Card>
 
-                    <!-- 4️⃣ ВЫРУЧКА -->
+                    <!-- 4️⃣ ВЫРУЧКА (✅ ИСПРАВЛЕНО) -->
                     <materialDesign:Card Style="{StaticResource StatCard}" Margin="0">
                         <materialDesign:Card.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -414,23 +423,54 @@
                             </Border>
 
                             <StackPanel Grid.Row="1" Margin="0,0,0,18">
+                                <!-- ✅ Заголовок и кнопка переключения -->
+                                <Grid Margin="0,0,0,12">
+                                    <TextBlock Text="За текущий месяц" FontSize="13"
+                                              Foreground="{StaticResource TextSecondaryBrush}" 
+                                              FontWeight="Medium"
+                                              HorizontalAlignment="Left"
+                                              VerticalAlignment="Center"/>
+
+                                    <!-- ✅ УЛУЧШЕННЫЙ ToggleButton -->
+                                    <ToggleButton IsChecked="{Binding ShowOnlyPaid, Mode=TwoWay}"
+                                                 HorizontalAlignment="Right"
+                                                 Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                                 Margin="0,-4,0,0">
+                                        <ToggleButton.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel>
+                                                    <TextBlock Text="Переключить режим отображения" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBlock Text="ВЫКЛ: Вся выручка (включая долги)"/>
+                                                    <TextBlock Text="ВКЛ: Только оплаченные бронирования"/>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </ToggleButton.ToolTip>
+                                    </ToggleButton>
+                                </Grid>
+
+                                <!-- ✅ Динамическое значение -->
                                 <TextBlock Foreground="#10B981" Margin="0,0,0,6">
-                                    <Run Text="{Binding Stats.RevenueThisMonth, StringFormat=N0, Mode=OneWay}" 
+                                    <Run Text="{Binding CurrentRevenueValueText, Mode=OneWay}" 
                                          FontSize="44" FontWeight="Bold"/>
                                     <Run Text=" ₽" FontSize="30" FontWeight="SemiBold"/>
                                 </TextBlock>
-                                <TextBlock Text="Выручка за месяц" FontSize="15"
-                                          Foreground="{StaticResource TextSecondaryBrush}" FontWeight="Medium"/>
+
+                                <!-- ✅ Динамическая надпись -->
+                                <TextBlock Text="{Binding CurrentRevenueLabelText}" 
+                                          FontSize="15"
+                                          Foreground="{StaticResource TextSecondaryBrush}" 
+                                          FontWeight="Medium"/>
                             </StackPanel>
 
-                            <Border Grid.Row="2" Background="#D1FAE5" CornerRadius="12" Padding="14,10">
+                            <!-- ✅ Нижний блок - Долг -->
+                            <Border Grid.Row="2" Background="#FEF3C7" CornerRadius="12" Padding="14,10">
                                 <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon Kind="CashCheck" Width="18" Height="18"
-                                                            Foreground="#10B981" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center">
-                                        <Run Text="Оплачено:"/>
-                                        <Run Text="{Binding Stats.PaidRevenueThisMonth, StringFormat=N0, Mode=OneWay}"/>
-                                        <Run Text="₽"/>
+                                    <materialDesign:PackIcon Kind="AlertCircle" Width="18" Height="18"
+                                                            Foreground="#F59E0B" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#F59E0B" VerticalAlignment="Center">
+                                        <Run Text="Долг:"/>
+                                        <Run Text="{Binding UnpaidRevenueFormatted, Mode=OneWay}"/>
+                                        <Run Text=" ₽"/>
                                     </TextBlock>
                                 </StackPanel>
                             </Border>
@@ -478,40 +518,39 @@
                             <!-- Левая сторона: Тип данных -->
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <TextBlock Text="Показать:" FontWeight="SemiBold" FontSize="13"
-                  Foreground="{StaticResource TextSecondaryBrush}"
-                  VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          VerticalAlignment="Center" Margin="0,0,12,0"/>
 
                                 <RadioButton Content="Выручка" GroupName="ChartType"
-                     IsChecked="{Binding SelectedChartType, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Выручка}"
-                     Style="{StaticResource MaterialDesignTabRadioButton}"
-                     FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
+                                           IsChecked="{Binding SelectedChartType, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Выручка}"
+                                           Style="{StaticResource MaterialDesignTabRadioButton}"
+                                           FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
 
                                 <RadioButton Content="Бронирования" GroupName="ChartType"
-                     IsChecked="{Binding SelectedChartType, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Бронирования}"
-                     Style="{StaticResource MaterialDesignTabRadioButton}"
-                     FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
+                                           IsChecked="{Binding SelectedChartType, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Бронирования}"
+                                           Style="{StaticResource MaterialDesignTabRadioButton}"
+                                           FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
 
                                 <RadioButton Content="Помещения" GroupName="ChartType"
-                     IsChecked="{Binding SelectedChartType, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Помещения}"
-                     Style="{StaticResource MaterialDesignTabRadioButton}"
-                     FontWeight="SemiBold" FontSize="13"/>
+                                           IsChecked="{Binding SelectedChartType, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Помещения}"
+                                           Style="{StaticResource MaterialDesignTabRadioButton}"
+                                           FontWeight="SemiBold" FontSize="13"/>
                             </StackPanel>
 
-                            <!-- Центр: Стиль графика (БЕЗ "Неон", С ПРАВИЛЬНЫМИ ЦВЕТАМИ) -->
+                            <!-- Центр: Стиль графика -->
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <materialDesign:PackIcon Kind="Palette" Width="18" Height="18"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                VerticalAlignment="Center" Margin="0,0,8,0" Opacity="0.6"/>
+                                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                                        VerticalAlignment="Center" Margin="0,0,8,0" Opacity="0.6"/>
 
                                 <TextBlock Text="Стиль:" FontWeight="SemiBold" FontSize="13"
-                  Foreground="{StaticResource TextSecondaryBrush}"
-                  VerticalAlignment="Center" Margin="0,0,16,0" Opacity="0.8"/>
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          VerticalAlignment="Center" Margin="0,0,16,0" Opacity="0.8"/>
 
-                                <!-- ✅ СТОЛБЦЫ -->
                                 <RadioButton GroupName="ChartStyle"
-                     IsChecked="{Binding SelectedChartStyle, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=GradientColumns}"
-                     ToolTip="Градиентные столбцы"
-                     Margin="0,0,12,0">
+                                           IsChecked="{Binding SelectedChartStyle, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=GradientColumns}"
+                                           ToolTip="Градиентные столбцы"
+                                           Margin="0,0,12,0">
                                     <RadioButton.Style>
                                         <Style TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
                                             <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
@@ -530,11 +569,10 @@
                                     </StackPanel>
                                 </RadioButton>
 
-                                <!-- ✅ ЛИНИЯ -->
                                 <RadioButton GroupName="ChartStyle"
-                     IsChecked="{Binding SelectedChartStyle, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=SmoothLine}"
-                     ToolTip="Плавная линия"
-                     Margin="0,0,12,0">
+                                           IsChecked="{Binding SelectedChartStyle, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=SmoothLine}"
+                                           ToolTip="Плавная линия"
+                                           Margin="0,0,12,0">
                                     <RadioButton.Style>
                                         <Style TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
                                             <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
@@ -553,10 +591,9 @@
                                     </StackPanel>
                                 </RadioButton>
 
-                                <!-- ✅ КОМБО -->
                                 <RadioButton GroupName="ChartStyle"
-                     IsChecked="{Binding SelectedChartStyle, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Mixed}"
-                     ToolTip="Комбинированный">
+                                           IsChecked="{Binding SelectedChartStyle, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Mixed}"
+                                           ToolTip="Комбинированный">
                                     <RadioButton.Style>
                                         <Style TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
                                             <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
@@ -579,23 +616,23 @@
                             <!-- Правая сторона: Период -->
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <TextBlock Text="Период:" FontWeight="SemiBold" FontSize="13"
-                  Foreground="{StaticResource TextSecondaryBrush}"
-                  VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          VerticalAlignment="Center" Margin="0,0,12,0"/>
 
                                 <RadioButton Content="Неделя" GroupName="Period"
-                     IsChecked="{Binding SelectedPeriod, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Неделя}"
-                     Style="{StaticResource MaterialDesignTabRadioButton}"
-                     FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
+                                           IsChecked="{Binding SelectedPeriod, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Неделя}"
+                                           Style="{StaticResource MaterialDesignTabRadioButton}"
+                                           FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
 
                                 <RadioButton Content="Месяц" GroupName="Period"
-                     IsChecked="{Binding SelectedPeriod, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Месяц}"
-                     Style="{StaticResource MaterialDesignTabRadioButton}"
-                     FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
+                                           IsChecked="{Binding SelectedPeriod, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Месяц}"
+                                           Style="{StaticResource MaterialDesignTabRadioButton}"
+                                           FontWeight="SemiBold" FontSize="13" Margin="0,0,8,0"/>
 
                                 <RadioButton Content="Год" GroupName="Period"
-                     IsChecked="{Binding SelectedPeriod, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Год}"
-                     Style="{StaticResource MaterialDesignTabRadioButton}"
-                     FontWeight="SemiBold" FontSize="13"/>
+                                           IsChecked="{Binding SelectedPeriod, Mode=TwoWay, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Год}"
+                                           Style="{StaticResource MaterialDesignTabRadioButton}"
+                                           FontWeight="SemiBold" FontSize="13"/>
                             </StackPanel>
                         </Grid>
 

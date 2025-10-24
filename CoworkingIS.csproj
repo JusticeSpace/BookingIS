@@ -137,6 +137,7 @@
     </Compile>
     <Compile Include="Commands\RelayCommand.cs" />
     <Compile Include="Converters\ClientTypeConverter.cs" />
+    <Compile Include="Converters\DecimalToSpacedStringConverter.cs" />
     <Compile Include="Converters\InitialsConverter.cs" />
     <Compile Include="Converters\SingleInitialsConverter.cs" />
     <Compile Include="Converters\InverseBooleanToVisibilityConverter.cs" />
@@ -165,6 +166,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Model.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\CurrentUser.cs" />
     <Compile Include="Services\PasswordService.cs" />
     <Compile Include="Space.cs">
